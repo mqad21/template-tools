@@ -34,7 +34,8 @@ export const FormPreview = () => {
   const [isRendering, setIsRendering] = useState(false)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
+  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const [iframeReady, setIframeReady] = useState(false)
   const instanceRef = useRef<any>(null)
   const isEngineSaveRef = useRef(false)
   const innerTimerRef = useRef<any>(null)
@@ -133,6 +134,12 @@ export const FormPreview = () => {
   // 1. Resource loading & Engine polling
   useEffect(() => {
     let mounted = true
+    if (!iframeReady || !iframeRef.current) return;
+
+    const iframeDoc = iframeRef.current.contentDocument;
+    const iframeWin = iframeRef.current.contentWindow as any;
+    if (!iframeDoc || !iframeWin) return;
+
     // Revoke old blob URLs if any
     if (blobUrlsRef.current) {
       URL.revokeObjectURL(blobUrlsRef.current.jsUrl)
@@ -160,35 +167,35 @@ export const FormPreview = () => {
         }
 
         // Remove any previous engine scripts/styles before loading new ones
-        document.querySelectorAll('script[data-fasih-engine]').forEach(el => el.remove())
-        document.querySelectorAll('link[data-fasih-engine]').forEach(el => el.remove())
+        iframeDoc.querySelectorAll('script[data-fasih-engine]').forEach(el => el.remove())
+        iframeDoc.querySelectorAll('link[data-fasih-engine]').forEach(el => el.remove())
         // Remove old window globals so new script can register them
-        delete window.FasihForm
-        delete window.lib
+        delete iframeWin.FasihForm
+        delete iframeWin.lib
 
         // Load Script
         await new Promise<void>((resolve, reject) => {
-          const s = document.createElement("script");
+          const s = iframeDoc.createElement("script");
           s.src = jsUrl;
           s.async = true;
           s.setAttribute('data-fasih-engine', 'true')
           s.onload = () => resolve();
           s.onerror = () => reject(new Error(`Failed to load FasihForm script from: ${jsUrl}`));
-          document.head.appendChild(s);
+          iframeDoc.head.appendChild(s);
         });
 
         // Load Style
-        const l = document.createElement("link");
+        const l = iframeDoc.createElement("link");
         l.rel = "stylesheet";
         l.href = cssUrl;
         l.setAttribute('data-fasih-engine', 'true')
-        document.head.appendChild(l);
+        iframeDoc.head.appendChild(l);
 
         // Poll for FasihForm or lib on window
         let attempts = 0;
         const checkLibrary = () => {
           if (!mounted) return;
-          const engine = window.FasihForm || window.lib;
+          const engine = iframeWin.FasihForm || iframeWin.lib;
 
           if (typeof engine === "function" || (engine && (typeof engine.init === 'function' || typeof engine.render === 'function'))) {
             setLoading(false);
@@ -215,12 +222,16 @@ export const FormPreview = () => {
     return () => {
       mounted = false
     }
-  }, [selectedEngineVersion, reloadKey])
+  }, [selectedEngineVersion, reloadKey, iframeReady])
 
   // 2. Sophisticated Render Logic (Double-buffering & Event Handlers)
   useEffect(() => {
     let mounted = true;
-    if (!ready || !template || !containerRef.current) return
+    if (!ready || !template || !iframeRef.current) return
+
+    const iframeDoc = iframeRef.current.contentDocument;
+    const iframeWin = iframeRef.current.contentWindow as any;
+    if (!iframeDoc || !iframeWin) return;
 
     // Prevent re-render loop if update came from engine itself
     if (isEngineSaveRef.current) {
@@ -228,7 +239,7 @@ export const FormPreview = () => {
       return;
     }
 
-    const engine = window.FasihForm || window.lib;
+    const engine = iframeWin.FasihForm || iframeWin.lib;
 
     // Debounce re-render to avoid flicker
     const timer = setTimeout(() => {
@@ -243,7 +254,13 @@ export const FormPreview = () => {
         }
 
         try {
-          // 1. Cleanup previous instance
+          // 1. Cleanup previous instance & clear container DOM & reset scroll position
+          iframeDoc.body.scrollTop = 0;
+          iframeDoc.documentElement.scrollTop = 0;
+          while (iframeDoc.body.firstChild) {
+            iframeDoc.body.removeChild(iframeDoc.body.firstChild);
+          }
+
           if (instanceRef.current) {
             try {
               if (typeof instanceRef.current.destroy === 'function') {
@@ -255,22 +272,20 @@ export const FormPreview = () => {
             instanceRef.current = null;
           }
 
-          // 2. Create unique off-screen root for swapping
+          // 2. Create unique off-screen root
           const uniqueId = `ff-inner-${Date.now()}`;
-          const newRoot = document.createElement('div');
+          const newRoot = iframeDoc.createElement('div');
           newRoot.id = uniqueId;
           newRoot.className = 'fasih-form-wrapper';
 
           // Initial hidden state for smooth swap
           newRoot.style.width = '100%';
-          newRoot.style.height = '100%';
+          newRoot.style.height = '100svh';
           newRoot.style.minHeight = '100%';
           newRoot.style.opacity = '0';
           newRoot.style.transition = 'opacity 0.3s ease';
 
-          if (containerRef.current) {
-            containerRef.current.appendChild(newRoot);
-          }
+          iframeDoc.body.appendChild(newRoot);
 
           const deepClone = (obj: any) => {
             if (!obj) return null;
@@ -301,108 +316,110 @@ export const FormPreview = () => {
           const FF = typeof engine === 'function' ? engine : (engine && engine.render ? engine : null);
           if (!FF) throw new Error("FasihForm constructor or render function not found");
 
-          // Target the new unique root
-          instanceRef.current = FF(`#${uniqueId}`, options);
-
-          // Register Event Handlers
-          instanceRef.current.event.on('save', async (data: any) => {
-            isEngineSaveRef.current = true;
+          // Schedule rendering for the next frame so layout finishes reflow
+          (iframeWin.requestAnimationFrame || requestAnimationFrame)(() => {
+            if (!mounted) return;
             try {
-              useStore.getState().setResponse(data.response);
-              if (data.principal) {
-                useStore.getState().setPrincipal(data.principal);
-              }
-              setSaveStatus('success');
-              setTimeout(() => setSaveStatus('idle'), 3000);
-            } catch (e) {
-              console.error("Failed to persist save:", e);
-            }
-          });
+              instanceRef.current = FF(`#${uniqueId}`, options);
 
-          instanceRef.current.event.on('lookup-request', async (config: any, params: any) => {
-            try {
-              const handleJSON = (str: any) => typeof str !== "string" ? str : JSON.parse(str);
-              const cfg = handleJSON(config);
-              const pms = handleJSON(params);
-
-              const proxyPath = `/lookup/api/v1/collections/${cfg.id}/filter`;
-              const searchParams = new URLSearchParams();
-
-              if (Array.isArray(pms)) {
-                for (const p of pms) {
-                  searchParams.append("keys", p.key);
-                  searchParams.append("values", p.value?.toString() ?? "");
-                }
-              }
-
-              searchParams.append("version", cfg.version.toString());
-
-              const { bearerToken } = useStore.getState();
-              const res = await fetch(`/api/proxy${proxyPath}?${searchParams.toString()}`, {
-                headers: bearerToken ? { 'Authorization': bearerToken.startsWith('Bearer ') ? bearerToken : `Bearer ${bearerToken}` } : {}
-              });
-              const data = await res.json();
-
-              return data.data;
-            } catch (e: any) {
-              console.error("Failed to get lookup data:", e);
-              throw e;
-            }
-          });
-
-          instanceRef.current.event.on('external-data-fetch', async (type: string, payload: any) => {
-            try {
-              const { bearerToken } = useStore.getState();
-              const res = await fetch(`/api/proxy/connector/api/hit/${type}`, {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  ...(bearerToken ? { 'Authorization': bearerToken.startsWith('Bearer ') ? bearerToken : `Bearer ${bearerToken}` } : {})
-                },
-                body: JSON.stringify({
-                  assignmentId: assignmentId,
-                  queryParameter: null,
-                  pathParameter: null,
-                  body: payload
-                }),
-              });
-              
-              if (!res.ok) {
+              // Register Event Handlers
+              instanceRef.current.event.on('save', async (data: any) => {
+                isEngineSaveRef.current = true;
                 try {
-                  return await res.json();
-                } catch {
-                  const text = await res.text();
-                  return { error: true, status: res.status, message: text };
+                  useStore.getState().setResponse(data.response);
+                  if (data.principal) {
+                    useStore.getState().setPrincipal(data.principal);
+                  }
+                  setSaveStatus('success');
+                  setTimeout(() => setSaveStatus('idle'), 3000);
+                } catch (e) {
+                  console.error("Failed to persist save:", e);
                 }
-              }
-              
-              return await res.json();
-            } catch (e: any) {
-              console.error("Failed to fetch external data:", e);
-              return null;
+              });
+
+              instanceRef.current.event.on('lookup-request', async (config: any, params: any) => {
+                try {
+                  const handleJSON = (str: any) => typeof str !== "string" ? str : JSON.parse(str);
+                  const cfg = handleJSON(config);
+                  const pms = handleJSON(params);
+
+                  const proxyPath = `/lookup/api/v1/collections/${cfg.id}/filter`;
+                  const searchParams = new URLSearchParams();
+
+                  if (Array.isArray(pms)) {
+                    for (const p of pms) {
+                      searchParams.append("keys", p.key);
+                      searchParams.append("values", p.value?.toString() ?? "");
+                    }
+                  }
+
+                  searchParams.append("version", cfg.version.toString());
+
+                  const { bearerToken } = useStore.getState();
+                  const res = await fetch(`/api/proxy${proxyPath}?${searchParams.toString()}`, {
+                    headers: bearerToken ? { 'Authorization': bearerToken.startsWith('Bearer ') ? bearerToken : `Bearer ${bearerToken}` } : {}
+                  });
+                  const data = await res.json();
+
+                  return data.data;
+                } catch (e: any) {
+                  console.error("Failed to get lookup data:", e);
+                  throw e;
+                }
+              });
+
+              instanceRef.current.event.on('external-data-fetch', async (type: string, payload: any) => {
+                try {
+                  const { bearerToken } = useStore.getState();
+                  const res = await fetch(`/api/proxy/connector/api/hit/${type}`, {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                      ...(bearerToken ? { 'Authorization': bearerToken.startsWith('Bearer ') ? bearerToken : `Bearer ${bearerToken}` } : {})
+                    },
+                    body: JSON.stringify({
+                      assignmentId: assignmentId,
+                      queryParameter: null,
+                      pathParameter: null,
+                      body: payload
+                    }),
+                  });
+                  
+                  if (!res.ok) {
+                    try {
+                      return await res.json();
+                    } catch {
+                      const text = await res.text();
+                      return { error: true, status: res.status, message: text };
+                    }
+                  }
+                  
+                  return await res.json();
+                } catch (e: any) {
+                  console.error("Failed to fetch external data:", e);
+                  return null;
+                }
+              });
+
+              instanceRef.current.render();
+
+              // Expose to window for the user's trigger logic
+              iframeWin.fasihFormInstance = instanceRef.current;
+              window.fasihFormInstance = instanceRef.current;
+
+              // Fade in
+              newRoot.style.opacity = '1';
+              setError(null);
+            } catch (err: any) {
+              console.error("FF Render Error inside RAF:", err);
+              setError(`Render Error: ${err.message}`);
+            } finally {
+              setIsRendering(false);
             }
           });
-
-          instanceRef.current.render();
-
-          // Expose to window for the user's trigger logic
-          window.fasihFormInstance = instanceRef.current;
-
-          // Seamless Swap
-          if (containerRef.current && mounted) {
-            Array.from(containerRef.current.children).forEach(child => {
-              if (child !== newRoot) {
-                containerRef.current?.removeChild(child);
-              }
-            });
-            newRoot.style.opacity = '1';
-          }
-
-          setError(null);
         } catch (err: any) {
-          console.error("FF Render Error:", err);
-          setError(`Render Error: ${err.message}`);
-        } finally {
+          console.error("FF Render Prep Error:", err);
+          setError(`Render Prep Error: ${err.message}`);
           setIsRendering(false);
         }
       }, 50);
@@ -617,38 +634,24 @@ export const FormPreview = () => {
           </div>
         )}
 
-        <div
-          className={cn(
-            "transition-all duration-500 ease-in-out relative flex flex-col items-center",
-            previewMode === 'mobile'
-              ? "w-[440px] max-w-full h-screen rounded-[3.5rem] border-[10px] border-zinc-950 bg-zinc-950 shadow-2xl ring-1 ring-white/10"
-              : "w-full flex-1"
-          )}
-        >
-          {/* Notch / Dynamic Island area */}
-          {previewMode === 'mobile' && (
-            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-6 bg-zinc-950 rounded-full z-20 flex items-center justify-center gap-1.5 px-3">
-              <div className="w-1.5 h-1.5 rounded-full bg-zinc-800" />
-              <div className="w-8 h-1.5 rounded-full bg-zinc-800" />
-            </div>
-          )}
-
+        <div className="w-full flex-1 flex justify-center h-full pb-6">
           <div
-            ref={containerRef}
             className={cn(
-              "bg-white transition-all duration-500 relative custom-scrollbar overflow-y-auto",
+              "bg-white transition-all duration-300 relative isolate ring-1 ring-border shadow-sm w-full",
               previewMode === 'mobile'
-                ? "w-full h-[calc(100vh-200px)] rounded-[2.8rem] border-[2px] border-zinc-900 pt-8 pb-6"
-                : "w-full h-[calc(100vh-200px)] rounded-2xl border border-border/50"
+                ? "max-w-[375px] rounded-2xl overflow-hidden"
+                : "rounded-xl overflow-hidden"
             )}
+            style={{ minHeight: 'calc(100vh - 200px)' }}
           >
-            {/* Fasih Engine renders inside unique child roots here */}
+            <iframe
+              ref={iframeRef}
+              onLoad={() => setIframeReady(true)}
+              srcDoc="<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1, maximum-scale=1'></head><body style='margin:0;padding:0;overflow-x:hidden;'></body></html>"
+              className="w-full h-full min-h-[calc(100vh-200px)] border-none outline-none bg-transparent"
+              title="Form Preview"
+            />
           </div>
-
-          {/* Home Indicator */}
-          {previewMode === 'mobile' && (
-            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-white/20 rounded-full z-20 pointer-events-none" />
-          )}
         </div>
       </div>
     </div>

@@ -122,6 +122,7 @@ const STORAGE_KEYS = {
   ENGINE_VERSIONS: 'fasih_engine_versions',
   ENGINE_VERSIONS_TS: 'fasih_engine_versions_ts',
   SELECTED_ENGINE: 'fasih_selected_engine',
+  ASSIGNMENT_ID: 'fasih_assignment_id',
 }
 
 // Cache TTL: 30 minutes
@@ -153,7 +154,7 @@ export const useStore = create<State>((set, get) => ({
   selectedPath: new Set(),
   previewWidth: typeof window !== 'undefined' ? Number(localStorage.getItem(STORAGE_KEYS.PREVIEW_WIDTH)) || 450 : 450,
   previewMode: typeof window !== 'undefined' ? (localStorage.getItem(STORAGE_KEYS.PREVIEW_MODE) as 'mobile' | 'desktop') || 'mobile' : 'mobile',
-  assignmentId: 'preview',
+  assignmentId: typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEYS.ASSIGNMENT_ID) || 'preview' : 'preview',
 
   // Engine version state
   engineVersions: typeof window !== 'undefined' ? JSON.parse(localStorage.getItem(STORAGE_KEYS.ENGINE_VERSIONS) || '[]') : [],
@@ -185,7 +186,10 @@ export const useStore = create<State>((set, get) => ({
       get().setPreviewWidth(450)
     }
   },
-  setAssignmentId: (assignmentId) => set({ assignmentId }),
+  setAssignmentId: (assignmentId) => {
+    set({ assignmentId })
+    localStorage.setItem(STORAGE_KEYS.ASSIGNMENT_ID, assignmentId)
+  },
   setTemplate: (template) => {
     const parentMap: Record<string, string | null> = {}
     const buildParentMap = (comps: any, parent: string | null = null) => {
@@ -779,6 +783,7 @@ export const useStore = create<State>((set, get) => ({
         }
       }
       set({ assignmentId })
+      localStorage.setItem(STORAGE_KEYS.ASSIGNMENT_ID, assignmentId)
     } catch (error: any) {
       console.error('Failed to fetch assignment data:', error)
       throw error

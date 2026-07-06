@@ -68,7 +68,7 @@ export const TemplateSwitcher: React.FC = () => {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 w-72 bg-card border rounded-xl shadow-2xl z-50 overflow-hidden animate-in zoom-in-95 slide-in-from-top-2 duration-200">
+        <div className="absolute top-full right-0 mt-2 w-72 bg-card border rounded-xl shadow-2xl z-auto overflow-hidden animate-in zoom-in-95 slide-in-from-top-2 duration-200">
           <div className="p-3 border-b bg-muted/30">
             <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Local Templates</h3>
           </div>

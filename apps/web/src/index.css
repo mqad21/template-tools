@@ -102,6 +102,7 @@
   * {
     border-color: hsl(var(--border));
   }
+
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
@@ -129,8 +130,15 @@
 }
 
 @keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
 }
 
 .animate-pulse-soft {
@@ -142,8 +150,8 @@
   font-family: inherit;
 }
 
-.fasih-form-wrapper input, 
-.fasih-form-wrapper select, 
+.fasih-form-wrapper input,
+.fasih-form-wrapper select,
 .fasih-form-wrapper textarea {
   @apply transition-all duration-200 focus:ring-2 focus:ring-primary/20 outline-none;
 }

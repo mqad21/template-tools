@@ -180,7 +180,7 @@ function App() {
   return (
     <div className="h-screen flex flex-col bg-background overflow-hidden selection:bg-primary/20 select-none">
       {/* Top Navigation Bar */}
-      <header className="h-14 border-b flex items-center justify-between px-6 bg-card shrink-0 z-20">
+      <header className="h-14 border-b flex items-center justify-between px-6 bg-card shrink-0 z-[110]">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-primary-foreground shadow-lg shadow-primary/20">
             <Activity className="w-5 h-5" />
@@ -330,56 +330,59 @@ function App() {
             <div className="absolute inset-y-0 left-1/2 -ml-px w-px bg-border group-hover:bg-primary transition-colors" />
           </div>
 
-          <div className="flex-1 h-full relative overflow-auto custom-scrollbar">
+          <div className="flex-1 h-full relative overflow-auto custom-scrollbar isolate">
             <FormPreview />
           </div>
-        </main>
-      )}
 
-      {/* Property Editor Modal */}
-      {(selectedDataKey || (sidebarMode !== 'components' && (sidebarMode !== 'principals' || isPrincipalsEditorOpen))) && (
-        <div className="fixed inset-0 z-50 flex items-center justify-end bg-background/40 backdrop-blur-sm animate-in fade-in duration-200">
-          <div 
-            className={cn(
-              "bg-card border shadow-2xl overflow-hidden flex flex-col animate-in slide-in-from-right-4 duration-300",
-              sidebarMode === 'components' ? "w-full max-w-2xl h-full rounded-l-3xl" : "w-full h-full"
-            )}
-          >
-            <div className="flex items-center justify-between p-4 border-b bg-muted/20">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                  {sidebarMode === 'components' ? <Layout className="w-4 h-4" /> : <Code className="w-4 h-4" />}
-                </div>
-                <h2 className="font-bold text-sm uppercase tracking-wider">
-                  {sidebarMode === 'components' ? 'Component Editor' : `${sidebarMode} JSON Editor`}
-                </h2>
-              </div>
-              <div className="flex items-center gap-4">
-                {sidebarMode !== 'components' && (
-                  <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest hidden sm:block">
-                    Full Template Mode
-                  </div>
+          {/* Property Editor Panel (positioned beside the sidebar) */}
+          {(selectedDataKey || (sidebarMode !== 'components' && (sidebarMode !== 'principals' || isPrincipalsEditorOpen))) && (
+            <div 
+              className="absolute inset-y-0 right-0 z-30 flex items-center justify-end bg-background/40 backdrop-blur-sm animate-in fade-in duration-200"
+              style={{ left: sidebarWidth }}
+            >
+              <div 
+                className={cn(
+                  "bg-card border-l shadow-2xl overflow-hidden flex flex-col h-full animate-in slide-in-from-right-4 duration-300",
+                  sidebarMode === 'components' ? "w-full max-w-2xl rounded-l-3xl" : "w-full"
                 )}
-                <button 
-                  onClick={() => {
-                    setSelectedDataKey(null)
-                    if (sidebarMode === 'principals') {
-                      useStore.getState().setIsPrincipalsEditorOpen(false)
-                    } else {
-                      useStore.getState().setSidebarMode('components')
-                    }
-                  }}
-                  className="p-2 hover:bg-destructive/10 hover:text-destructive rounded-full transition-all text-muted-foreground"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+              >
+                <div className="flex items-center justify-between p-4 border-b bg-muted/20">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                      {sidebarMode === 'components' ? <Layout className="w-4 h-4" /> : <Code className="w-4 h-4" />}
+                    </div>
+                    <h2 className="font-bold text-sm uppercase tracking-wider">
+                      {sidebarMode === 'components' ? 'Component Editor' : `${sidebarMode} JSON Editor`}
+                    </h2>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    {sidebarMode !== 'components' && (
+                      <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest hidden sm:block">
+                        Full Template Mode
+                      </div>
+                    )}
+                    <button 
+                      onClick={() => {
+                        setSelectedDataKey(null)
+                        if (sidebarMode === 'principals') {
+                          useStore.getState().setIsPrincipalsEditorOpen(false)
+                        } else {
+                          useStore.getState().setSidebarMode('components')
+                        }
+                      }}
+                      className="p-2 hover:bg-destructive/10 hover:text-destructive rounded-full transition-all text-muted-foreground"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+                </div>
+                <div className="flex-1 flex flex-col overflow-hidden">
+                  <PropertyEditor />
+                </div>
               </div>
             </div>
-            <div className="flex-1 flex flex-col overflow-hidden">
-              <PropertyEditor />
-            </div>
-          </div>
-        </div>
+          )}
+        </main>
       )}
 
       {/* Footer Status Bar */}
