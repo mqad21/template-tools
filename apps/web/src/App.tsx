@@ -1,14 +1,15 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useCallback } from 'react'
 import { Sidebar } from './components/Sidebar'
 import { PropertyEditor } from './components/PropertyEditor'
 import { FormPreview } from './components/FormPreview'
 import { useStore } from './store/useStore'
-import { Activity, RefreshCw, Settings, AlertCircle, CheckCircle2, Loader2, Database, Layout, X, FileJson, ShieldCheck, ClipboardList, Code, Cpu, GitCompare, Fingerprint } from 'lucide-react'
+import { Activity, RefreshCw, Settings, AlertCircle, CheckCircle2, Loader2, Database, Layout, X, FileJson, ShieldCheck, ClipboardList, Code, Cpu, GitCompare, Fingerprint, Download } from 'lucide-react'
 import { SettingsDialog } from './components/SettingsDialog'
 import { TemplateSwitcher } from './components/TemplateSwitcher'
 import { EngineManagerDialog } from './components/EngineManagerDialog'
 import { CompareDialog } from './components/CompareDialog'
 import { LoadAssignmentDialog } from './components/LoadAssignmentDialog'
+import { TemplateVersionDialog } from './components/TemplateVersionDialog'
 import { cn } from './lib/utils'
 import { handleSSOCallback } from './lib/oauth'
 
@@ -26,7 +27,11 @@ function App() {
     selectedDataKey,
     sidebarMode,
     isPrincipalsEditorOpen,
-    setSelectedDataKey
+    setSelectedDataKey,
+    assignmentId,
+    fetchAssignmentData,
+    downloadAssignmentJson,
+    lastAssignmentRaw
   } = useStore()
   const [sidebarWidth, setSidebarWidth] = useState(320)
   const isResizingSidebar = React.useRef(false)
@@ -35,11 +40,29 @@ function App() {
   const [isEngineManagerOpen, setIsEngineManagerOpen] = useState(false)
   const [isCompareOpen, setIsCompareOpen] = useState(false)
   const [isLoadAssignmentOpen, setIsLoadAssignmentOpen] = useState(false)
+  const [isTemplateVersionOpen, setIsTemplateVersionOpen] = useState(false)
   const [syncStatus, setSyncStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [syncError, setSyncError] = useState('')
+  const [isRefetchingAssignment, setIsRefetchingAssignment] = useState(false)
 
   const isExtension = typeof window !== 'undefined' && 
     (window.location.protocol === 'chrome-extension:' || !!(window as any).chrome?.runtime?.id);
+
+  const handleRefetchAssignment = async () => {
+    if (!assignmentId || assignmentId === 'preview') return
+    setIsRefetchingAssignment(true)
+    setSyncStatus('loading')
+    try {
+      await fetchAssignmentData(assignmentId)
+      setSyncStatus('success')
+      setTimeout(() => setSyncStatus('idle'), 2000)
+    } catch (err: any) {
+      setSyncStatus('error')
+      setSyncError(err.message || 'Failed to refetch assignment')
+    } finally {
+      setIsRefetchingAssignment(false)
+    }
+  }
 
 
   // Preload Engine Resources & init stored versions
@@ -123,7 +146,7 @@ function App() {
     }
   }, [])
 
-  const handleSync = async () => {
+  const handleSync = useCallback(async () => {
     // Check if token exists in localStorage as fallback
     let currentToken = bearerToken;
     if (!currentToken) {
@@ -159,7 +182,21 @@ function App() {
       setSyncError(error.message || 'Sync failed')
       setTimeout(() => setSyncStatus('idle'), 3000)
     }
-  }
+  }, [bearerToken, currentTemplateId, isExtension, syncFromServer])
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Trigger on Ctrl+S or Cmd+S
+      if ((e.key === 's' || e.key === 'S') && (e.ctrlKey || e.metaKey)) {
+        // If event hasn't been stopped by a child component (like Monaco Editor)
+        e.preventDefault()
+        handleSync()
+      }
+    }
+    
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [handleSync])
 
   if (isLoading) {
     return (
@@ -225,7 +262,16 @@ function App() {
                   )}
                 >
                   <RefreshCw className={cn("w-4 h-4", syncStatus === 'loading' && "animate-spin")} />
-                  {syncStatus === 'loading' ? 'Syncing...' : 'Sync Template'}
+                  {syncStatus === 'loading' ? 'Syncing...' : 'Sync Template (Ctrl+S)'}
+                </button>
+
+                <button 
+                  onClick={() => setIsTemplateVersionOpen(true)}
+                  className="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground rounded-lg transition-all font-bold text-xs"
+                  title="Select Template Version"
+                >
+                  <FileJson className="w-4 h-4" />
+                  Versions
                 </button>
 
                 <button 
@@ -236,6 +282,31 @@ function App() {
                   <Database className="w-4 h-4" />
                   Load Assignment
                 </button>
+
+                  {assignmentId && assignmentId !== 'preview' && (
+                    <>
+                      <button 
+                        onClick={handleRefetchAssignment}
+                        disabled={isRefetchingAssignment || syncStatus === 'loading'}
+                        className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white rounded-lg transition-all font-bold text-xs shadow-sm disabled:opacity-50"
+                        title={`Refetch Assignment Data for ${assignmentId}`}
+                      >
+                        <RefreshCw className={cn("w-4 h-4", isRefetchingAssignment && "animate-spin")} />
+                        {isRefetchingAssignment ? 'Refetching...' : 'Refetch Data'}
+                      </button>
+
+                      {lastAssignmentRaw && (
+                        <button
+                          onClick={downloadAssignmentJson}
+                          className="flex items-center gap-2 px-4 py-2 bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500 hover:text-white rounded-lg transition-all font-bold text-xs shadow-sm"
+                          title={`Download raw data.json for ${assignmentId}`}
+                        >
+                          <Download className="w-4 h-4" />
+                          Download JSON
+                        </button>
+                      )}
+                    </>
+                  )}
 
                 <button 
                   onClick={() => setIsCompareOpen(true)}
@@ -299,7 +370,7 @@ function App() {
                 ) : (
                   <RefreshCw className="w-5 h-5" />
                 )}
-                {syncStatus === 'loading' ? 'Syncing Data...' : 'Synchronize from Server'}
+                {syncStatus === 'loading' ? 'Syncing Data...' : 'Synchronize from Server (Ctrl+S)'}
               </button>
 
               {!isExtension && (
@@ -411,13 +482,13 @@ function App() {
             "fixed bottom-10 right-6 w-12 h-12 rounded-full flex items-center justify-center shadow-2xl transition-all active:scale-90 group z-50",
             syncStatus === 'loading' ? "bg-primary/20 cursor-wait" : "bg-primary hover:bg-primary/90 text-primary-foreground"
           )}
-          title="Sync from Server"
+          title="Sync from Server (Ctrl+S)"
         >
           <RefreshCw className={cn("w-6 h-6", syncStatus === 'loading' && "animate-spin")} />
           
           {/* Tooltip-ish label on hover */}
           <span className="absolute right-full mr-3 px-2 py-1 bg-zinc-900 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-zinc-800">
-            SYNC FROM SERVER
+            SYNC FROM SERVER (Ctrl+S)
           </span>
         </button>
       )}
@@ -440,6 +511,11 @@ function App() {
       <LoadAssignmentDialog
         isOpen={isLoadAssignmentOpen}
         onClose={() => setIsLoadAssignmentOpen(false)}
+      />
+
+      <TemplateVersionDialog
+        isOpen={isTemplateVersionOpen}
+        onClose={() => setIsTemplateVersionOpen(false)}
       />
     </div>
   )

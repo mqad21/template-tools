@@ -59,6 +59,8 @@ interface State {
   previewWidth: number
   previewMode: 'mobile' | 'desktop'
   assignmentId: string
+  lastAssignmentRaw: any | null  // raw server response from last fetchAssignmentData
+  assignmentMeta: { listing: boolean; mode: string } | null  // extracted meta from assignment response
 
   // Engine Version Management
   engineVersions: FormEngineVersion[]
@@ -91,7 +93,7 @@ interface State {
   // Storage actions
   loadCurrentTemplate: () => Promise<void>
   saveToLocalStorage: () => void
-  syncFromServer: () => Promise<void>
+  syncFromServer: (options?: { templateVersion?: string, validationVersion?: string }) => Promise<void>
   setGlobalSettings: (token: string) => void
   addTemplate: (templateId: string) => void
   switchTemplate: (templateId: string) => Promise<void>
@@ -104,6 +106,7 @@ interface State {
   deleteLocalEngineVersion: (version: string) => Promise<void>
   refreshStoredVersions: () => Promise<void>
   fetchAssignmentData: (assignmentId: string) => Promise<void>
+  downloadAssignmentJson: () => void
 }
 
 const STORAGE_KEYS = {
@@ -155,6 +158,8 @@ export const useStore = create<State>((set, get) => ({
   previewWidth: typeof window !== 'undefined' ? Number(localStorage.getItem(STORAGE_KEYS.PREVIEW_WIDTH)) || 450 : 450,
   previewMode: typeof window !== 'undefined' ? (localStorage.getItem(STORAGE_KEYS.PREVIEW_MODE) as 'mobile' | 'desktop') || 'mobile' : 'mobile',
   assignmentId: typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEYS.ASSIGNMENT_ID) || 'preview' : 'preview',
+  lastAssignmentRaw: null,
+  assignmentMeta: null,
 
   // Engine version state
   engineVersions: typeof window !== 'undefined' ? JSON.parse(localStorage.getItem(STORAGE_KEYS.ENGINE_VERSIONS) || '[]') : [],
@@ -458,7 +463,7 @@ export const useStore = create<State>((set, get) => ({
     }, 500)
   },
 
-  syncFromServer: async () => {
+  syncFromServer: async (options) => {
     const { currentTemplateId, bearerToken } = get()
     if (!currentTemplateId || !bearerToken) throw new Error('Missing template ID or token')
 
@@ -504,10 +509,13 @@ export const useStore = create<State>((set, get) => ({
 
       const response = await fetch(`${baseUrl}${path}`, {
         credentials: 'include',
+        cache: 'no-store',
         headers: {
           'Authorization': bearerToken.startsWith('Bearer ') ? bearerToken : `Bearer ${bearerToken}`,
           'Accept': 'application/json, text/plain, */*',
-          'X-Requested-With': 'XMLHttpRequest'
+          'X-Requested-With': 'XMLHttpRequest',
+          'Cache-Control': 'no-cache',
+          'Pragma': 'no-cache'
         }
       })
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)
@@ -515,9 +523,17 @@ export const useStore = create<State>((set, get) => ({
     }
 
     try {
+      let templatePath = `/designer/api/template/develop/file/${currentTemplateId}`;
+      let validationPath = `/designer/api/template/develop/file-validation/${currentTemplateId}`;
+
+      if (options?.templateVersion && options?.validationVersion) {
+        templatePath = `/designer/api/template/file/${currentTemplateId}?templateVersion=${options.templateVersion}&validationVersion=${options.validationVersion}`;
+        validationPath = `/designer/api/template/file-validation/${currentTemplateId}?templateVersion=${options.templateVersion}&validationVersion=${options.validationVersion}`;
+      }
+
       const [template, validation] = await Promise.all([
-        fetchData(`/designer/api/template/develop/file/${currentTemplateId}`),
-        fetchData(`/designer/api/template/develop/file-validation/${currentTemplateId}`)
+        fetchData(templatePath),
+        fetchData(validationPath)
       ])
 
       set({ 
@@ -765,6 +781,17 @@ export const useStore = create<State>((set, get) => ({
         result = await res.json()
       }
 
+      // Simpan raw response agar bisa di-download
+      set({ lastAssignmentRaw: result })
+
+      // Ekstrak meta: listing & mode
+      const listing = result?.data?.listing === true || result?.data?.listing === 'true'
+      const rawMode: string = String(result?.data?.mode ?? '')
+      // mode dari API bisa berbentuk '[CAPI]', '[CAWI]', dll — ambil nilai dalam tanda kurung siku
+      const modeMatch = rawMode.match(/\[([A-Z]+)\]/)
+      const mode = modeMatch ? modeMatch[1] : rawMode || 'CAPI'
+      set({ assignmentMeta: { listing, mode } })
+
       if (result?.data?.pre_defined_data) {
         try {
           const preDataObj = JSON.parse(result.data.pre_defined_data)
@@ -788,5 +815,38 @@ export const useStore = create<State>((set, get) => ({
       console.error('Failed to fetch assignment data:', error)
       throw error
     }
+  },
+
+  downloadAssignmentJson: () => {
+    const { lastAssignmentRaw, assignmentId } = get()
+    if (!lastAssignmentRaw) {
+      console.warn('No raw assignment data to download')
+      return
+    }
+
+    let parsed: any
+    try {
+      parsed = typeof lastAssignmentRaw?.data?.data === 'string'
+        ? JSON.parse(lastAssignmentRaw.data.data)
+        : lastAssignmentRaw?.data?.data
+    } catch (e) {
+      console.error('Failed to parse data.data for download', e)
+      return
+    }
+
+    if (parsed == null) {
+      console.warn('data.data is empty, nothing to download')
+      return
+    }
+
+    const blob = new Blob([JSON.stringify(parsed, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `assignment_${assignmentId || 'data'}.json`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
   },
 }))

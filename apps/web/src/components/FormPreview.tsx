@@ -1,9 +1,9 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react'
-import { useStore } from '../store/useStore'
-import { Eye, Loader2, AlertCircle, RefreshCw, Save, Check, Cpu, Settings2, X, Download } from 'lucide-react'
-import { cn } from '../lib/utils'
 import JSZip from 'jszip'
-import { getEngine, createBlobUrls } from '../lib/engineStorage'
+import { AlertCircle, Check, Database, Download, Eye, Loader2, RefreshCw, Save, Settings2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { createBlobUrls, getEngine } from '../lib/engineStorage'
+import { cn } from '../lib/utils'
+import { useStore } from '../store/useStore'
 import { EngineConfigDialog } from './EngineConfigDialog'
 
 const STATIC_JS_URL = "/engine/fasih-form.js";
@@ -28,6 +28,8 @@ export const FormPreview = () => {
     selectedEngineVersion,
     assignmentId,
     setAssignmentId,
+    fetchAssignmentData,
+    assignmentMeta,
   } = useStore()
 
   const [loading, setLoading] = useState(true)
@@ -41,6 +43,20 @@ export const FormPreview = () => {
   const innerTimerRef = useRef<any>(null)
   const [reloadKey, setReloadKey] = useState(0)
   const [saveStatus, setSaveStatus] = useState<'idle' | 'success'>('idle')
+  const [isRefetchingAssignment, setIsRefetchingAssignment] = useState(false)
+
+  const handleRefetchAssignment = async () => {
+    if (!assignmentId || assignmentId === 'preview') return
+    setIsRefetchingAssignment(true)
+    try {
+      await fetchAssignmentData(assignmentId)
+      setReloadKey(k => k + 1)
+    } catch (e: any) {
+      console.error('Refetch assignment failed:', e)
+    } finally {
+      setIsRefetchingAssignment(false)
+    }
+  }
 
   // Form Engine Config
   const [showConfig, setShowConfig] = useState(false)
@@ -89,6 +105,17 @@ export const FormPreview = () => {
       setPrincipalsJson('[]')
     }
   }, [principalInput])
+
+  // Auto-update cfgMode & cfgInitialMode saat assignment di-load
+  useEffect(() => {
+    if (!assignmentMeta) return
+    // initialMode: 1 jika listing, 2 jika bukan listing
+    setCfgInitialMode(assignmentMeta.listing ? '1' : '2')
+    // mode: ambil langsung dari meta (sudah di-parse dari '[CAPI]' -> 'CAPI')
+    if (assignmentMeta.mode) {
+      setCfgMode(assignmentMeta.mode)
+    }
+  }, [assignmentMeta])
 
   const handleReload = () => {
     setError(null)
@@ -507,6 +534,16 @@ export const FormPreview = () => {
             <button onClick={handleDownloadZip} className="p-2 hover:bg-muted rounded-xl text-muted-foreground transition-colors" title="Download Assets ZIP">
               <Download className="w-4 h-4" />
             </button>
+            {assignmentId && assignmentId !== 'preview' && (
+              <button 
+                onClick={handleRefetchAssignment} 
+                disabled={isRefetchingAssignment}
+                className="p-2 hover:bg-muted rounded-xl text-emerald-600 dark:text-emerald-400 transition-colors disabled:opacity-50" 
+                title={`Refetch Assignment Data (${assignmentId})`}
+              >
+                <Database className={cn("w-4 h-4", isRefetchingAssignment && "animate-spin")} />
+              </button>
+            )}
             <button onClick={handleReload} className="p-2 hover:bg-muted rounded-xl text-muted-foreground transition-colors" title="Force Reload">
               <RefreshCw className={cn("w-4 h-4", isRendering && "animate-spin")} />
             </button>

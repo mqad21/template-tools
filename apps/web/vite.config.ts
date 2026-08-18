@@ -17,21 +17,41 @@ export default defineConfig({
       '/api/proxy-sm': {
         target: 'https://fasih-sm.bps.go.id',
         changeOrigin: true,
+        cookiePathRewrite: '/',
         rewrite: (path) => path.replace(/^\/api\/proxy-sm/, ''),
+        configure: (proxy) => {
+          proxy.on('proxyRes', (proxyRes) => {
+            if (proxyRes.headers.location && proxyRes.headers.location.startsWith('/')) {
+              proxyRes.headers.location = '/api/proxy-sm' + proxyRes.headers.location
+            }
+          })
+        }
       },
       '/api/proxy': {
         target: 'https://fasih-survey.bps.go.id',
         changeOrigin: true,
-        rewrite: (path) => {
-          // This allows you to call /api/proxy/designer/api/...
-          // instead of /api/proxy?url=https://...
-          return path.replace(/^\/api\/proxy/, '')
-        },
+        cookiePathRewrite: '/',
+        rewrite: (path) => path.replace(/^\/api\/proxy/, ''),
+        configure: (proxy) => {
+          proxy.on('proxyRes', (proxyRes) => {
+            if (proxyRes.headers.location && proxyRes.headers.location.startsWith('/')) {
+              proxyRes.headers.location = '/api/proxy' + proxyRes.headers.location
+            }
+          })
+        }
       },
       '/api/sso': {
         target: 'https://sso.bps.go.id',
         changeOrigin: true,
+        cookiePathRewrite: '/',
         rewrite: (path) => path.replace(/^\/api\/sso/, ''),
+        configure: (proxy) => {
+          proxy.on('proxyRes', (proxyRes) => {
+            if (proxyRes.headers.location && proxyRes.headers.location.startsWith('/')) {
+              proxyRes.headers.location = '/api/sso' + proxyRes.headers.location
+            }
+          })
+        }
       }
     }
   }

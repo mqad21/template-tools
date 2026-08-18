@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { Database, X, Download, Code } from 'lucide-react'
+import React, { useState, useEffect } from 'react'
+import { Database, X, Download, Code, RefreshCw } from 'lucide-react'
 import { useStore } from '../store/useStore'
 import { cn } from '../lib/utils'
 
@@ -12,9 +12,33 @@ export const LoadAssignmentDialog: React.FC<LoadAssignmentDialogProps> = ({ isOp
   const [inputData, setInputData] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
-  const { fetchAssignmentData, setPreset, setResponse, setAssignmentId } = useStore()
+  const { fetchAssignmentData, setPreset, setResponse, setAssignmentId, assignmentId } = useStore()
+
+  const hasActiveAssignment = Boolean(assignmentId && assignmentId !== 'preview')
+
+  useEffect(() => {
+    if (isOpen && hasActiveAssignment && !inputData) {
+      setInputData(assignmentId)
+    }
+  }, [isOpen, hasActiveAssignment, assignmentId])
 
   if (!isOpen) return null
+
+  const handleRefetchCurrent = async () => {
+    if (!hasActiveAssignment) return
+    setStatus('loading')
+    try {
+      await fetchAssignmentData(assignmentId)
+      setStatus('success')
+      setTimeout(() => {
+        setStatus('idle')
+        onClose()
+      }, 1000)
+    } catch (e: any) {
+      setStatus('error')
+      setErrorMsg(e.message || 'Failed to refetch assignment')
+    }
+  }
 
   const handleLoad = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -106,6 +130,24 @@ export const LoadAssignmentDialog: React.FC<LoadAssignmentDialogProps> = ({ isOp
         </div>
 
         <form onSubmit={handleLoad} className="p-6 space-y-6">
+          {hasActiveAssignment && (
+            <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Current Assignment ID</p>
+                <p className="text-xs font-mono font-semibold truncate text-foreground">{assignmentId}</p>
+              </div>
+              <button
+                type="button"
+                onClick={handleRefetchCurrent}
+                disabled={status === 'loading'}
+                className="px-3 py-1.5 bg-emerald-500 text-white hover:bg-emerald-600 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 shrink-0 shadow-sm disabled:opacity-50"
+              >
+                <RefreshCw className={cn("w-3 h-3", status === 'loading' && "animate-spin")} />
+                Refetch
+              </button>
+            </div>
+          )}
+
           <div className="space-y-2">
             <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
               <Code className="w-3 h-3" />

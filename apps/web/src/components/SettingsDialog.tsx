@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react'
-import { Key, Settings, X, Save, Check, Globe, Shield } from 'lucide-react'
+import React, { useState, useEffect, useRef } from 'react'
+import { Key, Settings, X, Globe, Shield, Copy, Check, Eye, EyeOff, Trash2, LogIn, Wifi, WifiOff } from 'lucide-react'
 import { useStore } from '../store/useStore'
 import { loginWithSSO } from '../lib/oauth'
 import { cn } from '../lib/utils'
@@ -10,161 +10,213 @@ interface SettingsDialogProps {
 }
 
 export const SettingsDialog: React.FC<SettingsDialogProps> = ({ isOpen, onClose }) => {
-  const { 
-    bearerToken, 
-    useProxy,
-    setGlobalSettings,
-    setUseProxy
-  } = useStore()
+  const { bearerToken, useProxy, setGlobalSettings, setUseProxy } = useStore()
 
   const [token, setToken] = useState(bearerToken)
-  const [localUseProxy, setLocalUseProxy] = useState(useProxy)
-  const [isSaved, setIsSaved] = useState(false)
+  const [showToken, setShowToken] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const [savedToken, setSavedToken] = useState(false)
+  const saveTimerRef = useRef<any>(null)
 
   useEffect(() => {
     if (isOpen) {
       setToken(bearerToken)
-      setLocalUseProxy(useProxy)
-      setIsSaved(false)
+      setShowToken(false)
+      setCopied(false)
     }
-  }, [isOpen, bearerToken, useProxy])
+  }, [isOpen, bearerToken])
 
   if (!isOpen) return null
 
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault()
-    setGlobalSettings(token)
-    setUseProxy(localUseProxy)
-    setIsSaved(true)
-    setTimeout(() => {
-      setIsSaved(false)
-      onClose()
-    }, 1000)
+  // Auto-persist token with debounce
+  const handleTokenChange = (val: string) => {
+    setToken(val)
+    clearTimeout(saveTimerRef.current)
+    saveTimerRef.current = setTimeout(() => {
+      setGlobalSettings(val)
+      setSavedToken(true)
+      setTimeout(() => setSavedToken(false), 1500)
+    }, 600)
   }
 
+  const handleCopy = () => {
+    if (!token) return
+    navigator.clipboard.writeText(token)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
+
+  const handleClear = () => {
+    setToken('')
+    setGlobalSettings('')
+  }
+
+  const handleProxyToggle = () => {
+    setUseProxy(!useProxy)
+  }
+
+  const tokenPreview = token
+    ? showToken
+      ? token
+      : token.slice(0, 12) + '••••••••••••' + token.slice(-4)
+    : ''
+
+  const hasToken = Boolean(token)
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div 
-        className="w-full max-w-md bg-card border rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-300"
-      >
-        <div className="flex items-center justify-between p-6 border-b">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-              <Settings className="w-5 h-5" />
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-background/70 backdrop-blur-sm animate-in fade-in duration-200"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <div className="w-full max-w-sm bg-card border rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-in slide-in-from-bottom-4 duration-300">
+
+        {/* Header */}
+        <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+              <Settings className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-lg font-bold">Studio Settings</h2>
-              <p className="text-xs text-muted-foreground leading-none mt-1">Configure sync and editor preferences</p>
+              <h2 className="text-sm font-bold leading-none">Settings</h2>
+              <p className="text-[10px] text-muted-foreground mt-0.5">Auto-saved to browser</p>
             </div>
           </div>
-          <button 
-            onClick={onClose}
-            className="p-2 hover:bg-muted rounded-full transition-colors"
-          >
+          <button onClick={onClose} className="p-1.5 hover:bg-muted rounded-full transition-colors text-muted-foreground">
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSave} className="p-6 space-y-6">
-          <div className="space-y-6">
-            {/* Bearer Token */}
-            <div className="space-y-2">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center justify-between gap-2">
-                <span className="flex items-center gap-2">
-                  <Key className="w-3 h-3" />
-                  Global Bearer Token
-                </span>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => loginWithSSO('pegawai')}
-                    className="px-2 py-1 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground rounded text-[10px] transition-colors"
-                  >
-                    SSO Pegawai
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => loginWithSSO('eksternal')}
-                    className="px-2 py-1 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground rounded text-[10px] transition-colors"
-                  >
-                    SSO Eksternal
-                  </button>
-                </div>
+        <div className="p-5 space-y-4">
+
+          {/* Bearer Token */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
+                <Key className="w-3 h-3" />
+                Bearer Token
               </label>
-              <textarea
-                placeholder="Paste your bearer token here or click one of the Login SSO buttons..."
-                className="w-full px-4 py-2.5 min-h-[120px] bg-background border rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none"
-                value={token}
-                onChange={(e) => setToken(e.target.value)}
-              />
+              <div className="flex items-center gap-1">
+                {savedToken && (
+                  <span className="text-[9px] font-bold text-green-600 animate-in fade-in">Saved ✓</span>
+                )}
+                {hasToken && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setShowToken(v => !v)}
+                      className="p-1 rounded text-muted-foreground hover:text-foreground transition-colors"
+                      title={showToken ? 'Hide token' : 'Show token'}
+                    >
+                      {showToken ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="p-1 rounded text-muted-foreground hover:text-foreground transition-colors"
+                      title="Copy token"
+                    >
+                      {copied ? <Check className="w-3 h-3 text-green-500" /> : <Copy className="w-3 h-3" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleClear}
+                      className="p-1 rounded text-muted-foreground hover:text-destructive transition-colors"
+                      title="Clear token"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
 
-            {/* Proxy Toggle */}
-            <div className="p-4 bg-muted/20 rounded-xl space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-bold">API Proxy</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setLocalUseProxy(!localUseProxy)}
-                  className={cn(
-                    "relative inline-flex h-5 w-10 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                    localUseProxy ? "bg-primary" : "bg-muted-foreground/30"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "pointer-events-none block h-4 w-4 rounded-full bg-background shadow-lg ring-0 transition-transform",
-                      localUseProxy ? "translate-x-5" : "translate-x-1"
-                    )}
-                  />
-                </button>
-              </div>
-              <p className="text-[10px] text-muted-foreground leading-relaxed">
-                {localUseProxy 
-                  ? "Bypass CORS using Vercel's server. Use this for public APIs."
-                  : "Fetch directly from your browser. Necessary for VPN/Internal APIs (Requires a CORS-bypass extension)."
-                }
-              </p>
+            <textarea
+              placeholder="Paste bearer token here..."
+              className="w-full px-3 py-2.5 bg-background border rounded-xl text-[11px] font-mono focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none leading-relaxed"
+              style={{ minHeight: 72 }}
+              value={showToken ? token : tokenPreview}
+              onFocus={() => setShowToken(true)}
+              onBlur={() => setShowToken(false)}
+              onChange={(e) => handleTokenChange(e.target.value)}
+              spellCheck={false}
+            />
+
+            {/* SSO Buttons */}
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => loginWithSSO('pegawai')}
+                className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-primary/8 text-primary border border-primary/20 hover:bg-primary hover:text-primary-foreground rounded-xl text-[10px] font-bold transition-all"
+              >
+                <LogIn className="w-3 h-3" />
+                SSO Pegawai
+              </button>
+              <button
+                type="button"
+                onClick={() => loginWithSSO('eksternal')}
+                className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-muted text-muted-foreground hover:bg-muted/80 rounded-xl text-[10px] font-bold transition-all"
+              >
+                <Globe className="w-3 h-3" />
+                SSO Eksternal
+              </button>
             </div>
           </div>
 
-          <div className="pt-2">
-            <button
-              type="submit"
+          {/* Divider */}
+          <div className="border-t" />
+
+          {/* Proxy Toggle */}
+          <div
+            className={cn(
+              "flex items-center justify-between p-3.5 rounded-xl border cursor-pointer transition-all select-none",
+              useProxy
+                ? "bg-primary/5 border-primary/20"
+                : "bg-muted/30 border-transparent"
+            )}
+            onClick={handleProxyToggle}
+          >
+            <div className="flex items-center gap-2.5">
+              {useProxy
+                ? <Wifi className="w-4 h-4 text-primary" />
+                : <WifiOff className="w-4 h-4 text-muted-foreground" />
+              }
+              <div>
+                <p className="text-xs font-bold leading-none">
+                  {useProxy ? 'Proxy Mode' : 'Direct Mode'}
+                </p>
+                <p className="text-[10px] text-muted-foreground mt-0.5 leading-tight">
+                  {useProxy
+                    ? 'Via Vercel proxy — for public APIs'
+                    : 'Direct fetch — needs CORS extension'}
+                </p>
+              </div>
+            </div>
+            {/* Toggle */}
+            <div
               className={cn(
-                "w-full px-4 py-3 text-sm font-bold rounded-xl shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2",
-                isSaved 
-                  ? "bg-green-500 text-white shadow-green-500/20" 
-                  : "bg-primary text-primary-foreground shadow-primary/20 hover:opacity-90"
+                "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors",
+                useProxy ? "bg-primary" : "bg-muted-foreground/30"
               )}
             >
-              {isSaved ? (
-                <>
-                  <Check className="w-4 h-4" />
-                  Settings Saved
-                </>
-              ) : (
-                <>
-                  <Save className="w-4 h-4" />
-                  Save Settings
-                </>
-              )}
-            </button>
+              <span
+                className={cn(
+                  "pointer-events-none block h-4 w-4 rounded-full bg-white shadow-sm ring-0 transition-transform",
+                  useProxy ? "translate-x-4" : "translate-x-0.5"
+                )}
+              />
+            </div>
           </div>
-        </form>
 
-        <div className="p-4 bg-muted/30 border-t text-center space-y-1">
-          <p className="text-[9px] text-muted-foreground leading-tight italic">
-            Note: All template data is still stored locally in your browser.
-          </p>
-          {!localUseProxy && (
-            <p className="text-[9px] text-primary font-bold animate-pulse">
-              ⚠️ Direct mode requires a CORS-bypass browser extension.
-            </p>
-          )}
+        </div>
+
+        {/* Footer */}
+        <div className="px-5 pb-5">
+          <button
+            onClick={onClose}
+            className="w-full py-2.5 bg-muted hover:bg-muted/80 text-muted-foreground text-xs font-bold rounded-xl transition-all"
+          >
+            Done
+          </button>
         </div>
       </div>
     </div>

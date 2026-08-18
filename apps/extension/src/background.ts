@@ -59,10 +59,13 @@ async function handleFetchFromBps(path: string, token: string, domain: string, s
       func: async (fetchPath, bearerToken, fetchDomain) => {
         try {
           const response = await fetch(`${fetchDomain}${fetchPath}`, {
+            cache: 'no-store',
             headers: {
               'Authorization': bearerToken.startsWith('Bearer ') ? bearerToken : `Bearer ${bearerToken}`,
               'Accept': 'application/json, text/plain, */*',
-              'X-Requested-With': 'XMLHttpRequest'
+              'X-Requested-With': 'XMLHttpRequest',
+              'Cache-Control': 'no-cache',
+              'Pragma': 'no-cache'
             }
           });
           
