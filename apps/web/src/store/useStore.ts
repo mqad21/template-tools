@@ -105,7 +105,7 @@ interface State {
   downloadEngineVersion: (version: FormEngineVersion) => Promise<void>
   deleteLocalEngineVersion: (version: string) => Promise<void>
   refreshStoredVersions: () => Promise<void>
-  fetchAssignmentData: (assignmentId: string) => Promise<void>
+  fetchAssignmentData: (assignmentId: string, options?: { withDetail?: boolean }) => Promise<void>
   downloadAssignmentJson: () => void
 }
 
@@ -135,6 +135,7 @@ const VERSION_CACHE_TTL_MS = 30 * 60 * 1000
 
 
 let saveDebounceTimer: any = null;
+let previewWidthDebounceTimer: any = null;
 
 export const useStore = create<State>((set, get) => ({
   sidebarMode: 'components',
@@ -178,7 +179,11 @@ export const useStore = create<State>((set, get) => ({
   },
   setPreviewWidth: (previewWidth) => {
     set({ previewWidth })
-    localStorage.setItem(STORAGE_KEYS.PREVIEW_WIDTH, String(previewWidth))
+    // Debounce localStorage write to avoid hammering storage on every mouse-move pixel
+    if (previewWidthDebounceTimer) clearTimeout(previewWidthDebounceTimer)
+    previewWidthDebounceTimer = setTimeout(() => {
+      localStorage.setItem(STORAGE_KEYS.PREVIEW_WIDTH, String(previewWidth))
+    }, 300)
   },
   setPreviewMode: (previewMode) => {
     set({ previewMode })
@@ -459,8 +464,7 @@ export const useStore = create<State>((set, get) => ({
         set({ availableTemplateIds: newList })
         localStorage.setItem(STORAGE_KEYS.ID_LIST, JSON.stringify(newList))
       }
-      console.log(`Saved template ${id} to localStorage`)
-    }, 500)
+    }, 1000)
   },
 
   syncFromServer: async (options) => {
@@ -750,7 +754,7 @@ export const useStore = create<State>((set, get) => ({
     set({ storedEngineVersions: stored })
   },
 
-  fetchAssignmentData: async (assignmentId) => {
+  fetchAssignmentData: async (assignmentId, options = { withDetail: true }) => {
     const { bearerToken } = get()
     if (!bearerToken) throw new Error('Missing token')
 
@@ -784,13 +788,15 @@ export const useStore = create<State>((set, get) => ({
       // Simpan raw response agar bisa di-download
       set({ lastAssignmentRaw: result })
 
-      // Ekstrak meta: listing & mode
-      const listing = result?.data?.listing === true || result?.data?.listing === 'true'
-      const rawMode: string = String(result?.data?.mode ?? '')
-      // mode dari API bisa berbentuk '[CAPI]', '[CAWI]', dll — ambil nilai dalam tanda kurung siku
-      const modeMatch = rawMode.match(/\[([A-Z]+)\]/)
-      const mode = modeMatch ? modeMatch[1] : rawMode || 'CAPI'
-      set({ assignmentMeta: { listing, mode } })
+      // Ekstrak meta: listing & mode jika withDetail == true
+      if (options?.withDetail) {
+        const listing = result?.data?.listing === true || result?.data?.listing === 'true'
+        const rawMode: string = String(result?.data?.mode ?? '')
+        // mode dari API bisa berbentuk '[CAPI]', '[CAWI]', dll — ambil nilai dalam tanda kurung siku
+        const modeMatch = rawMode.match(/\[([A-Z]+)\]/)
+        const mode = modeMatch ? modeMatch[1] : rawMode || 'CAPI'
+        set({ assignmentMeta: { listing, mode } })
+      }
 
       if (result?.data?.pre_defined_data) {
         try {

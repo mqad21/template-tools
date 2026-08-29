@@ -5,28 +5,27 @@ import { cn } from '../lib/utils'
 import Editor from '@monaco-editor/react'
 
 export const PropertyEditor = () => {
-  const { 
-    template, 
-    validation, 
-    preset,
-    response,
-    principalInput,
-    selectedDataKey, 
-    sidebarMode,
-    setSidebarMode,
-    setSelectedDataKey,
-    updateComponent, 
-    updateValidation,
-    updatePresetEntry,
-    updateResponseEntry,
-    setPreset,
-    setResponse,
-    setTemplate,
-    setValidation,
-    setPrincipalInput,
-    setIsPrincipalsEditorOpen,
-    componentMap
-  } = useStore()
+  // Granular selectors
+  const template = useStore(s => s.template)
+  const validation = useStore(s => s.validation)
+  const preset = useStore(s => s.preset)
+  const response = useStore(s => s.response)
+  const principalInput = useStore(s => s.principalInput)
+  const selectedDataKey = useStore(s => s.selectedDataKey)
+  const sidebarMode = useStore(s => s.sidebarMode)
+  const setSidebarMode = useStore(s => s.setSidebarMode)
+  const setSelectedDataKey = useStore(s => s.setSelectedDataKey)
+  const updateComponent = useStore(s => s.updateComponent)
+  const updateValidation = useStore(s => s.updateValidation)
+  const updatePresetEntry = useStore(s => s.updatePresetEntry)
+  const updateResponseEntry = useStore(s => s.updateResponseEntry)
+  const setPreset = useStore(s => s.setPreset)
+  const setResponse = useStore(s => s.setResponse)
+  const setTemplate = useStore(s => s.setTemplate)
+  const setValidation = useStore(s => s.setValidation)
+  const setPrincipalInput = useStore(s => s.setPrincipalInput)
+  const setIsPrincipalsEditorOpen = useStore(s => s.setIsPrincipalsEditorOpen)
+  const componentMap = useStore(s => s.componentMap)
 
   const [localComponent, setLocalComponent] = useState<Component | null>(null)
   const [localValidation, setLocalValidation] = useState<TestFunction | null>(null)

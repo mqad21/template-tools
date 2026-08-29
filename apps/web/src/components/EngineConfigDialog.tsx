@@ -90,7 +90,9 @@ export const EngineConfigDialog: React.FC<EngineConfigDialogProps> = ({
   }
 
   const handleAddRow = () => {
-    const newRow: Record<string, any> = {}
+    const newRow: Record<string, any> = {
+      assignmentId: '',
+    }
     for (let i = 1; i <= 10; i++) {
       newRow[`data${i}`] = ''
     }
@@ -628,9 +630,10 @@ export const EngineConfigDialog: React.FC<EngineConfigDialogProps> = ({
                         </div>
                       )}
                       <div className="h-[228px] overflow-auto custom-scrollbar">
-                        <table className="w-full text-left border-collapse text-[10px] min-w-[1100px]">
+                        <table className="w-full text-left border-collapse text-[10px] min-w-[1250px]">
                           <thead>
                             <tr className="bg-muted/30 border-b border-border/40 text-muted-foreground font-black uppercase tracking-widest text-[8px] sticky top-0 z-10 bg-zinc-900">
+                              <th className="py-2 px-3 min-w-[140px]">Assignment ID</th>
                               {Array.from({ length: 10 }).map((_, i) => (
                                 <th key={i} className="py-2 px-3 min-w-[100px]">Data {i + 1}</th>
                               ))}
@@ -640,6 +643,28 @@ export const EngineConfigDialog: React.FC<EngineConfigDialogProps> = ({
                           <tbody className="divide-y divide-border/20 font-mono text-[9px]">
                             {parsedPrincipals.map((p, idx) => (
                               <tr key={idx} className="hover:bg-muted/10 transition-colors">
+                                <td className="py-1 px-2 min-w-[140px]">
+                                  <input
+                                    type="text"
+                                    value={p.assignmentId !== undefined ? String(p.assignmentId) : ''}
+                                    onChange={(e) => {
+                                      let v: any = e.target.value
+                                      if (v === 'true') v = true
+                                      else if (v === 'false') v = false
+                                      else if (v !== '' && !isNaN(Number(v))) v = Number(v)
+                                      else if (v.trim().startsWith('{') || v.trim().startsWith('[')) {
+                                        try {
+                                          v = JSON.parse(v)
+                                        } catch (err) {
+                                          // Fallback to string
+                                        }
+                                      }
+                                      handleTableChange(idx, 'assignmentId', v)
+                                    }}
+                                    className="w-full bg-transparent border-0 text-foreground text-xs outline-none focus:ring-1 focus:ring-primary/40 rounded px-1.5 py-1 text-zinc-100"
+                                    placeholder="Assignment ID"
+                                  />
+                                </td>
                                 {Array.from({ length: 10 }).map((_, i) => {
                                   const fieldName = `data${i + 1}`
                                   return (
@@ -681,7 +706,7 @@ export const EngineConfigDialog: React.FC<EngineConfigDialogProps> = ({
                             ))}
                             {parsedPrincipals.length === 0 && (
                               <tr>
-                                <td colSpan={11} className="py-8 text-center text-muted-foreground font-sans text-xs">
+                                <td colSpan={12} className="py-8 text-center text-muted-foreground font-sans text-xs">
                                   No active entries. Click the button below to add one.
                                 </td>
                               </tr>

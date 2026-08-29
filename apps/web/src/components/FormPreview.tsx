@@ -1,5 +1,5 @@
 import JSZip from 'jszip'
-import { AlertCircle, Check, Database, Download, Eye, Loader2, RefreshCw, Save, Settings2 } from 'lucide-react'
+import { AlertCircle, Check, Database, Download, Eye, Loader2, RefreshCw, Save, Settings2, Sliders, ChevronDown } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { createBlobUrls, getEngine } from '../lib/engineStorage'
 import { cn } from '../lib/utils'
@@ -18,19 +18,18 @@ declare global {
 }
 
 export const FormPreview = () => {
-  const {
-    template,
-    validation,
-    preset,
-    response,
-    principalInput,
-    previewMode,
-    selectedEngineVersion,
-    assignmentId,
-    setAssignmentId,
-    fetchAssignmentData,
-    assignmentMeta,
-  } = useStore()
+  // Granular selectors — prevents re-render from unrelated state (e.g., previewWidth)
+  const template = useStore(s => s.template)
+  const validation = useStore(s => s.validation)
+  const preset = useStore(s => s.preset)
+  const response = useStore(s => s.response)
+  const principalInput = useStore(s => s.principalInput)
+  const previewMode = useStore(s => s.previewMode)
+  const selectedEngineVersion = useStore(s => s.selectedEngineVersion)
+  const assignmentId = useStore(s => s.assignmentId)
+  const setAssignmentId = useStore(s => s.setAssignmentId)
+  const fetchAssignmentData = useStore(s => s.fetchAssignmentData)
+  const assignmentMeta = useStore(s => s.assignmentMeta)
 
   const [loading, setLoading] = useState(true)
   const [isRendering, setIsRendering] = useState(false)
@@ -44,12 +43,24 @@ export const FormPreview = () => {
   const [reloadKey, setReloadKey] = useState(0)
   const [saveStatus, setSaveStatus] = useState<'idle' | 'success'>('idle')
   const [isRefetchingAssignment, setIsRefetchingAssignment] = useState(false)
+  const [isRefetchMenuOpen, setIsRefetchMenuOpen] = useState(false)
+  const refetchMenuRef = useRef<HTMLDivElement>(null)
 
-  const handleRefetchAssignment = async () => {
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (refetchMenuRef.current && !refetchMenuRef.current.contains(event.target as Node)) {
+        setIsRefetchMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  const handleRefetchAssignment = async (withDetail = false) => {
     if (!assignmentId || assignmentId === 'preview') return
     setIsRefetchingAssignment(true)
     try {
-      await fetchAssignmentData(assignmentId)
+      await fetchAssignmentData(assignmentId, { withDetail })
       setReloadKey(k => k + 1)
     } catch (e: any) {
       console.error('Refetch assignment failed:', e)
@@ -535,14 +546,70 @@ export const FormPreview = () => {
               <Download className="w-4 h-4" />
             </button>
             {assignmentId && assignmentId !== 'preview' && (
-              <button 
-                onClick={handleRefetchAssignment} 
-                disabled={isRefetchingAssignment}
-                className="p-2 hover:bg-muted rounded-xl text-emerald-600 dark:text-emerald-400 transition-colors disabled:opacity-50" 
-                title={`Refetch Assignment Data (${assignmentId})`}
-              >
-                <Database className={cn("w-4 h-4", isRefetchingAssignment && "animate-spin")} />
-              </button>
+              <div className="relative" ref={refetchMenuRef}>
+                <button 
+                  onClick={() => setIsRefetchMenuOpen(v => !v)}
+                  disabled={isRefetchingAssignment}
+                  className={cn(
+                    "p-2 rounded-xl transition-colors disabled:opacity-50 flex items-center gap-1",
+                    isRefetchMenuOpen 
+                      ? "bg-emerald-500 text-white" 
+                      : "hover:bg-muted text-emerald-600 dark:text-emerald-400"
+                  )}
+                  title={`Refetch options (${assignmentId})`}
+                >
+                  <Database className={cn("w-4 h-4", isRefetchingAssignment && "animate-spin")} />
+                  <ChevronDown className={cn("w-3 h-3 transition-transform", isRefetchMenuOpen && "rotate-180")} />
+                </button>
+
+                {isRefetchMenuOpen && (
+                  <div className="absolute top-full right-0 mt-2 w-64 bg-card border rounded-xl shadow-2xl z-50 overflow-hidden animate-in zoom-in-95 slide-in-from-top-2 duration-200 p-1.5 space-y-1">
+                    <div className="px-2.5 py-1.5 border-b bg-muted/30 -mx-1.5 -mt-1.5 mb-1">
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Refetch Options</p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsRefetchMenuOpen(false)
+                        handleRefetchAssignment(false)
+                      }}
+                      disabled={isRefetchingAssignment}
+                      className="w-full flex items-start gap-2.5 p-2 rounded-lg text-left hover:bg-muted transition-colors group cursor-pointer"
+                    >
+                      <div className="p-1.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors mt-0.5 shrink-0">
+                        <Database className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">Refetch Data Only</p>
+                        <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+                          Perbarui preset & data jawaban saja (pertahankan mode/listing).
+                        </p>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsRefetchMenuOpen(false)
+                        handleRefetchAssignment(true)
+                      }}
+                      disabled={isRefetchingAssignment}
+                      className="w-full flex items-start gap-2.5 p-2 rounded-lg text-left hover:bg-muted transition-colors group cursor-pointer"
+                    >
+                      <div className="p-1.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 group-hover:bg-sky-500 group-hover:text-white transition-colors mt-0.5 shrink-0">
+                        <Sliders className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">Refetch with Assignment Detail</p>
+                        <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+                          Perbarui data & reset mode serta listing dari server.
+                        </p>
+                      </div>
+                    </button>
+                  </div>
+                )}
+              </div>
             )}
             <button onClick={handleReload} className="p-2 hover:bg-muted rounded-xl text-muted-foreground transition-colors" title="Force Reload">
               <RefreshCw className={cn("w-4 h-4", isRendering && "animate-spin")} />

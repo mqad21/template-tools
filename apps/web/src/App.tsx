@@ -1,9 +1,9 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import React, { useEffect, useState, useCallback, useRef } from 'react'
 import { Sidebar } from './components/Sidebar'
 import { PropertyEditor } from './components/PropertyEditor'
 import { FormPreview } from './components/FormPreview'
 import { useStore } from './store/useStore'
-import { Activity, RefreshCw, Settings, AlertCircle, CheckCircle2, Loader2, Database, Layout, X, FileJson, ShieldCheck, ClipboardList, Code, Cpu, GitCompare, Fingerprint, Download } from 'lucide-react'
+import { Activity, RefreshCw, Settings, AlertCircle, CheckCircle2, Loader2, Database, Layout, X, FileJson, ShieldCheck, ClipboardList, Code, Cpu, GitCompare, Fingerprint, Download, ChevronDown, Sliders } from 'lucide-react'
 import { SettingsDialog } from './components/SettingsDialog'
 import { TemplateSwitcher } from './components/TemplateSwitcher'
 import { EngineManagerDialog } from './components/EngineManagerDialog'
@@ -14,25 +14,24 @@ import { cn } from './lib/utils'
 import { handleSSOCallback } from './lib/oauth'
 
 function App() {
-  const { 
-    loadCurrentTemplate, 
-    template, 
-    syncFromServer, 
-    bearerToken, 
-    currentTemplateId, 
-    isLoading,
-    previewWidth,
-    setPreviewWidth,
-    previewMode,
-    selectedDataKey,
-    sidebarMode,
-    isPrincipalsEditorOpen,
-    setSelectedDataKey,
-    assignmentId,
-    fetchAssignmentData,
-    downloadAssignmentJson,
-    lastAssignmentRaw
-  } = useStore()
+  // Granular selectors — each only re-renders App when its specific slice changes
+  const loadCurrentTemplate = useStore(s => s.loadCurrentTemplate)
+  const template = useStore(s => s.template)
+  const syncFromServer = useStore(s => s.syncFromServer)
+  const bearerToken = useStore(s => s.bearerToken)
+  const currentTemplateId = useStore(s => s.currentTemplateId)
+  const isLoading = useStore(s => s.isLoading)
+  const previewWidth = useStore(s => s.previewWidth)
+  const setPreviewWidth = useStore(s => s.setPreviewWidth)
+  const previewMode = useStore(s => s.previewMode)
+  const selectedDataKey = useStore(s => s.selectedDataKey)
+  const sidebarMode = useStore(s => s.sidebarMode)
+  const isPrincipalsEditorOpen = useStore(s => s.isPrincipalsEditorOpen)
+  const setSelectedDataKey = useStore(s => s.setSelectedDataKey)
+  const assignmentId = useStore(s => s.assignmentId)
+  const fetchAssignmentData = useStore(s => s.fetchAssignmentData)
+  const downloadAssignmentJson = useStore(s => s.downloadAssignmentJson)
+  const lastAssignmentRaw = useStore(s => s.lastAssignmentRaw)
   const [sidebarWidth, setSidebarWidth] = useState(320)
   const isResizingSidebar = React.useRef(false)
   const isResizingPreview = React.useRef(false)
@@ -44,16 +43,28 @@ function App() {
   const [syncStatus, setSyncStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [syncError, setSyncError] = useState('')
   const [isRefetchingAssignment, setIsRefetchingAssignment] = useState(false)
+  const [isRefetchMenuOpen, setIsRefetchMenuOpen] = useState(false)
+  const refetchMenuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (refetchMenuRef.current && !refetchMenuRef.current.contains(event.target as Node)) {
+        setIsRefetchMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   const isExtension = typeof window !== 'undefined' && 
     (window.location.protocol === 'chrome-extension:' || !!(window as any).chrome?.runtime?.id);
 
-  const handleRefetchAssignment = async () => {
+  const handleRefetchAssignment = async (withDetail = false) => {
     if (!assignmentId || assignmentId === 'preview') return
     setIsRefetchingAssignment(true)
     setSyncStatus('loading')
     try {
-      await fetchAssignmentData(assignmentId)
+      await fetchAssignmentData(assignmentId, { withDetail })
       setSyncStatus('success')
       setTimeout(() => setSyncStatus('idle'), 2000)
     } catch (err: any) {
@@ -127,7 +138,8 @@ function App() {
       if (isResizingPreview.current) {
         const maxWidth = previewMode === 'desktop' ? window.innerWidth - 400 : 800
         const minWidth = previewMode === 'desktop' ? 800 : 300
-        setPreviewWidth(Math.max(minWidth, Math.min(maxWidth, window.innerWidth - e.clientX)))
+        const newWidth = Math.max(minWidth, Math.min(maxWidth, window.innerWidth - e.clientX))
+        setPreviewWidth(newWidth)
       }
     }
 
@@ -285,15 +297,70 @@ function App() {
 
                   {assignmentId && assignmentId !== 'preview' && (
                     <>
-                      <button 
-                        onClick={handleRefetchAssignment}
-                        disabled={isRefetchingAssignment || syncStatus === 'loading'}
-                        className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white rounded-lg transition-all font-bold text-xs shadow-sm disabled:opacity-50"
-                        title={`Refetch Assignment Data for ${assignmentId}`}
-                      >
-                        <RefreshCw className={cn("w-4 h-4", isRefetchingAssignment && "animate-spin")} />
-                        {isRefetchingAssignment ? 'Refetching...' : 'Refetch Data'}
-                      </button>
+                      <div className="relative" ref={refetchMenuRef}>
+                        <button 
+                          onClick={() => setIsRefetchMenuOpen(prev => !prev)}
+                          disabled={isRefetchingAssignment || syncStatus === 'loading'}
+                          className={cn(
+                            "flex items-center gap-2 px-3.5 py-2 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white rounded-lg transition-all font-bold text-xs shadow-sm disabled:opacity-50",
+                            isRefetchMenuOpen && "bg-emerald-500 text-white ring-2 ring-emerald-500/20"
+                          )}
+                          title={`Refetch options for ${assignmentId}`}
+                        >
+                          <RefreshCw className={cn("w-4 h-4", isRefetchingAssignment && "animate-spin")} />
+                          <span>{isRefetchingAssignment ? 'Refetching...' : 'Refetch'}</span>
+                          <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", isRefetchMenuOpen && "rotate-180")} />
+                        </button>
+
+                        {isRefetchMenuOpen && (
+                          <div className="absolute top-full right-0 mt-2 w-72 bg-card border rounded-xl shadow-2xl z-50 overflow-hidden animate-in zoom-in-95 slide-in-from-top-2 duration-200 p-1.5 space-y-1">
+                            <div className="px-2.5 py-1.5 border-b bg-muted/30 -mx-1.5 -mt-1.5 mb-1 flex items-center justify-between">
+                              <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Refetch Menu</span>
+                              <span className="text-[9px] font-mono text-muted-foreground truncate max-w-[120px]">{assignmentId}</span>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsRefetchMenuOpen(false)
+                                handleRefetchAssignment(false)
+                              }}
+                              disabled={isRefetchingAssignment}
+                              className="w-full flex items-start gap-2.5 p-2 rounded-lg text-left hover:bg-muted transition-colors group cursor-pointer"
+                            >
+                              <div className="p-1.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors mt-0.5 shrink-0">
+                                <Database className="w-4 h-4" />
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <p className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">Refetch Data Only</p>
+                                <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+                                  Perbarui preset & data respon tanpa mengubah mode & listing saat ini.
+                                </p>
+                              </div>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsRefetchMenuOpen(false)
+                                handleRefetchAssignment(true)
+                              }}
+                              disabled={isRefetchingAssignment}
+                              className="w-full flex items-start gap-2.5 p-2 rounded-lg text-left hover:bg-muted transition-colors group cursor-pointer"
+                            >
+                              <div className="p-1.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 group-hover:bg-sky-500 group-hover:text-white transition-colors mt-0.5 shrink-0">
+                                <Sliders className="w-4 h-4" />
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <p className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">Refetch with Assignment Detail</p>
+                                <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+                                  Perbarui data respon & reset mode dan listing sesuai server.
+                                </p>
+                              </div>
+                            </button>
+                          </div>
+                        )}
+                      </div>
 
                       {lastAssignmentRaw && (
                         <button

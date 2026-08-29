@@ -4,14 +4,13 @@ import { useStore } from '../store/useStore'
 import { cn } from '../lib/utils'
 
 export const TemplateSwitcher: React.FC = () => {
-  const { 
-    currentTemplateId, 
-    availableTemplateIds, 
-    switchTemplate, 
-    addTemplate, 
-    deleteTemplate,
-    template
-  } = useStore()
+  // Granular selectors
+  const currentTemplateId = useStore(s => s.currentTemplateId)
+  const availableTemplateIds = useStore(s => s.availableTemplateIds)
+  const switchTemplate = useStore(s => s.switchTemplate)
+  const addTemplate = useStore(s => s.addTemplate)
+  const deleteTemplate = useStore(s => s.deleteTemplate)
+  const template = useStore(s => s.template)
 
   const [isOpen, setIsOpen] = useState(false)
   const [isAdding, setIsAdding] = useState(false)

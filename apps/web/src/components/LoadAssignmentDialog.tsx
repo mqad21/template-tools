@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Database, X, Download, Code, RefreshCw } from 'lucide-react'
+import { Database, X, Download, Code, RefreshCw, Sliders } from 'lucide-react'
 import { useStore } from '../store/useStore'
 import { cn } from '../lib/utils'
 
@@ -24,11 +24,11 @@ export const LoadAssignmentDialog: React.FC<LoadAssignmentDialogProps> = ({ isOp
 
   if (!isOpen) return null
 
-  const handleRefetchCurrent = async () => {
+  const handleRefetchCurrent = async (withDetail = false) => {
     if (!hasActiveAssignment) return
     setStatus('loading')
     try {
-      await fetchAssignmentData(assignmentId)
+      await fetchAssignmentData(assignmentId, { withDetail })
       setStatus('success')
       setTimeout(() => {
         setStatus('idle')
@@ -63,6 +63,17 @@ export const LoadAssignmentDialog: React.FC<LoadAssignmentDialogProps> = ({ isOp
           
           if (!found) {
             throw new Error('No pre_defined_data or data found in JSON response')
+          }
+
+          if (parsed?.data) {
+            useStore.setState({ lastAssignmentRaw: parsed })
+            if (parsed.data.listing !== undefined || parsed.data.mode !== undefined) {
+              const listing = parsed.data.listing === true || parsed.data.listing === 'true'
+              const rawMode: string = String(parsed.data.mode ?? '')
+              const modeMatch = rawMode.match(/\[([A-Z]+)\]/)
+              const mode = modeMatch ? modeMatch[1] : (rawMode || 'CAPI')
+              useStore.setState({ assignmentMeta: { listing, mode } })
+            }
           }
           
           if (parsed?.data?.assignmentId) {
@@ -131,20 +142,33 @@ export const LoadAssignmentDialog: React.FC<LoadAssignmentDialogProps> = ({ isOp
 
         <form onSubmit={handleLoad} className="p-6 space-y-6">
           {hasActiveAssignment && (
-            <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-between gap-3">
-              <div className="min-w-0 flex-1">
+            <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl space-y-2.5">
+              <div className="min-w-0">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Current Assignment ID</p>
                 <p className="text-xs font-mono font-semibold truncate text-foreground">{assignmentId}</p>
               </div>
-              <button
-                type="button"
-                onClick={handleRefetchCurrent}
-                disabled={status === 'loading'}
-                className="px-3 py-1.5 bg-emerald-500 text-white hover:bg-emerald-600 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 shrink-0 shadow-sm disabled:opacity-50"
-              >
-                <RefreshCw className={cn("w-3 h-3", status === 'loading' && "animate-spin")} />
-                Refetch
-              </button>
+              <div className="flex items-center gap-2 pt-1 border-t border-emerald-500/15">
+                <button
+                  type="button"
+                  onClick={() => handleRefetchCurrent(false)}
+                  disabled={status === 'loading'}
+                  className="flex-1 px-2.5 py-1.5 bg-emerald-500 text-white hover:bg-emerald-600 text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50 cursor-pointer"
+                  title="Refetch data only without changing mode and listing"
+                >
+                  <Database className={cn("w-3.5 h-3.5", status === 'loading' && "animate-spin")} />
+                  Refetch Data Only
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleRefetchCurrent(true)}
+                  disabled={status === 'loading'}
+                  className="flex-1 px-2.5 py-1.5 bg-sky-500 text-white hover:bg-sky-600 text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50 cursor-pointer"
+                  title="Refetch data and reset mode and listing from server"
+                >
+                  <Sliders className={cn("w-3.5 h-3.5", status === 'loading' && "animate-spin")} />
+                  With Assignment Detail
+                </button>
+              </div>
             </div>
           )}
 

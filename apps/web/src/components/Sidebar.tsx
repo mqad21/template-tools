@@ -215,21 +215,20 @@ const ComponentTreeItem = React.memo(({
 })
 
 export const Sidebar = () => {
-  const { 
-    template, 
-    preset, 
-    response, 
-    principal,
-    sidebarMode, 
-    setSidebarMode, 
-    setIsPrincipalsEditorOpen,
-    setSelectedDataKey,
-    componentMap,
-    setTemplate,
-    setValidation,
-    setPreset,
-    setResponse
-  } = useStore()
+  // Granular selectors — each only re-renders Sidebar when its specific slice changes
+  const template = useStore(s => s.template)
+  const preset = useStore(s => s.preset)
+  const response = useStore(s => s.response)
+  const principal = useStore(s => s.principal)
+  const sidebarMode = useStore(s => s.sidebarMode)
+  const setSidebarMode = useStore(s => s.setSidebarMode)
+  const setIsPrincipalsEditorOpen = useStore(s => s.setIsPrincipalsEditorOpen)
+  const setSelectedDataKey = useStore(s => s.setSelectedDataKey)
+  const componentMap = useStore(s => s.componentMap)
+  const setTemplate = useStore(s => s.setTemplate)
+  const setValidation = useStore(s => s.setValidation)
+  const setPreset = useStore(s => s.setPreset)
+  const setResponse = useStore(s => s.setResponse)
   
   const [searchTerm, setSearchTerm] = useState('')
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('')
