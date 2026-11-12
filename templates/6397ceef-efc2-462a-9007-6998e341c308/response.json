@@ -1,0 +1,382 @@
+{
+  "dataKey": "",
+  "description": "",
+  "answers": [
+    {
+      "dataKey": "mode",
+      "answer": "PAPI"
+    },
+    {
+      "dataKey": "nama_usaha_prelist",
+      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+    },
+    {
+      "dataKey": "alamat_prelist",
+      "answer": "JALAN KH ACHMAD DAHLAN NO 76"
+    },
+    {
+      "dataKey": "kategori_se2026",
+      "answer": "Q"
+    },
+    {
+      "dataKey": "kategori_prelist",
+      "answer": "Q"
+    },
+    {
+      "dataKey": "skala_usaha",
+      "answer": "UMB"
+    },
+    {
+      "dataKey": "kegiatan_utama_prelist",
+      "answer": "JASA PENDIDIKAN PERGURUAN TINGGI SWASTA"
+    },
+    {
+      "dataKey": "kbli_prelist",
+      "answer": "85402"
+    },
+    {
+      "dataKey": "gps_prelist",
+      "answer": "-7.80021095275879 , 112.002380371094"
+    },
+    {
+      "dataKey": "jenis_kuesioner_prelist",
+      "answer": "GB.VET27-UMB.N"
+    },
+    {
+      "dataKey": "daftar_kunjungan",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        },
+        {
+          "description": "",
+          "label": "KUNJUNGAN 1",
+          "value": "01",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "KUNJUNGAN 2",
+          "value": "02",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kunjungan1_mulai#1",
+      "answer": "2026-11-09T03:42:55.665Z"
+    },
+    {
+      "dataKey": "kunjungan1_selesai#1",
+      "answer": "2026-11-09T04:12:57.315Z"
+    },
+    {
+      "dataKey": "kunjungan1_keterangan#1",
+      "answer": "Menyerahkan berkas kuesioner kepada responden "
+    },
+    {
+      "dataKey": "kunjungan1_mulai#2",
+      "answer": "2026-11-11T04:05:56.366Z"
+    },
+    {
+      "dataKey": "kunjungan1_selesai#2",
+      "answer": "2026-11-11T05:08:22.242Z"
+    },
+    {
+      "dataKey": "kunjungan1_keterangan#2",
+      "answer": "Follow up terkait pengisian kuesioner, Masih belum dpt menyerahkan, responden butuh waktu untuk pengisian."
+    },
+    {
+      "dataKey": "jumlah_kunjungan",
+      "answer": 2
+    },
+    {
+      "dataKey": "kondisi_keberadaan_usaha",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ditemukan dan masih aktif sesuai kategori frame",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "geotagging_tempat_usaha",
+      "answer": [
+        {
+          "label": "https://maps.google.com/maps?q=-7.8007447,112.0028045",
+          "value": {
+            "latitude": -7.8007447,
+            "accuracy": 14.236000061035156,
+            "longitude": 112.0028045
+          }
+        },
+        {
+          "label": "map",
+          "value": "https://maps.google.com/maps?q=-7.8007447,112.0028045"
+        },
+        {
+          "label": "latitude",
+          "value": -7.8007447
+        },
+        {
+          "label": "longitude",
+          "value": 112.0028045
+        },
+        {
+          "label": "accuracy",
+          "value": 14.236000061035156
+        }
+      ]
+    },
+    {
+      "dataKey": "jaringan_usaha_prelist",
+      "answer": "2"
+    },
+    {
+      "dataKey": "ekonomi_lingk_prelist",
+      "answer": "1"
+    },
+    {
+      "dataKey": "file_sumber",
+      "answer": "35_71_KEDIRI_Prelist_UMB.xlsx"
+    },
+    {
+      "dataKey": "no",
+      "answer": 35
+    },
+    {
+      "dataKey": "potensi_arus",
+      "answer": "2"
+    },
+    {
+      "dataKey": "provinsi",
+      "answer": "[35] JAWA TIMUR"
+    },
+    {
+      "dataKey": "kabupaten_kota",
+      "answer": "[71] KEDIRI"
+    },
+    {
+      "dataKey": "kecamatan",
+      "answer": "[010] MOJOROTO"
+    },
+    {
+      "dataKey": "kelurahan_desa",
+      "answer": "[008] MOJOROTO"
+    },
+    {
+      "dataKey": "nama_sls",
+      "answer": "RT 026 RW 008"
+    },
+    {
+      "dataKey": "nama_usaha",
+      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+    },
+    {
+      "dataKey": "nama_komersial",
+      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+    },
+    {
+      "dataKey": "alamat_usaha",
+      "answer": "JALAN KH ACHMAD DAHLAN NO 76"
+    },
+    {
+      "dataKey": "total_pengeluaran_umum",
+      "answer": 0
+    },
+    {
+      "dataKey": "list_pengeluaran_antarwilayah",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_pengeluaran_khusus",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_pengeluaran_kat_F",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_pengeluaran_khusus_irio",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_upah_kat_F",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_pend_pertambangan",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_produk_es_uap_air",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_pendapatan_proyek",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_selain_kat_GMKeu",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_pend_kontruksi_irio",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_besar_eceran",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_jasakeuangan_irio",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "list_pend_sekunder_irio",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "pekerja_tetap_total",
+      "answer": 0
+    },
+    {
+      "dataKey": "pekerja_kontrak_total",
+      "answer": 0
+    },
+    {
+      "dataKey": "pekerja_harian_lepas_total",
+      "answer": 0
+    },
+    {
+      "dataKey": "pekerja_outsourcing_total",
+      "answer": 0
+    },
+    {
+      "dataKey": "pekerja_asing_total",
+      "answer": 0
+    },
+    {
+      "dataKey": "pekerja_dibayar_laki",
+      "answer": 0
+    },
+    {
+      "dataKey": "pekerja_dibayar_perempuan",
+      "answer": 0
+    },
+    {
+      "dataKey": "total_pekerja_dibayar",
+      "answer": 0
+    },
+    {
+      "dataKey": "total_pekerja_tidak_dibayar",
+      "answer": 0
+    },
+    {
+      "dataKey": "pekerja_keseluruhan_laki",
+      "answer": 0
+    },
+    {
+      "dataKey": "pekerja_keseluruhan_perempuan",
+      "answer": 0
+    },
+    {
+      "dataKey": "total_seluruh_pekerja",
+      "answer": 0
+    },
+    {
+      "dataKey": "total_pekerja_menurut_pendidikan",
+      "answer": 0
+    },
+    {
+      "dataKey": "total_pekerja_menurut_umur",
+      "answer": 0
+    },
+    {
+      "dataKey": "total_persen_wilayah_beli_bahan_baku",
+      "answer": 0
+    },
+    {
+      "dataKey": "total_persen_wilayah_jual_produk",
+      "answer": 0
+    },
+    {
+      "dataKey": "total_persen_pemasaran_produk",
+      "answer": 0
+    }
+  ],
+  "templateVersion": "1.1.14",
+  "validationVersion": "1.1.14",
+  "updatedAt": "2026-11-12T10:19:36.791Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-11-09T03:42:09.968Z",
+  "createdBy": "Nadia Rahmawati"
+}

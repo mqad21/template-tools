@@ -26,3 +26,10 @@ dist-ssr
 # History directory (removed feature)
 history/
 apps/web/.env
+
+# Template backups and temp caches
+**/backup/
+*.env
+*.env.*
+!.env.example
+

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
-import { Database, X, Download, Code, RefreshCw, Sliders } from 'lucide-react'
+import { Download, RefreshCw, Sliders } from 'lucide-react'
 import { useStore } from '../store/useStore'
-import { cn } from '../lib/utils'
+import { Modal } from './Modal'
 
 interface LoadAssignmentDialogProps {
   isOpen: boolean
@@ -12,28 +12,38 @@ export const LoadAssignmentDialog: React.FC<LoadAssignmentDialogProps> = ({ isOp
   const [inputData, setInputData] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
-  const { fetchAssignmentData, setPreset, setResponse, setAssignmentId, assignmentId } = useStore()
+
+  const fetchAssignmentData = useStore(s => s.fetchAssignmentData)
+  const setPreset = useStore(s => s.setPreset)
+  const setResponse = useStore(s => s.setResponse)
+  const setAssignmentId = useStore(s => s.setAssignmentId)
+  const downloadAssignmentJson = useStore(s => s.downloadAssignmentJson)
+  const lastAssignmentRaw = useStore(s => s.lastAssignmentRaw)
+  const assignmentId = useStore(s => s.assignmentId)
 
   const hasActiveAssignment = Boolean(assignmentId && assignmentId !== 'preview')
 
   useEffect(() => {
-    if (isOpen && hasActiveAssignment && !inputData) {
-      setInputData(assignmentId)
+    if (isOpen) {
+      setStatus('idle')
+      setErrorMsg('')
+      if (hasActiveAssignment && !inputData) {
+        setInputData(assignmentId)
+      }
     }
   }, [isOpen, hasActiveAssignment, assignmentId])
-
-  if (!isOpen) return null
 
   const handleRefetchCurrent = async (withDetail = false) => {
     if (!hasActiveAssignment) return
     setStatus('loading')
+    setErrorMsg('')
     try {
       await fetchAssignmentData(assignmentId, { withDetail })
       setStatus('success')
       setTimeout(() => {
         setStatus('idle')
         onClose()
-      }, 1000)
+      }, 700)
     } catch (e: any) {
       setStatus('error')
       setErrorMsg(e.message || 'Failed to refetch assignment')
@@ -46,55 +56,50 @@ export const LoadAssignmentDialog: React.FC<LoadAssignmentDialogProps> = ({ isOp
     if (!input) return
 
     setStatus('loading')
+    setErrorMsg('')
     try {
-      // 1. Try to parse as JSON Response
       if (input.startsWith('{') || input.startsWith('[')) {
-        try {
-          const parsed = JSON.parse(input)
-          let found = false
-          if (parsed?.data?.pre_defined_data) {
-            setPreset(JSON.parse(parsed.data.pre_defined_data))
-            found = true
-          }
-          if (parsed?.data?.data) {
-            setResponse(JSON.parse(parsed.data.data))
-            found = true
-          }
-          
-          if (!found) {
-            throw new Error('No pre_defined_data or data found in JSON response')
-          }
-
-          if (parsed?.data) {
-            useStore.setState({ lastAssignmentRaw: parsed })
-            if (parsed.data.listing !== undefined || parsed.data.mode !== undefined) {
-              const listing = parsed.data.listing === true || parsed.data.listing === 'true'
-              const rawMode: string = String(parsed.data.mode ?? '')
-              const modeMatch = rawMode.match(/\[([A-Z]+)\]/)
-              const mode = modeMatch ? modeMatch[1] : (rawMode || 'CAPI')
-              useStore.setState({ assignmentMeta: { listing, mode } })
-            }
-          }
-          
-          if (parsed?.data?.assignmentId) {
-            setAssignmentId(parsed.data.assignmentId)
-          } else if (parsed?.data?.id) {
-            setAssignmentId(parsed.data.id)
-          }
-          
-          setStatus('success')
-          setTimeout(() => {
-            setStatus('idle')
-            setInputData('')
-            onClose()
-          }, 1000)
-          return
-        } catch (err: any) {
-          throw new Error('Invalid JSON format or missing data: ' + err.message)
+        const parsed = JSON.parse(input)
+        let found = false
+        if (parsed?.data?.pre_defined_data) {
+          setPreset(JSON.parse(parsed.data.pre_defined_data))
+          found = true
         }
+        if (parsed?.data?.data) {
+          setResponse(JSON.parse(parsed.data.data))
+          found = true
+        }
+
+        if (!found) {
+          throw new Error('No pre_defined_data or data field found in JSON payload')
+        }
+
+        if (parsed?.data) {
+          useStore.setState({ lastAssignmentRaw: parsed })
+          if (parsed.data.listing !== undefined || parsed.data.mode !== undefined) {
+            const listing = parsed.data.listing === true || parsed.data.listing === 'true'
+            const rawMode: string = String(parsed.data.mode ?? '')
+            const modeMatch = rawMode.match(/\[([A-Z]+)\]/)
+            const mode = modeMatch ? modeMatch[1] : rawMode || 'CAPI'
+            useStore.setState({ assignmentMeta: { listing, mode } })
+          }
+        }
+
+        if (parsed?.data?.assignmentId) {
+          setAssignmentId(parsed.data.assignmentId)
+        } else if (parsed?.data?.id) {
+          setAssignmentId(parsed.data.id)
+        }
+
+        setStatus('success')
+        setTimeout(() => {
+          setStatus('idle')
+          setInputData('')
+          onClose()
+        }, 700)
+        return
       }
 
-      // 2. Try to parse as cURL or extract assignment ID
       let assignmentIdToFetch = input
       if (input.startsWith('curl')) {
         const match = input.match(/assignmentId=([a-zA-Z0-9-]+)/)
@@ -105,119 +110,113 @@ export const LoadAssignmentDialog: React.FC<LoadAssignmentDialogProps> = ({ isOp
         }
       }
 
-      // 3. Fetch by Assignment ID
       await fetchAssignmentData(assignmentIdToFetch)
       setStatus('success')
       setTimeout(() => {
         setStatus('idle')
         setInputData('')
         onClose()
-      }, 1000)
+      }, 700)
     } catch (e: any) {
       setStatus('error')
-      setErrorMsg(e.message || 'Failed to process input')
+      setErrorMsg(e.message || 'Failed to load assignment data')
     }
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-md bg-card border rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-300">
-        <div className="flex items-center justify-between p-6 border-b">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-              <Database className="w-5 h-5" />
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Load Assignment Data"
+      subtitle="Import preset and response from Assignment ID, cURL, or raw JSON"
+      size="md"
+    >
+      <form onSubmit={handleLoad} className="p-4 space-y-4 overflow-y-auto custom-scrollbar">
+        {hasActiveAssignment && (
+          <div className="p-3 rounded border border-border bg-inset/60 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <span className="block text-xs font-medium text-muted-foreground">Active Assignment</span>
+                <span className="block text-xs font-mono text-foreground truncate">{assignmentId}</span>
+              </div>
+              {lastAssignmentRaw && (
+                <button
+                  type="button"
+                  onClick={downloadAssignmentJson}
+                  className="min-h-[36px] px-2.5 py-1.5 rounded border border-border-control bg-surface text-foreground hover:bg-inset text-xs font-medium flex items-center gap-1.5 shrink-0"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  Export JSON
+                </button>
+              )}
             </div>
-            <div>
-              <h2 className="text-lg font-bold">Load Data</h2>
-              <p className="text-xs text-muted-foreground leading-none mt-1">From Assignment ID, cURL, or JSON</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-border">
+              <button
+                type="button"
+                onClick={() => handleRefetchCurrent(false)}
+                disabled={status === 'loading'}
+                className="min-h-[40px] px-3 py-1.5 bg-inset border border-border-control hover:border-primary text-foreground text-xs font-medium rounded flex items-center justify-center gap-1.5 disabled:opacity-50"
+              >
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                Refetch Data Only
+              </button>
+              <button
+                type="button"
+                onClick={() => handleRefetchCurrent(true)}
+                disabled={status === 'loading'}
+                className="min-h-[40px] px-3 py-1.5 bg-inset border border-border-control hover:border-primary text-foreground text-xs font-medium rounded flex items-center justify-center gap-1.5 disabled:opacity-50"
+              >
+                <Sliders className="w-3.5 h-3.5" aria-hidden="true" />
+                Refetch With Mode & Listing
+              </button>
             </div>
           </div>
-          <button 
-            onClick={onClose}
-            className="p-2 hover:bg-muted rounded-full transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
+        )}
+
+        <div className="space-y-1.5">
+          <label htmlFor="assignment-input" className="block text-xs font-semibold text-foreground">
+            Assignment ID, cURL, or JSON
+          </label>
+          <textarea
+            id="assignment-input"
+            data-autofocus
+            placeholder="Paste Assignment ID, cURL command, or raw assignment JSON..."
+            className="w-full px-3 py-2.5 bg-canvas border border-border-control rounded text-xs font-mono text-foreground placeholder:text-[#8E9DAE] min-h-[140px] resize-y"
+            value={inputData}
+            onChange={(e) => setInputData(e.target.value)}
+            spellCheck={false}
+          />
         </div>
 
-        <form onSubmit={handleLoad} className="p-6 space-y-6">
-          {hasActiveAssignment && (
-            <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl space-y-2.5">
-              <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Current Assignment ID</p>
-                <p className="text-xs font-mono font-semibold truncate text-foreground">{assignmentId}</p>
-              </div>
-              <div className="flex items-center gap-2 pt-1 border-t border-emerald-500/15">
-                <button
-                  type="button"
-                  onClick={() => handleRefetchCurrent(false)}
-                  disabled={status === 'loading'}
-                  className="flex-1 px-2.5 py-1.5 bg-emerald-500 text-white hover:bg-emerald-600 text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50 cursor-pointer"
-                  title="Refetch data only without changing mode and listing"
-                >
-                  <Database className={cn("w-3.5 h-3.5", status === 'loading' && "animate-spin")} />
-                  Refetch Data Only
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleRefetchCurrent(true)}
-                  disabled={status === 'loading'}
-                  className="flex-1 px-2.5 py-1.5 bg-sky-500 text-white hover:bg-sky-600 text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50 cursor-pointer"
-                  title="Refetch data and reset mode and listing from server"
-                >
-                  <Sliders className={cn("w-3.5 h-3.5", status === 'loading' && "animate-spin")} />
-                  With Assignment Detail
-                </button>
-              </div>
-            </div>
-          )}
-
-          <div className="space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-              <Code className="w-3 h-3" />
-              Input (ID / cURL / JSON)
-            </label>
-            <textarea
-              placeholder="Paste Assignment ID, cURL command, or raw JSON response here..."
-              className="w-full px-4 py-3 bg-background border rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all min-h-[140px] resize-y"
-              value={inputData}
-              onChange={(e) => setInputData(e.target.value)}
-              autoFocus
-              spellCheck={false}
-            />
+        {status === 'error' && (
+          <div role="alert" className="p-3 bg-danger-bg border border-danger/40 text-danger rounded text-xs break-words">
+            {errorMsg}
           </div>
+        )}
 
-          {status === 'error' && (
-            <div className="p-3 bg-destructive/10 border border-destructive/20 text-destructive rounded-xl text-xs font-medium break-words">
-              {errorMsg}
-            </div>
-          )}
-
-          <div className="pt-2">
-            <button
-              type="submit"
-              disabled={status === 'loading' || !inputData.trim()}
-              className={cn(
-                "w-full px-4 py-3 text-sm font-bold rounded-xl shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2",
-                status === 'success' 
-                  ? "bg-green-500 text-white shadow-green-500/20" 
-                  : "bg-primary text-primary-foreground shadow-primary/20 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
-              )}
-            >
-              {status === 'loading' ? (
-                'Processing...'
-              ) : status === 'success' ? (
-                'Data Loaded Successfully!'
-              ) : (
-                <>
-                  <Download className="w-4 h-4" />
-                  Load Data
-                </>
-              )}
-            </button>
+        {status === 'success' && (
+          <div role="status" className="p-3 bg-success-bg border border-success/40 text-success rounded text-xs font-medium">
+            Assignment data loaded into preset and response.
           </div>
-        </form>
-      </div>
-    </div>
+        )}
+
+        <div className="flex justify-end gap-2 pt-1">
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-[40px] px-4 py-2 text-xs font-medium border border-border-control bg-inset text-foreground hover:bg-surface rounded"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            disabled={status === 'loading' || !inputData.trim()}
+            className="min-h-[40px] px-4 py-2 text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary-hover rounded disabled:bg-inset disabled:text-muted-foreground disabled:border disabled:border-border"
+          >
+            {status === 'loading' ? 'Loading...' : 'Load Assignment'}
+          </button>
+        </div>
+      </form>
+    </Modal>
   )
 }

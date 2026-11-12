@@ -1,0 +1,102 @@
+{
+  "dataKey": "fasih-uploader",
+  "description": "fasih-uploader",
+  "predata": [
+    {
+      "dataKey": "nama_usaha",
+      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+    },
+    {
+      "dataKey": "alamat_usaha",
+      "answer": "JALAN KH ACHMAD DAHLAN NO 76"
+    },
+    {
+      "dataKey": "kategori_se2026",
+      "answer": "Q"
+    },
+    {
+      "dataKey": "skala_usaha",
+      "answer": "UMB"
+    },
+    {
+      "dataKey": "jenis_kuesioner_prelist",
+      "answer": "GB.VET27-UMB.N"
+    },
+    {
+      "dataKey": "jumlah_kunjungan",
+      "answer": null
+    },
+    {
+      "dataKey": "nama_usaha_prelist",
+      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+    },
+    {
+      "dataKey": "alamat_prelist",
+      "answer": "JALAN KH ACHMAD DAHLAN NO 76"
+    },
+    {
+      "dataKey": "kategori_prelist",
+      "answer": "Q"
+    },
+    {
+      "dataKey": "kegiatan_utama_prelist",
+      "answer": "JASA PENDIDIKAN PERGURUAN TINGGI SWASTA"
+    },
+    {
+      "dataKey": "kbli_prelist",
+      "answer": "85402"
+    },
+    {
+      "dataKey": "gps_prelist",
+      "answer": "-7.80021095275879 , 112.002380371094"
+    },
+    {
+      "dataKey": "idsbr",
+      "answer": "96952071"
+    },
+    {
+      "dataKey": "jaringan_usaha_prelist",
+      "answer": "2"
+    },
+    {
+      "dataKey": "ekonomi_lingk_prelist",
+      "answer": "1"
+    },
+    {
+      "dataKey": "nama_komersial",
+      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+    },
+    {
+      "dataKey": "provinsi",
+      "answer": "[35] JAWA TIMUR"
+    },
+    {
+      "dataKey": "kabupaten_kota",
+      "answer": "[71] KEDIRI"
+    },
+    {
+      "dataKey": "kecamatan",
+      "answer": "[010] MOJOROTO"
+    },
+    {
+      "dataKey": "kelurahan_desa",
+      "answer": "[008] MOJOROTO"
+    },
+    {
+      "dataKey": "nama_sls",
+      "answer": "RT 026 RW 008"
+    },
+    {
+      "dataKey": "file_sumber",
+      "answer": "35_71_KEDIRI_Prelist_UMB.xlsx"
+    },
+    {
+      "dataKey": "no",
+      "answer": 35
+    },
+    {
+      "dataKey": "potensi_arus",
+      "answer": "2"
+    }
+  ]
+}

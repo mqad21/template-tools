@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/engine/fasih-form.css">
+  <script src="/engine/fasih-form.js"></script>
+</head>
+<body style="margin: 0; padding: 20px;">
+  <div id="root"></div>
+  <script>
+    window.addEventListener('error', (e) => {
+      console.error('WINDOW ERROR:', e.message, e.filename, e.lineno, e.colno, e.error);
+      window.__last_error = e.message;
+    });
+
+    fetch('/test_template.json')
+      .then(r => r.json())
+      .then(tpl => {
+        console.log('Template loaded:', tpl.title);
+        const options = {
+          debug: true,
+          mode: 'CAPI',
+          assignmentId: 'test_preview',
+          template: tpl,
+          validation: { testFunctions: [] },
+          preset: { predata: [] },
+          response: { answers: [] },
+          remark: {},
+          principals: [],
+          formMode: 1,
+          initialMode: 2,
+          user: { username: 'tester', role: 'Developer' },
+          locale: 'id'
+        };
+        const FF = window.FasihForm || window.lib;
+        console.log('FF available:', typeof FF);
+        const inst = FF('#root', options);
+        console.log('Form rendered successfully:', inst);
+        window.__instance = inst;
+      })
+      .catch(err => {
+        console.error('Fetch/Init error:', err);
+        window.__fetch_error = err.message;
+      });
+  </script>
+</body>
+</html>

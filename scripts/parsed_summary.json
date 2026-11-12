@@ -1,0 +1,62 @@
+{
+  "json_sections": {
+    "blok_kunjungan": {
+      "title": "BLOK KUNJUNGAN",
+      "count": 36
+    },
+    "sec_pengenalan_tempat": {
+      "title": "BLOK I : PENGENALAN TEMPAT",
+      "count": 25
+    },
+    "sec_karakteristik_umum_usaha": {
+      "title": "BLOK II : KARAKTERISTIK UMUM USAHA",
+      "count": 45
+    },
+    "sec_karakteristik_khusus_usaha": {
+      "title": "BLOK III : KARAKTERISTIK KHUSUS USAHA",
+      "count": 62
+    },
+    "sec_beban_pengeluaran_keuangan": {
+      "title": "BLOK IV : BIAYA/PENGELUARAN SELAMA TAHUN 2026",
+      "count": 107
+    },
+    "sec_pendapatan_keuangan": {
+      "title": "BLOK V : PENDAPATAN USAHA/PERUSAHAAN SELAMA TAHUN 2026",
+      "count": 77
+    },
+    "sec_neraca_keuangan": {
+      "title": "BLOK VI : NERACA USAHA/PERUSAHAAN",
+      "count": 58
+    },
+    "sec_tenaga_kerja": {
+      "title": "BLOK VII : TENAGA KERJA",
+      "count": 61
+    },
+    "sec_digitalisasi": {
+      "title": "BLOK VIII : DIGITALISASI",
+      "count": 66
+    },
+    "sec_inovasi_pengembangan": {
+      "title": "BLOK IX : INOVASI & PENGEMBANGAN USAHA",
+      "count": 145
+    },
+    "sec_ekonomi_lingkungan": {
+      "title": "BLOK X : EKONOMI LINGKUNGAN",
+      "count": 61
+    },
+    "sec_ekonomi_syariah": {
+      "title": "BLOK XI : EKONOMI SYARIAH",
+      "count": 48
+    },
+    "sec_catatan_lapangan": {
+      "title": "BLOK XII : CATATAN",
+      "count": 3
+    },
+    "sec_keterangan_petugas_responden": {
+      "title": "BLOK XIII : KETERANGAN PEMBERI JAWABAN",
+      "count": 5
+    }
+  },
+  "total_json_comps": 799,
+  "total_excel_rows": 1332
+}

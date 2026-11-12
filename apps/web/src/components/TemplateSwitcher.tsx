@@ -1,12 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react'
-import { Layout, ChevronDown, Plus, Trash2, Check, ExternalLink } from 'lucide-react'
+import React, { useState, useRef, useEffect, useMemo } from 'react'
+import { ChevronDown, Plus, Trash2, Check, FileText } from 'lucide-react'
 import { useStore } from '../store/useStore'
 import { cn } from '../lib/utils'
 
 export const TemplateSwitcher: React.FC = () => {
-  // Granular selectors
   const currentTemplateId = useStore(s => s.currentTemplateId)
   const availableTemplateIds = useStore(s => s.availableTemplateIds)
+  const templateMetaMap = useStore(s => s.templateMetaMap)
   const switchTemplate = useStore(s => s.switchTemplate)
   const addTemplate = useStore(s => s.addTemplate)
   const deleteTemplate = useStore(s => s.deleteTemplate)
@@ -15,144 +15,231 @@ export const TemplateSwitcher: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState('')
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
+    if (!isOpen) return
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsOpen(false)
         setIsAdding(false)
+        setPendingDeleteId(null)
+      }
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+        setIsAdding(false)
+        setPendingDeleteId(null)
+        triggerRef.current?.focus()
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen])
 
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault()
-    if (newId.trim()) {
-      addTemplate(newId.trim())
-      switchTemplate(newId.trim())
-      setNewId('')
-      setIsAdding(false)
-      setIsOpen(false)
-    }
+    const trimmed = newId.trim()
+    if (!trimmed) return
+    addTemplate(trimmed)
+    switchTemplate(trimmed)
+    setNewId('')
+    setIsAdding(false)
+    setIsOpen(false)
   }
 
-  const getTemplateTitle = (id: string) => {
-    try {
-      const raw = localStorage.getItem(`fasih_template_${id}`)
-      if (raw) {
-        const parsed = JSON.parse(raw)
-        return parsed?.title || `ID: ${id}`
+  const templateTitles = useMemo(() => {
+    if (!isOpen) return {}
+    const map: Record<string, string> = {}
+    for (const id of availableTemplateIds) {
+      if (id === currentTemplateId && template?.title) {
+        map[id] = template.title
+        continue
       }
-    } catch (e) {}
-    return `ID: ${id}`
-  }
+      if (templateMetaMap[id]?.title) {
+        map[id] = templateMetaMap[id].title
+        continue
+      }
+      try {
+        const raw = localStorage.getItem(`fasih_template_${id}`)
+        if (raw) {
+          const parsed = JSON.parse(raw)
+          if (parsed?.title) {
+            map[id] = parsed.title as string
+            continue
+          }
+        }
+      } catch {
+        // Ignore malformed stored item
+      }
+      map[id] = id
+    }
+    return map
+  }, [isOpen, availableTemplateIds, currentTemplateId, template?.title])
+
+  const currentLabel = template?.title
+    ? template.title
+    : currentTemplateId
+      ? `${currentTemplateId.slice(0, 8)}...`
+      : 'Select template'
 
   return (
     <div className="relative" ref={dropdownRef}>
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        ref={triggerRef}
+        type="button"
+        onClick={() => setIsOpen(prev => !prev)}
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
+        aria-label={`Active template: ${currentLabel}. Open template switcher`}
         className={cn(
-          "flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-card hover:bg-muted transition-all text-xs font-bold",
-          isOpen && "ring-2 ring-primary/20 border-primary"
+          'flex items-center gap-2 min-h-[40px] sm:min-h-[34px] px-2.5 py-1.5 rounded border bg-inset text-xs font-medium text-foreground transition-colors whitespace-nowrap',
+          isOpen ? 'border-primary' : 'border-border-control hover:border-foreground/60'
         )}
       >
-        <Layout className="w-4 h-4 text-primary" />
-        <span className="max-w-[120px] truncate">
-          {template?.title || (currentTemplateId ? `ID: ${currentTemplateId.substring(0, 8)}...` : 'Select Template')}
-        </span>
-        <ChevronDown className={cn("w-3 h-3 text-muted-foreground transition-transform", isOpen && "rotate-180")} />
+        <FileText className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
+        <span className="max-w-[155px] sm:max-w-[210px] truncate">{currentLabel}</span>
+        <ChevronDown
+          className={cn('w-3.5 h-3.5 text-muted-foreground shrink-0 transition-transform', isOpen && 'rotate-180')}
+          aria-hidden="true"
+        />
       </button>
 
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 w-72 bg-card border rounded-xl shadow-2xl z-auto overflow-hidden animate-in zoom-in-95 slide-in-from-top-2 duration-200">
-          <div className="p-3 border-b bg-muted/30">
-            <h3 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Local Templates</h3>
+        <div
+          role="dialog"
+          aria-label="Local templates"
+          className="fixed sm:absolute left-2 right-2 sm:left-0 sm:right-auto top-[54px] sm:top-full sm:mt-1.5 sm:w-80 bg-surface border border-border rounded-md shadow-[0_16px_40px_rgba(0,0,0,0.45)] z-[130] overflow-hidden"
+        >
+          <div className="px-3 py-2.5 border-b border-border flex items-center justify-between">
+            <span className="text-xs font-semibold text-foreground">Local Templates</span>
+            <span className="text-xs font-mono text-muted-foreground">{availableTemplateIds.length}</span>
           </div>
 
-          <div className="max-h-[300px] overflow-y-auto p-2 space-y-1">
+          <div className="max-h-72 overflow-y-auto custom-scrollbar divide-y divide-border/60">
             {availableTemplateIds.length === 0 ? (
-              <div className="py-8 text-center px-4">
-                <p className="text-[10px] text-muted-foreground">No local templates yet.</p>
+              <div className="py-6 px-4 text-center text-xs text-muted-foreground">
+                No local templates saved yet. Add a template ID below.
               </div>
             ) : (
-              availableTemplateIds.map(id => (
-                <div
-                  key={id}
-                  className={cn(
-                    "group flex items-center justify-between p-2 rounded-lg cursor-pointer transition-colors",
-                    currentTemplateId === id ? "bg-primary/10 text-primary" : "hover:bg-muted"
-                  )}
-                  onClick={() => {
-                    switchTemplate(id)
-                    setIsOpen(false)
-                  }}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className={cn(
-                      "w-7 h-7 rounded-md flex items-center justify-center shrink-0",
-                      currentTemplateId === id ? "bg-primary text-white" : "bg-muted"
-                    )}>
-                      {currentTemplateId === id ? <Check className="w-3.5 h-3.5" /> : <Layout className="w-3.5 h-3.5 text-muted-foreground" />}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-bold truncate">{getTemplateTitle(id)}</p>
-                      {currentTemplateId === id && <p className="text-[8px] opacity-70">Active Now</p>}
-                    </div>
-                  </div>
+              availableTemplateIds.map(id => {
+                const isActive = currentTemplateId === id
+                const isConfirming = pendingDeleteId === id
+                const title = templateTitles[id] || id
 
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      if (confirm('Delete this template from localStorage?')) {
-                        deleteTemplate(id)
-                      }
-                    }}
-                    className="p-1.5 opacity-0 group-hover:opacity-100 bg-destructive/10 text-destructive hover:bg-destructive hover:text-white rounded-md transition-all"
-                  >
-                    <Trash2 className="w-3 h-3" />
-                  </button>
-                </div>
-              ))
+                return (
+                  <div key={id} className="p-2 hover:bg-inset/70 transition-colors">
+                    {isConfirming ? (
+                      <div className="flex items-center justify-between gap-2 px-1 py-1">
+                        <span className="text-xs text-danger truncate">Remove local copy?</span>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => setPendingDeleteId(null)}
+                            className="px-2.5 py-1.5 text-xs font-medium rounded border border-border-control bg-inset text-foreground hover:bg-surface"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              deleteTemplate(id)
+                              setPendingDeleteId(null)
+                            }}
+                            className="px-2.5 py-1.5 text-xs font-medium rounded bg-destructive text-destructive-foreground hover:opacity-90"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            switchTemplate(id)
+                            setIsOpen(false)
+                          }}
+                          className={cn(
+                            'flex-1 min-w-0 flex items-center gap-2.5 px-2 py-1.5 rounded text-left transition-colors min-h-[40px]',
+                            isActive ? 'bg-inset text-primary' : 'text-foreground hover:bg-inset'
+                          )}
+                        >
+                          <span className="w-4 h-4 flex items-center justify-center shrink-0">
+                            {isActive && <Check className="w-3.5 h-3.5 text-primary" aria-hidden="true" />}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-xs font-medium truncate">{title}</span>
+                            <span className="block text-xs font-mono text-muted-foreground truncate">
+                              {id}
+                            </span>
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPendingDeleteId(id)}
+                          aria-label={`Delete local template ${title}`}
+                          className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded text-muted-foreground hover:text-danger hover:bg-danger-bg transition-colors shrink-0"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )
+              })
             )}
           </div>
 
-          <div className="p-2 border-t bg-muted/20">
+          <div className="p-2.5 border-t border-border bg-canvas/40">
             {isAdding ? (
-              <form onSubmit={handleAdd} className="space-y-2 animate-in slide-in-from-bottom-2 duration-200">
+              <form onSubmit={handleAdd} className="space-y-2">
+                <label htmlFor="add-template-id" className="block text-xs font-medium text-muted-foreground">
+                  Template UUID
+                </label>
                 <input
+                  id="add-template-id"
                   autoFocus
                   type="text"
-                  placeholder="Paste Template ID..."
-                  className="w-full px-3 py-2 bg-background border rounded-lg text-[10px] font-mono focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                  placeholder="Paste template UUID..."
+                  className="w-full px-2.5 py-2 bg-canvas border border-border-control rounded text-xs font-mono text-foreground placeholder:text-[#8E9DAE]"
                   value={newId}
                   onChange={(e) => setNewId(e.target.value)}
                 />
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    onClick={() => setIsAdding(false)}
-                    className="flex-1 px-2 py-1.5 text-[9px] font-bold border rounded-md hover:bg-background"
+                    onClick={() => {
+                      setIsAdding(false)
+                      setNewId('')
+                    }}
+                    className="flex-1 min-h-[36px] px-2.5 py-1.5 text-xs font-medium border border-border-control bg-inset text-foreground rounded hover:bg-surface"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={!newId.trim()}
-                    className="flex-[2] px-2 py-1.5 text-[9px] font-bold bg-primary text-white rounded-md hover:opacity-90 disabled:opacity-50"
+                    className="flex-1 min-h-[36px] px-2.5 py-1.5 text-xs font-semibold bg-primary text-primary-foreground rounded hover:bg-primary-hover disabled:bg-inset disabled:text-muted-foreground disabled:border disabled:border-border"
                   >
-                    Add & Switch
+                    Add & Open
                   </button>
                 </div>
               </form>
             ) : (
               <button
+                type="button"
                 onClick={() => setIsAdding(true)}
-                className="w-full flex items-center justify-center gap-2 py-2 text-[10px] font-bold text-primary hover:bg-primary/5 rounded-lg border border-dashed border-primary/30 transition-colors"
+                className="w-full min-h-[38px] flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary border border-dashed border-border-control rounded hover:bg-inset transition-colors"
               >
-                <Plus className="w-3 h-3" />
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 Add Template by ID
               </button>
             )}

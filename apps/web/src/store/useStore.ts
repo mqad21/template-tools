@@ -36,23 +36,36 @@ export type Principal = {
   validationVersion?: string;
 };
 
+export interface EngineConfig {
+  mode: string
+  formMode: string
+  initialMode: string
+  locale: string
+  remarkJson: string
+  principalsJson: string
+  userJson: string
+}
+
 interface State {
-  template: any
-  validation: any
-  preset: any
-  response: any
-  principal: Principal | null
-  principalInput: Principal | null
   sidebarMode: 'components' | 'presets' | 'responses' | 'template' | 'validation' | 'principals'
   isPrincipalsEditorOpen: boolean
+  template: any | null
+  validation: any | null
+  preset: any | null
+  response: any | null
+  externalResponseVersion: number
+  principal: Principal | null
+  principalInput: Principal | null
   selectedDataKey: string | null
   componentMap: Record<string, Component>
   
   // Settings & Multi-template
   bearerToken: string
+  tokenSource: 'manual' | 'env' | ''
   useProxy: boolean
   currentTemplateId: string
   availableTemplateIds: string[]
+  templateMetaMap: Record<string, { title: string; version: string; updatedAt: string }>
   isLoading: boolean
   parentMap: Record<string, string | null>
   selectedPath: Set<string>
@@ -62,9 +75,14 @@ interface State {
   lastAssignmentRaw: any | null  // raw server response from last fetchAssignmentData
   assignmentMeta: { listing: boolean; mode: string } | null  // extracted meta from assignment response
 
+  // Engine Configuration & Runtime Persistence
+  engineConfig: EngineConfig
+  setEngineConfig: (updates: Partial<EngineConfig>) => void
+
   // Engine Version Management
   engineVersions: FormEngineVersion[]
   selectedEngineVersion: string | null  // null = use static /engine/fasih-form.js
+  builtInEngineVersion: string | null   // version loaded from /engine/version.json
   storedEngineVersions: string[]        // versions already downloaded to IndexedDB
   isFetchingVersions: boolean
   isDownloadingVersion: string | null   // version string being downloaded, or null
@@ -81,7 +99,7 @@ interface State {
   setTemplate: (template: any) => void
   setValidation: (validation: any) => void
   setPreset: (preset: any) => void
-  setResponse: (response: any) => void
+  setResponse: (response: any, source?: 'internal' | 'external') => void
   setPrincipal: (principal: Principal | null) => void
   setPrincipalInput: (principalInput: Principal | null) => void
   setSelectedDataKey: (dataKey: string | null) => void
@@ -93,13 +111,17 @@ interface State {
   // Storage actions
   loadCurrentTemplate: () => Promise<void>
   saveToLocalStorage: () => void
+  fetchLocalTemplates: () => Promise<void>
   syncFromServer: (options?: { templateVersion?: string, validationVersion?: string }) => Promise<void>
-  setGlobalSettings: (token: string) => void
+  setGlobalSettings: (token: string, source?: 'manual' | 'env') => void
+  loadTokenFromDesktopEnv: (force?: boolean) => Promise<{ ok: boolean; source?: string; updated?: boolean; error?: string }>
   addTemplate: (templateId: string) => void
   switchTemplate: (templateId: string) => Promise<void>
   deleteTemplate: (templateId: string) => void
 
   // Engine version actions
+  loadBuiltInEngineVersion: () => Promise<string | null>
+  syncDefaultEngineFromServer: () => Promise<void>
   fetchEngineVersions: (force?: boolean) => Promise<void>
   setSelectedEngineVersion: (version: string | null) => void
   downloadEngineVersion: (version: FormEngineVersion) => Promise<void>
@@ -111,6 +133,7 @@ interface State {
 
 const STORAGE_KEYS = {
   TOKEN: 'fasih_bearer_token',
+  TOKEN_SOURCE: 'fasih_token_source',
   USE_PROXY: 'fasih_use_proxy',
   CURRENT_ID: 'fasih_current_template_id',
   ID_LIST: 'fasih_template_ids',
@@ -131,8 +154,38 @@ const STORAGE_KEYS = {
 // Cache TTL: 30 minutes
 const VERSION_CACHE_TTL_MS = 30 * 60 * 1000
 
+const DEFAULT_ENGINE_CONFIG: EngineConfig = {
+  mode: 'CAPI',
+  formMode: '1',
+  initialMode: '2',
+  locale: 'id',
+  remarkJson: '{}',
+  principalsJson: '[]',
+  userJson: JSON.stringify({ username: 'tester', role: 'Developer' }, null, 2),
+}
 
+function loadStoredEngineConfig(templateId?: string): EngineConfig {
+  if (typeof window === 'undefined') return DEFAULT_ENGINE_CONFIG
+  try {
+    const key = templateId ? `fasih_engine_cfg_${templateId}` : 'fasih_engine_cfg_default'
+    const raw = localStorage.getItem(key) || localStorage.getItem('fasih_engine_cfg_default')
+    if (raw) {
+      return { ...DEFAULT_ENGINE_CONFIG, ...JSON.parse(raw) }
+    }
+  } catch {}
+  return DEFAULT_ENGINE_CONFIG
+}
 
+function persistEngineConfig(config: EngineConfig, templateId?: string) {
+  if (typeof window === 'undefined') return
+  try {
+    const json = JSON.stringify(config)
+    localStorage.setItem('fasih_engine_cfg_default', json)
+    if (templateId) {
+      localStorage.setItem(`fasih_engine_cfg_${templateId}`, json)
+    }
+  } catch {}
+}
 
 let saveDebounceTimer: any = null;
 let previewWidthDebounceTimer: any = null;
@@ -144,6 +197,7 @@ export const useStore = create<State>((set, get) => ({
   validation: null,
   preset: null,
   response: null,
+  externalResponseVersion: 0,
   principal: null,
   principalInput: null,
   selectedDataKey: null,
@@ -151,9 +205,11 @@ export const useStore = create<State>((set, get) => ({
   isLoading: true,
   
   bearerToken: typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEYS.TOKEN) || '' : '',
+  tokenSource: typeof window !== 'undefined' ? (localStorage.getItem(STORAGE_KEYS.TOKEN_SOURCE) as 'manual' | 'env' | '') || '' : '',
   useProxy: typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEYS.USE_PROXY) !== 'false' : true,
   currentTemplateId: typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEYS.CURRENT_ID) || '' : '',
   availableTemplateIds: typeof window !== 'undefined' ? JSON.parse(localStorage.getItem(STORAGE_KEYS.ID_LIST) || '[]') : [],
+  templateMetaMap: {},
   parentMap: {},
   selectedPath: new Set(),
   previewWidth: typeof window !== 'undefined' ? Number(localStorage.getItem(STORAGE_KEYS.PREVIEW_WIDTH)) || 450 : 450,
@@ -162,9 +218,20 @@ export const useStore = create<State>((set, get) => ({
   lastAssignmentRaw: null,
   assignmentMeta: null,
 
+  // Engine Configuration State
+  engineConfig: loadStoredEngineConfig(typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEYS.CURRENT_ID) || '' : ''),
+  setEngineConfig: (updates) => {
+    const current = get().engineConfig
+    const next = { ...current, ...updates }
+    set({ engineConfig: next })
+    const { currentTemplateId } = get()
+    persistEngineConfig(next, currentTemplateId)
+  },
+
   // Engine version state
   engineVersions: typeof window !== 'undefined' ? JSON.parse(localStorage.getItem(STORAGE_KEYS.ENGINE_VERSIONS) || '[]') : [],
   selectedEngineVersion: typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEYS.SELECTED_ENGINE) || null : null,
+  builtInEngineVersion: null,
   storedEngineVersions: [],
   isFetchingVersions: false,
   isDownloadingVersion: null,
@@ -236,8 +303,12 @@ export const useStore = create<State>((set, get) => ({
     set({ preset })
     get().saveToLocalStorage()
   },
-  setResponse: (response) => {
-    set({ response })
+  setResponse: (response, source = 'external') => {
+    if (source === 'external') {
+      set(s => ({ response, externalResponseVersion: s.externalResponseVersion + 1 }))
+    } else {
+      set({ response })
+    }
     get().saveToLocalStorage()
   },
   setPrincipal: (principal) => {
@@ -248,9 +319,41 @@ export const useStore = create<State>((set, get) => ({
     set({ principalInput })
     get().saveToLocalStorage()
   },
-  setGlobalSettings: (token) => {
-    set({ bearerToken: token })
-    localStorage.setItem(STORAGE_KEYS.TOKEN, token)
+  setGlobalSettings: (token, source = 'manual') => {
+    const clean = token.trim()
+    const nextSource = clean ? source : ''
+    set({ bearerToken: clean, tokenSource: nextSource })
+    localStorage.setItem(STORAGE_KEYS.TOKEN, clean)
+    if (nextSource) {
+      localStorage.setItem(STORAGE_KEYS.TOKEN_SOURCE, nextSource)
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.TOKEN_SOURCE)
+    }
+  },
+  loadTokenFromDesktopEnv: async (force = false) => {
+    if (typeof window === 'undefined' || window.location.protocol === 'chrome-extension:') {
+      return { ok: false, error: 'Desktop environment variables are unavailable in extension context.' }
+    }
+    const { bearerToken, tokenSource } = get()
+    if (!force && bearerToken && tokenSource === 'manual') {
+      return { ok: false, error: 'Manual token active' }
+    }
+    try {
+      const res = await fetch('./api/local-token', { cache: 'no-store' })
+      if (!res.ok) {
+        return { ok: false, error: `Local env endpoint unavailable (${res.status}).` }
+      }
+      const data = await res.json()
+      const envToken = typeof data?.token === 'string' ? data.token.trim() : ''
+      if (!envToken) {
+        return { ok: false, error: 'SSO_PEGAWAI_TOKEN is not set. Run `fasih-sso pegawai` in terminal.' }
+      }
+      const updated = envToken !== bearerToken
+      get().setGlobalSettings(envToken, 'env')
+      return { ok: true, source: data.source || 'SSO_PEGAWAI_TOKEN', updated }
+    } catch (err: any) {
+      return { ok: false, error: err?.message || 'Failed to read desktop env token.' }
+    }
   },
   setSelectedDataKey: (selectedDataKey) => {
     const { parentMap } = get()
@@ -382,22 +485,63 @@ export const useStore = create<State>((set, get) => ({
       return
     }
 
-    try {
-      const templateStr = localStorage.getItem(STORAGE_KEYS.TEMPLATE(currentTemplateId))
-      const validationStr = localStorage.getItem(STORAGE_KEYS.VALIDATION(currentTemplateId))
-      const presetStr = localStorage.getItem(STORAGE_KEYS.PRESET(currentTemplateId))
-      const responseStr = localStorage.getItem(STORAGE_KEYS.RESPONSE(currentTemplateId))
+    // Load persistent engine config for this template
+    const cfg = loadStoredEngineConfig(currentTemplateId)
+    set({ engineConfig: cfg })
 
-      const template = templateStr ? JSON.parse(templateStr) : null
-      const validation = validationStr ? JSON.parse(validationStr) : null
-      
-      // Default values for preset and response
-      const preset = presetStr ? JSON.parse(presetStr) : { predata: [] }
-      const response = responseStr ? JSON.parse(responseStr) : { answers: [] }
-      const principalStr = localStorage.getItem(STORAGE_KEYS.PRINCIPAL(currentTemplateId))
-      const principal = principalStr ? JSON.parse(principalStr) : null
-      const principalInputStr = localStorage.getItem(STORAGE_KEYS.PRINCIPAL_INPUT(currentTemplateId))
-      const principalInput = principalInputStr ? JSON.parse(principalInputStr) : null
+    try {
+      let template: any = null
+      let validation: any = null
+      let preset: any = null
+      let response: any = null
+      let principal: any = null
+      let principalInput: any = null
+
+      // 1. First, attempt to load directly from local device disk via /api/fs/template/:id
+      try {
+        const fsRes = await fetch(`/api/fs/template/${currentTemplateId}`)
+        if (fsRes.ok) {
+          const fsJson = await fsRes.json()
+          if (fsJson.success && fsJson.data) {
+            template = fsJson.data.template || null
+            validation = fsJson.data.validation || null
+            preset = fsJson.data.preset || { predata: [] }
+            response = fsJson.data.response || { answers: [] }
+            principal = fsJson.data.principal || null
+            principalInput = fsJson.data.principalInput || null
+            console.log(`[Store] Loaded template ${currentTemplateId} from local device disk`)
+          }
+        }
+      } catch (e) {
+        console.warn('[Store] Local filesystem endpoint unavailable, falling back to browser storage:', e)
+      }
+
+      // 2. If not found on local disk, fall back to browser localStorage
+      if (!template) {
+        const templateStr = localStorage.getItem(STORAGE_KEYS.TEMPLATE(currentTemplateId))
+        const validationStr = localStorage.getItem(STORAGE_KEYS.VALIDATION(currentTemplateId))
+        const presetStr = localStorage.getItem(STORAGE_KEYS.PRESET(currentTemplateId))
+        const responseStr = localStorage.getItem(STORAGE_KEYS.RESPONSE(currentTemplateId))
+        const principalStr = localStorage.getItem(STORAGE_KEYS.PRINCIPAL(currentTemplateId))
+        const principalInputStr = localStorage.getItem(STORAGE_KEYS.PRINCIPAL_INPUT(currentTemplateId))
+
+        template = templateStr ? JSON.parse(templateStr) : null
+        validation = validationStr ? JSON.parse(validationStr) : null
+        preset = presetStr ? JSON.parse(presetStr) : { predata: [] }
+        response = responseStr ? JSON.parse(responseStr) : { answers: [] }
+        principal = principalStr ? JSON.parse(principalStr) : null
+        principalInput = principalInputStr ? JSON.parse(principalInputStr) : null
+
+        // Auto-migrate browser template to local disk if found
+        if (template) {
+          console.log(`[Store] Auto-migrating browser template ${currentTemplateId} to local device disk...`)
+          fetch(`/api/fs/template/${currentTemplateId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ template, validation, preset, response, principal, principalInput })
+          }).catch(() => {})
+        }
+      }
 
       const parentMap: Record<string, string | null> = {}
       const buildParentMap = (comps: any, parent: string | null = null) => {
@@ -431,12 +575,20 @@ export const useStore = create<State>((set, get) => ({
         isLoading: false
       })
       
-      // If we used defaults, save them back to localStorage
-      if (!presetStr || !responseStr) {
-        get().saveToLocalStorage()
+      if (template?.title) {
+        set({
+          templateMetaMap: {
+            ...get().templateMetaMap,
+            [currentTemplateId]: {
+              title: template.title,
+              version: template.version || '1.0.0',
+              updatedAt: new Date().toISOString()
+            }
+          }
+        })
       }
     } catch (e) {
-      console.error('Failed to load data from localStorage:', e)
+      console.error('Failed to load template data:', e)
       set({ isLoading: false })
     }
   },
@@ -450,12 +602,35 @@ export const useStore = create<State>((set, get) => ({
     if (saveDebounceTimer) clearTimeout(saveDebounceTimer)
     
     saveDebounceTimer = setTimeout(() => {
-      localStorage.setItem(STORAGE_KEYS.TEMPLATE(id), JSON.stringify(template))
-      localStorage.setItem(STORAGE_KEYS.VALIDATION(id), JSON.stringify(validation))
-      localStorage.setItem(STORAGE_KEYS.PRESET(id), JSON.stringify(preset))
-      localStorage.setItem(STORAGE_KEYS.RESPONSE(id), JSON.stringify(response))
-      localStorage.setItem(STORAGE_KEYS.PRINCIPAL(id), JSON.stringify(principal))
-      localStorage.setItem(STORAGE_KEYS.PRINCIPAL_INPUT(id), JSON.stringify(principalInput))
+      // 1. Save directly to local device disk via /api/fs/template/:id
+      fetch(`/api/fs/template/${id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          template,
+          validation,
+          preset,
+          response,
+          principal,
+          principalInput,
+        })
+      }).then(res => {
+        if (res.ok) {
+          console.log(`[Store] Successfully saved template ${id} to local device disk`)
+        }
+      }).catch(err => {
+        console.warn(`[Store] Failed to save template to disk:`, err)
+      })
+
+      // 2. Fallback to localStorage
+      try {
+        localStorage.setItem(STORAGE_KEYS.TEMPLATE(id), JSON.stringify(template))
+        localStorage.setItem(STORAGE_KEYS.VALIDATION(id), JSON.stringify(validation))
+        localStorage.setItem(STORAGE_KEYS.PRESET(id), JSON.stringify(preset))
+        localStorage.setItem(STORAGE_KEYS.RESPONSE(id), JSON.stringify(response))
+        localStorage.setItem(STORAGE_KEYS.PRINCIPAL(id), JSON.stringify(principal))
+        localStorage.setItem(STORAGE_KEYS.PRINCIPAL_INPUT(id), JSON.stringify(principalInput))
+      } catch {}
       
       // Update ID list if new
       const { availableTemplateIds } = get()
@@ -464,7 +639,33 @@ export const useStore = create<State>((set, get) => ({
         set({ availableTemplateIds: newList })
         localStorage.setItem(STORAGE_KEYS.ID_LIST, JSON.stringify(newList))
       }
-    }, 1000)
+    }, 600)
+  },
+
+  fetchLocalTemplates: async () => {
+    try {
+      const res = await fetch('/api/fs/templates')
+      if (res.ok) {
+        const json = await res.json()
+        if (json.success && Array.isArray(json.templates)) {
+          const metaMap: Record<string, any> = {}
+          const diskIds: string[] = []
+          for (const t of json.templates) {
+            diskIds.push(t.id)
+            metaMap[t.id] = { title: t.title, version: t.version, updatedAt: t.updatedAt }
+          }
+          const { availableTemplateIds } = get()
+          const merged = Array.from(new Set([...diskIds, ...availableTemplateIds]))
+          set({
+            availableTemplateIds: merged,
+            templateMetaMap: { ...get().templateMetaMap, ...metaMap },
+          })
+          localStorage.setItem(STORAGE_KEYS.ID_LIST, JSON.stringify(merged))
+        }
+      }
+    } catch (e) {
+      console.warn('[Store] Failed to fetch templates from disk:', e)
+    }
   },
 
   syncFromServer: async (options) => {
@@ -511,19 +712,27 @@ export const useStore = create<State>((set, get) => ({
         });
       }
 
-      const response = await fetch(`${baseUrl}${path}`, {
-        credentials: 'include',
-        cache: 'no-store',
-        headers: {
-          'Authorization': bearerToken.startsWith('Bearer ') ? bearerToken : `Bearer ${bearerToken}`,
-          'Accept': 'application/json, text/plain, */*',
-          'X-Requested-With': 'XMLHttpRequest',
-          'Cache-Control': 'no-cache',
-          'Pragma': 'no-cache'
-        }
-      })
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)
-      return await response.json()
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(), 15000)
+
+      try {
+        const response = await fetch(`${baseUrl}${path}`, {
+          signal: controller.signal,
+          credentials: 'include',
+          cache: 'no-store',
+          headers: {
+            'Authorization': bearerToken.startsWith('Bearer ') ? bearerToken : `Bearer ${bearerToken}`,
+            'Accept': 'application/json, text/plain, */*',
+            'X-Requested-With': 'XMLHttpRequest',
+            'Cache-Control': 'no-cache',
+            'Pragma': 'no-cache'
+          }
+        })
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)
+        return await response.json()
+      } finally {
+        clearTimeout(timer)
+      }
     }
 
     try {
@@ -578,12 +787,14 @@ export const useStore = create<State>((set, get) => ({
   },
 
   deleteTemplate: (templateId) => {
+    fetch(`/api/fs/template/${templateId}`, { method: 'DELETE' }).catch(() => {})
     localStorage.removeItem(STORAGE_KEYS.TEMPLATE(templateId))
     localStorage.removeItem(STORAGE_KEYS.VALIDATION(templateId))
     localStorage.removeItem(STORAGE_KEYS.PRESET(templateId))
     localStorage.removeItem(STORAGE_KEYS.RESPONSE(templateId))
     localStorage.removeItem(STORAGE_KEYS.PRINCIPAL(templateId))
     localStorage.removeItem(STORAGE_KEYS.PRINCIPAL_INPUT(templateId))
+    localStorage.removeItem(`fasih_engine_cfg_${templateId}`)
     
     const newList = get().availableTemplateIds.filter(id => id !== templateId)
     set({ availableTemplateIds: newList })
@@ -592,6 +803,35 @@ export const useStore = create<State>((set, get) => ({
     if (get().currentTemplateId === templateId) {
       set({ currentTemplateId: '', template: null, validation: null, preset: null, response: null, principal: null, principalInput: null })
       localStorage.setItem(STORAGE_KEYS.CURRENT_ID, '')
+    }
+  },
+
+  loadBuiltInEngineVersion: async () => {
+    try {
+      const res = await fetch('/engine/version.json')
+      if (res.ok) {
+        const data = await res.json()
+        if (data?.version) {
+          set({ builtInEngineVersion: data.version })
+          return data.version
+        }
+      }
+    } catch {}
+    return null
+  },
+
+  syncDefaultEngineFromServer: async () => {
+    try {
+      const res = await fetch('/api/engine/sync')
+      if (res.ok) {
+        const data = await res.json()
+        if (data.success) {
+          await get().loadBuiltInEngineVersion()
+          await get().fetchEngineVersions(true)
+        }
+      }
+    } catch (err) {
+      console.warn('[Engine] Failed to sync default engine via /api/engine/sync:', err)
     }
   },
 
@@ -640,6 +880,14 @@ export const useStore = create<State>((set, get) => ({
       localStorage.setItem(STORAGE_KEYS.ENGINE_VERSIONS, JSON.stringify(filtered))
       localStorage.setItem(STORAGE_KEYS.ENGINE_VERSIONS_TS, String(now))
       set({ engineVersions: filtered, lastVersionFetch: now })
+
+      // Auto-sync if server has a newer release than current default builtIn version
+      const latestServerVersion = filtered[0]?.version
+      const currentBuiltIn = get().builtInEngineVersion
+      if (latestServerVersion && currentBuiltIn && latestServerVersion !== currentBuiltIn) {
+        console.log(`[Engine] New server engine release v${latestServerVersion} detected (current default is v${currentBuiltIn}). Syncing...`)
+        get().syncDefaultEngineFromServer()
+      }
     } catch (e: any) {
       console.error('[Engine] Failed to fetch versions:', e)
     } finally {
@@ -795,7 +1043,9 @@ export const useStore = create<State>((set, get) => ({
         // mode dari API bisa berbentuk '[CAPI]', '[CAWI]', dll — ambil nilai dalam tanda kurung siku
         const modeMatch = rawMode.match(/\[([A-Z]+)\]/)
         const mode = modeMatch ? modeMatch[1] : rawMode || 'CAPI'
+        const initialMode = listing ? '1' : '2'
         set({ assignmentMeta: { listing, mode } })
+        get().setEngineConfig({ mode, initialMode })
       }
 
       if (result?.data?.pre_defined_data) {

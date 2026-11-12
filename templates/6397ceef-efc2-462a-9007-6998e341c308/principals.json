@@ -1,0 +1,46 @@
+{
+  "principals": [
+    {
+      "dataKey": "nama_usaha_prelist",
+      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI",
+      "principal": 1,
+      "columnName": "Nama Usaha"
+    },
+    {
+      "dataKey": "alamat_prelist",
+      "answer": "JALAN KH ACHMAD DAHLAN NO 76",
+      "principal": 2,
+      "columnName": "Alamat"
+    },
+    {
+      "dataKey": "kategori_se2026",
+      "answer": "Q",
+      "principal": 3,
+      "columnName": "Kategori"
+    },
+    {
+      "dataKey": "skala_usaha",
+      "answer": "UMB",
+      "principal": 4,
+      "columnName": "Skala Usaha"
+    },
+    {
+      "dataKey": "jenis_kuesioner_prelist",
+      "answer": "GB.VET27-UMB.N",
+      "principal": 5,
+      "columnName": "Jenis Kuesioner"
+    },
+    {
+      "dataKey": "jumlah_kunjungan",
+      "answer": 2,
+      "principal": 6,
+      "columnName": "Jumlah Kunjungan"
+    }
+  ],
+  "templateVersion": "1.1.14",
+  "validationVersion": "1.1.14",
+  "updatedAt": "2026-11-12T10:19:36.791Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-11-09T03:42:09.968Z",
+  "createdBy": "Nadia Rahmawati"
+}

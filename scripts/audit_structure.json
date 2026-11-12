@@ -1,0 +1,62 @@
+{
+  "BLOK I": {
+    "section_key": "sec_pengenalan_tempat",
+    "excel_rows": 32,
+    "json_comps": 25
+  },
+  "BLOK II": {
+    "section_key": "sec_karakteristik_umum_usaha",
+    "excel_rows": 71,
+    "json_comps": 45
+  },
+  "BLOK III": {
+    "section_key": "sec_karakteristik_khusus_usaha",
+    "excel_rows": 79,
+    "json_comps": 62
+  },
+  "BLOK IV": {
+    "section_key": "sec_beban_pengeluaran_keuangan",
+    "excel_rows": 213,
+    "json_comps": 107
+  },
+  "BLOK V": {
+    "section_key": "sec_pendapatan_keuangan",
+    "excel_rows": 415,
+    "json_comps": 77
+  },
+  "BLOK VI": {
+    "section_key": "sec_neraca_keuangan",
+    "excel_rows": 74,
+    "json_comps": 58
+  },
+  "BLOK VII": {
+    "section_key": "sec_tenaga_kerja",
+    "excel_rows": 78,
+    "json_comps": 61
+  },
+  "BLOK VIII": {
+    "section_key": "sec_digitalisasi",
+    "excel_rows": 100,
+    "json_comps": 66
+  },
+  "BLOK IX": {
+    "section_key": "sec_inovasi_pengembangan",
+    "excel_rows": 176,
+    "json_comps": 145
+  },
+  "BLOK X": {
+    "section_key": "sec_ekonomi_lingkungan",
+    "excel_rows": 59,
+    "json_comps": 61
+  },
+  "BLOK XI": {
+    "section_key": "sec_catatan_lapangan",
+    "excel_rows": 1,
+    "json_comps": 3
+  },
+  "BLOK XII": {
+    "section_key": "sec_keterangan_petugas_responden",
+    "excel_rows": 10,
+    "json_comps": 5
+  }
+}
