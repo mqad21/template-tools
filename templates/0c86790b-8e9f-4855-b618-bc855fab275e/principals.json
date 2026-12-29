@@ -1,0 +1,22 @@
+{
+  "principals": [
+    {
+      "dataKey": "nama_principal",
+      "answer": "FEBRI ARIANTO / ",
+      "principal": 1,
+      "columnName": "Nama Keluarga/Bangunan/Usaha"
+    },
+    {
+      "dataKey": "jumlah_usaha_ditemukan",
+      "answer": "0",
+      "principal": 7,
+      "columnName": "Jumlah Usaha"
+    }
+  ],
+  "templateVersion": "6.6.9",
+  "validationVersion": "6.6.9",
+  "updatedAt": "2026-12-10T03:07:51.411Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-10-20T17:23:15.509Z",
+  "createdBy": "fd68e454-ba45-4b85-8205-f3bf777ded24:1408031103220005"
+}

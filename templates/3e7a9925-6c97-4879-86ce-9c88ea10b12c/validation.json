@@ -1,0 +1,58 @@
+{
+  "version": "0.1.8",
+  "testFunctions": [
+    {
+      "dataKey": "nip",
+      "componentValidation": [
+        "nip"
+      ],
+      "validations": [
+        {
+          "test": "let a = getValue('nip')\r\nif(a.length > 0){\r\n    let re = '^-?[0-9]*$';\r\n    !a.match(re);\r\n}\r\n",
+          "message": "Isian Harus Angka",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "telpon",
+      "componentValidation": [
+        "telpon"
+      ],
+      "validations": [
+        {
+          "test": "let a = getValue('telpon')\r\nif(a.length > 0){\r\n    let re = '^-?[0-9]*$';\r\n    !a.match(re);\r\n}\r\n",
+          "message": "Isian Harus angka",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "email",
+      "componentValidation": [
+        "email"
+      ],
+      "validations": [
+        {
+          "test": "let nilai = getValue('email'); \r\nlet hasil = false;\r\nif (nilai !== '-' && nilai != '' && nilai != undefined){\r\nlet validasi =\r\n  /^(([^<>()[\\]\\.,;:\\s@\\\"]+(\\.[^<>()[\\]\\.,;:\\s@\\\"]+)*)|(\\\".+\\\"))@(([^<>()[\\]\\.,;:\\s@\\\"]+\\.)+[^<>()[\\]\\.,;:\\s@\\\"]{2,})$/i;\r\nlet web = getValue('email'); \r\nlet result = !validasi.test(web.toLowerCase()); \r\nhasil = result; }\r\nhasil;",
+          "message": "Email tidak sesuai format. Contoh penulisan: abcde@gmail.com",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "mulai",
+      "componentValidation": [
+        "mulai",
+        "selesai"
+      ],
+      "validations": [
+        {
+          "test": "let r7 = getValue('mulai');\r\nlet r8 = getValue('selesai');\r\n\r\n//console.log(new Date('2025-03'))\r\n\r\nnew Date(r7) > new Date(r8)\r\n// let r7array = r7.split('-');",
+          "message": "Mulai Pelaksanaan harus lebih kecil dari selesai pelaksanaan",
+          "type": 2
+        }
+      ]
+    }
+  ]
+}

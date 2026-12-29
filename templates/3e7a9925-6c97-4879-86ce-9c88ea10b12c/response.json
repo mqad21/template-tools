@@ -1,0 +1,186 @@
+{
+  "dataKey": "",
+  "description": "",
+  "answers": [
+    {
+      "dataKey": "prov",
+      "answer": "[13] SUMATERA BARAT"
+    },
+    {
+      "dataKey": "kab",
+      "answer": "[1303] SOLOK"
+    },
+    {
+      "dataKey": "kec",
+      "answer": "[080] GUNUNG TALANG"
+    },
+    {
+      "dataKey": "desa",
+      "answer": "[005] KOTO GAEK GUGUK"
+    },
+    {
+      "dataKey": "sls",
+      "answer": "0001"
+    },
+    {
+      "dataKey": "nama_principal",
+      "answer": "KANTOR HANSELA 7/KANTOR GRIYA HANSELA 7"
+    },
+    {
+      "dataKey": "var_kab",
+      "answer": "1313"
+    },
+    {
+      "dataKey": "match",
+      "answer": [
+        {
+          "value": "1",
+          "label": "1.  Mungkin Match"
+        }
+      ]
+    },
+    {
+      "dataKey": "var_status_rl",
+      "answer": "1.  Mungkin Match"
+    },
+    {
+      "dataKey": "id_pes",
+      "answer": "pes_u_265038"
+    },
+    {
+      "dataKey": "tahun_survei",
+      "answer": 2026
+    },
+    {
+      "dataKey": "tahun_lalu",
+      "answer": 2025
+    },
+    {
+      "dataKey": "periode_se",
+      "answer": "3 Jul 2026 — 19 Ags 2026"
+    },
+    {
+      "dataKey": "periode_pes",
+      "answer": "10 Nov 2026 — 22 Nov 2026"
+    },
+    {
+      "dataKey": "b2r1_p",
+      "answer": "KANTOR HANSELA 7"
+    },
+    {
+      "dataKey": "b2r1_e",
+      "answer": "KANTOR GRIYA HANSELA 7"
+    },
+    {
+      "dataKey": "b2r2_p",
+      "answer": "KANTOR HANSELA 7"
+    },
+    {
+      "dataKey": "b2r2_e",
+      "answer": "PT HANSELA BERKAH ABADI"
+    },
+    {
+      "dataKey": "b2r3_p",
+      "answer": "LINJUANG KOTO TINGGI -"
+    },
+    {
+      "dataKey": "b2r3_e",
+      "answer": "JORONG LINJUANG KOTO TINGGI A1"
+    },
+    {
+      "dataKey": "b2r4_p",
+      "answer": [
+        {
+          "label": "https://maps.google.com/maps?q=-0.93881667,100.61083667",
+          "value": {
+            "latitude": -0.93881667,
+            "longitude": 100.61083667,
+            "accuracy": 0
+          }
+        },
+        {
+          "label": "map",
+          "value": "https://maps.google.com/maps?q=-0.93881667,100.61083667"
+        },
+        {
+          "label": "latitude",
+          "value": -0.93881667
+        },
+        {
+          "label": "longitude",
+          "value": 100.61083667
+        }
+      ]
+    },
+    {
+      "dataKey": "b2r4_e",
+      "answer": [
+        {
+          "label": "https://maps.google.com/maps?q=-0.94047370,100.61068210",
+          "value": {
+            "latitude": -0.9404737,
+            "longitude": 100.6106821
+          }
+        },
+        {
+          "label": "map",
+          "value": "https://maps.google.com/maps?q=-0.94047370,100.61068210"
+        },
+        {
+          "label": "latitude",
+          "value": -0.9404737
+        },
+        {
+          "label": "longitude",
+          "value": 100.6106821
+        }
+      ]
+    },
+    {
+      "dataKey": "b2r5_p",
+      "answer": "0114"
+    },
+    {
+      "dataKey": "b2r5_e",
+      "answer": "0001"
+    },
+    {
+      "dataKey": "b2r7_p",
+      "answer": "082180298059"
+    },
+    {
+      "dataKey": "b2r7_e",
+      "answer": "081360986573"
+    },
+    {
+      "dataKey": "b2r8_p",
+      "answer": "melakukan penjualan perumahan"
+    },
+    {
+      "dataKey": "b2r8_e",
+      "answer": "pembangunan rumah"
+    },
+    {
+      "dataKey": "b2r9_p",
+      "answer": "47909"
+    },
+    {
+      "dataKey": "b2r9_e",
+      "answer": "68111"
+    },
+    {
+      "dataKey": "b2r10_p",
+      "answer": "G"
+    },
+    {
+      "dataKey": "b2r10_e",
+      "answer": "M"
+    }
+  ],
+  "templateVersion": "0.1.23",
+  "validationVersion": "0.1.8",
+  "updatedAt": "2026-12-16T08:13:09.186Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-12-15T07:31:12.196Z",
+  "createdBy": "tester"
+}

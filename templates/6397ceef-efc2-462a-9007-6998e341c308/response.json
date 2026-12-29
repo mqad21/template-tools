@@ -8,39 +8,35 @@
     },
     {
       "dataKey": "nama_usaha_prelist",
-      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+      "answer": "BENGKEL RONNI"
     },
     {
       "dataKey": "alamat_prelist",
-      "answer": "JALAN KH ACHMAD DAHLAN NO 76"
+      "answer": "JL. BERINGIN DUSUN VIII -"
     },
     {
       "dataKey": "kategori_se2026",
-      "answer": "Q"
+      "answer": "G"
     },
     {
       "dataKey": "kategori_prelist",
-      "answer": "Q"
+      "answer": "G"
     },
     {
       "dataKey": "skala_usaha",
-      "answer": "UMB"
+      "answer": "UMK"
     },
     {
       "dataKey": "kegiatan_utama_prelist",
-      "answer": "JASA PENDIDIKAN PERGURUAN TINGGI SWASTA"
+      "answer": "Memperbaiki sepeda motor"
     },
     {
       "dataKey": "kbli_prelist",
-      "answer": "85402"
+      "answer": "47833"
     },
     {
       "dataKey": "gps_prelist",
-      "answer": "-7.80021095275879 , 112.002380371094"
-    },
-    {
-      "dataKey": "jenis_kuesioner_prelist",
-      "answer": "GB.VET27-UMB.N"
+      "answer": "3.5910027 , 98.7519917"
     },
     {
       "dataKey": "daftar_kunjungan",
@@ -54,42 +50,24 @@
           "label": "KUNJUNGAN 1",
           "value": "01",
           "open": false
-        },
-        {
-          "description": "",
-          "label": "KUNJUNGAN 2",
-          "value": "02",
-          "open": false
         }
       ]
     },
     {
       "dataKey": "kunjungan1_mulai#1",
-      "answer": "2026-11-09T03:42:55.665Z"
+      "answer": "2026-11-25T05:21:59.021Z"
     },
     {
       "dataKey": "kunjungan1_selesai#1",
-      "answer": "2026-11-09T04:12:57.315Z"
+      "answer": "2026-11-25T05:22:00.683Z"
     },
     {
       "dataKey": "kunjungan1_keterangan#1",
-      "answer": "Menyerahkan berkas kuesioner kepada responden "
-    },
-    {
-      "dataKey": "kunjungan1_mulai#2",
-      "answer": "2026-11-11T04:05:56.366Z"
-    },
-    {
-      "dataKey": "kunjungan1_selesai#2",
-      "answer": "2026-11-11T05:08:22.242Z"
-    },
-    {
-      "dataKey": "kunjungan1_keterangan#2",
-      "answer": "Follow up terkait pengisian kuesioner, Masih belum dpt menyerahkan, responden butuh waktu untuk pengisian."
+      "answer": "Sudah didata"
     },
     {
       "dataKey": "jumlah_kunjungan",
-      "answer": 2
+      "answer": 1
     },
     {
       "dataKey": "kondisi_keberadaan_usaha",
@@ -106,28 +84,47 @@
       "dataKey": "geotagging_tempat_usaha",
       "answer": [
         {
-          "label": "https://maps.google.com/maps?q=-7.8007447,112.0028045",
+          "label": "https://maps.google.com/maps?q=3.5910201,98.7519117",
           "value": {
-            "latitude": -7.8007447,
-            "accuracy": 14.236000061035156,
-            "longitude": 112.0028045
+            "latitude": 3.5910201,
+            "accuracy": 0,
+            "longitude": 98.7519117
           }
         },
         {
           "label": "map",
-          "value": "https://maps.google.com/maps?q=-7.8007447,112.0028045"
+          "value": "https://maps.google.com/maps?q=3.5910201,98.7519117"
         },
         {
           "label": "latitude",
-          "value": -7.8007447
+          "value": 3.5910201
         },
         {
           "label": "longitude",
-          "value": 112.0028045
+          "value": 98.7519117
         },
         {
           "label": "accuracy",
-          "value": 14.236000061035156
+          "value": 0
+        }
+      ]
+    },
+    {
+      "dataKey": "no_urut_sampel",
+      "answer": 16
+    },
+    {
+      "dataKey": "no_urut_usaha",
+      "answer": 16
+    },
+    {
+      "dataKey": "lokasi_tempat_usaha",
+      "answer": [
+        {
+          "description": "",
+          "label": "3. Darat",
+          "value": "3",
+          "open": false
         }
       ]
     },
@@ -137,176 +134,436 @@
     },
     {
       "dataKey": "ekonomi_lingk_prelist",
-      "answer": "1"
-    },
-    {
-      "dataKey": "file_sumber",
-      "answer": "35_71_KEDIRI_Prelist_UMB.xlsx"
-    },
-    {
-      "dataKey": "no",
-      "answer": 35
-    },
-    {
-      "dataKey": "potensi_arus",
       "answer": "2"
     },
     {
+      "dataKey": "file_sumber",
+      "answer": "12_12_DELI_SERDANG_Prelist_UMK.xlsx"
+    },
+    {
+      "dataKey": "no",
+      "answer": 741
+    },
+    {
+      "dataKey": "jenis_kuesioner",
+      "answer": "UMK"
+    },
+    {
       "dataKey": "provinsi",
-      "answer": "[35] JAWA TIMUR"
+      "answer": "[12] SUMATERA UTARA"
     },
     {
       "dataKey": "kabupaten_kota",
-      "answer": "[71] KEDIRI"
+      "answer": "[12] DELI SERDANG"
     },
     {
       "dataKey": "kecamatan",
-      "answer": "[010] MOJOROTO"
+      "answer": "[260] PERCUT SEI TUAN"
     },
     {
       "dataKey": "kelurahan_desa",
-      "answer": "[008] MOJOROTO"
+      "answer": "[003] TEMBUNG"
     },
     {
       "dataKey": "nama_sls",
-      "answer": "RT 026 RW 008"
+      "answer": "DUSUN VIII"
+    },
+    {
+      "dataKey": "nomor_bangunan",
+      "answer": "016"
+    },
+    {
+      "dataKey": "nomor_urut_usaha",
+      "answer": "016"
     },
     {
       "dataKey": "nama_usaha",
-      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+      "answer": "BENGKEL RONNI"
     },
     {
       "dataKey": "nama_komersial",
-      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+      "answer": "BENGKEL MOTOR<RONNI>"
     },
     {
       "dataKey": "alamat_usaha",
-      "answer": "JALAN KH ACHMAD DAHLAN NO 76"
+      "answer": "JL. BERINGIN DUSUN VIII -"
+    },
+    {
+      "dataKey": "kodepos_usaha",
+      "answer": ""
+    },
+    {
+      "dataKey": "hp_usaha",
+      "answer": "081933934967"
+    },
+    {
+      "dataKey": "nib_usaha",
+      "answer": "9999999999999"
+    },
+    {
+      "dataKey": "lokasi_kawasan_usaha",
+      "answer": [
+        {
+          "description": "",
+          "label": "15. Tidak ada yg sesuai/di luar kawasan",
+          "value": "15",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kegiatan_utama_usaha",
+      "answer": "Memperbaiki sepeda motor"
+    },
+    {
+      "dataKey": "produk_utama_dihasilkan",
+      "answer": "Jasa perbaikan sepeda motor"
+    },
+    {
+      "dataKey": "kbli",
+      "answer": [
+        {
+          "description": "Kelompok ini mencakup perdagangan eceran suku cadang sepeda motor dan aksesorinya, baik baru maupun bekas.",
+          "label": "[G][47833]Perdagangan Eceran Suku Cadang Sepeda Motor dan Aksesorinya",
+          "value": "47833"
+        }
+      ]
+    },
+    {
+      "dataKey": "kategori",
+      "answer": "G"
+    },
+    {
+      "dataKey": "nama_penanggung_jawab_usaha",
+      "answer": "Ronni sunanda Lubis"
+    },
+    {
+      "dataKey": "jenis_kelamin_penanggung_jawab",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Laki-laki",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "umur_penanggung_jawab",
+      "answer": 51
+    },
+    {
+      "dataKey": "pendidikan_penanggung_jawab",
+      "answer": [
+        {
+          "description": "",
+          "label": "4. SMA / Madrasah Aliyah / Paket C",
+          "value": "4",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "nik_penanggung_jawab",
+      "answer": "1207261010750006"
+    },
+    {
+      "dataKey": "sumber_air_tanah",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ya",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sumber_air_kemasan",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ya",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sumber_air_pdam",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sumber_air_baku",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sumber_air_permukaan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sumber_air_lainnya",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "aktivitas_pembangkit_listrik",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "menguasai_gudang",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jenis_pelaku_usaha",
+      "answer": [
+        {
+          "description": "",
+          "label": "7. Pedagang eceran tradisional",
+          "value": "7",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "bensin_volume",
+      "answer": 17
+    },
+    {
+      "dataKey": "bensin_nilai",
+      "answer": 170000
+    },
+    {
+      "dataKey": "listrik_volume",
+      "answer": 74
+    },
+    {
+      "dataKey": "listrik_nilai",
+      "answer": 105000
+    },
+    {
+      "dataKey": "telepon_internet_nilai",
+      "answer": 46000
+    },
+    {
+      "dataKey": "alat_tulis_nilai",
+      "answer": 10000
+    },
+    {
+      "dataKey": "sewa_bangunan_nilai",
+      "answer": 1000000
+    },
+    {
+      "dataKey": "pemeliharaan_nilai",
+      "answer": 175000
+    },
+    {
+      "dataKey": "retribusi_nilai",
+      "answer": 45000
     },
     {
       "dataKey": "total_pengeluaran_umum",
+      "answer": 1551000
+    },
+    {
+      "dataKey": "nested_pengeluaran_khusus",
+      "answer": [
+        {
+          "label": "Pengeluaran Khusus #1",
+          "value": "1"
+        },
+        {
+          "label": "Pengeluaran Khusus #2",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "dataKey": "uraian_pengeluaran_khusus#1",
+      "answer": "Oli"
+    },
+    {
+      "dataKey": "kbki_pengeluaran_khusus#1",
+      "answer": "3338002002"
+    },
+    {
+      "dataKey": "satuan_pengeluaran_khusus#1",
+      "answer": "Botol"
+    },
+    {
+      "dataKey": "volume_pengeluaran_khusus#1",
+      "answer": 30
+    },
+    {
+      "dataKey": "nilai_pengeluaran_khusus#1",
+      "answer": 1500000
+    },
+    {
+      "dataKey": "uraian_pengeluaran_khusus#2",
+      "answer": "Ban dalam"
+    },
+    {
+      "dataKey": "kbki_pengeluaran_khusus#2",
+      "answer": "3611406000"
+    },
+    {
+      "dataKey": "satuan_pengeluaran_khusus#2",
+      "answer": "Buah"
+    },
+    {
+      "dataKey": "volume_pengeluaran_khusus#2",
+      "answer": 2
+    },
+    {
+      "dataKey": "nilai_pengeluaran_khusus#2",
+      "answer": 400000
+    },
+    {
+      "dataKey": "persen_nilai_pembelian_bahan",
       "answer": 0
     },
     {
-      "dataKey": "list_pengeluaran_antarwilayah",
+      "dataKey": "pengeluaran_nonopera_lain",
+      "answer": 100000
+    },
+    {
+      "dataKey": "jumlah_nonoperasional",
+      "answer": 100000
+    },
+    {
+      "dataKey": "upah_gaji",
+      "answer": 3000000
+    },
+    {
+      "dataKey": "jumlah_balas_jasa",
+      "answer": 3000000
+    },
+    {
+      "dataKey": "total_pengeluaran_2025",
+      "answer": 6626000
+    },
+    {
+      "dataKey": "pembelian_barang_terjual",
+      "answer": 14626000
+    },
+    {
+      "dataKey": "penjualan_dagangan_sendiri",
+      "answer": 2600000
+    },
+    {
+      "dataKey": "total_pendapatan_usaha",
+      "answer": 17426000
+    },
+    {
+      "dataKey": "persen_penjualan_online",
+      "answer": 0
+    },
+    {
+      "dataKey": "laba_rugi_perusahaan",
+      "answer": 10800000
+    },
+    {
+      "dataKey": "evaluasi_laba_perusahaan",
       "answer": [
         {
-          "label": "lastId#0",
-          "value": "0"
+          "description": "",
+          "label": "2. Tetap",
+          "value": "2",
+          "open": false
         }
       ]
     },
     {
-      "dataKey": "list_pengeluaran_khusus",
+      "dataKey": "kas_setara_2024",
+      "answer": 500000
+    },
+    {
+      "dataKey": "kas_setara_2025",
+      "answer": 700000
+    },
+    {
+      "dataKey": "penyisihan_2024",
+      "answer": 50000
+    },
+    {
+      "dataKey": "penyisihan_2025",
+      "answer": 100000
+    },
+    {
+      "dataKey": "persediaan_2024",
+      "answer": 25000
+    },
+    {
+      "dataKey": "persediaan_2025",
+      "answer": 30000
+    },
+    {
+      "dataKey": "aset_tetap_wujud_2024",
+      "answer": 50000000
+    },
+    {
+      "dataKey": "aset_tetap_wujud_2025",
+      "answer": 49000000
+    },
+    {
+      "dataKey": "memiliki_aset_ln",
       "answer": [
         {
-          "label": "lastId#0",
-          "value": "0"
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
         }
       ]
     },
     {
-      "dataKey": "list_pengeluaran_kat_F",
-      "answer": [
-        {
-          "label": "lastId#0",
-          "value": "0"
-        }
-      ]
-    },
-    {
-      "dataKey": "list_pengeluaran_khusus_irio",
-      "answer": [
-        {
-          "label": "lastId#0",
-          "value": "0"
-        }
-      ]
-    },
-    {
-      "dataKey": "list_upah_kat_F",
-      "answer": [
-        {
-          "label": "lastId#0",
-          "value": "0"
-        }
-      ]
-    },
-    {
-      "dataKey": "list_pend_pertambangan",
-      "answer": [
-        {
-          "label": "lastId#0",
-          "value": "0"
-        }
-      ]
-    },
-    {
-      "dataKey": "list_produk_es_uap_air",
-      "answer": [
-        {
-          "label": "lastId#0",
-          "value": "0"
-        }
-      ]
-    },
-    {
-      "dataKey": "list_pendapatan_proyek",
-      "answer": [
-        {
-          "label": "lastId#0",
-          "value": "0"
-        }
-      ]
-    },
-    {
-      "dataKey": "list_selain_kat_GMKeu",
-      "answer": [
-        {
-          "label": "lastId#0",
-          "value": "0"
-        }
-      ]
-    },
-    {
-      "dataKey": "list_pend_kontruksi_irio",
-      "answer": [
-        {
-          "label": "lastId#0",
-          "value": "0"
-        }
-      ]
-    },
-    {
-      "dataKey": "list_besar_eceran",
-      "answer": [
-        {
-          "label": "lastId#0",
-          "value": "0"
-        }
-      ]
-    },
-    {
-      "dataKey": "list_jasakeuangan_irio",
-      "answer": [
-        {
-          "label": "lastId#0",
-          "value": "0"
-        }
-      ]
-    },
-    {
-      "dataKey": "list_pend_sekunder_irio",
-      "answer": [
-        {
-          "label": "lastId#0",
-          "value": "0"
-        }
-      ]
+      "dataKey": "pekerja_tetap_laki",
+      "answer": 1
     },
     {
       "dataKey": "pekerja_tetap_total",
-      "answer": 0
+      "answer": 1
     },
     {
       "dataKey": "pekerja_kontrak_total",
@@ -337,12 +594,16 @@
       "answer": 0
     },
     {
+      "dataKey": "pekerja_tidak_dibayar_laki",
+      "answer": 1
+    },
+    {
       "dataKey": "total_pekerja_tidak_dibayar",
-      "answer": 0
+      "answer": 1
     },
     {
       "dataKey": "pekerja_keseluruhan_laki",
-      "answer": 0
+      "answer": 1
     },
     {
       "dataKey": "pekerja_keseluruhan_perempuan",
@@ -350,33 +611,1497 @@
     },
     {
       "dataKey": "total_seluruh_pekerja",
-      "answer": 0
+      "answer": 1
+    },
+    {
+      "dataKey": "sma_madrasah_aliyah_paket_c",
+      "answer": 1
+    },
+    {
+      "dataKey": "sekolah_menengah_kejuruan",
+      "answer": 1
     },
     {
       "dataKey": "total_pekerja_menurut_pendidikan",
       "answer": 0
     },
     {
+      "dataKey": "umur_25_64_tahun",
+      "answer": 2
+    },
+    {
       "dataKey": "total_pekerja_menurut_umur",
       "answer": 0
     },
     {
-      "dataKey": "total_persen_wilayah_beli_bahan_baku",
-      "answer": 0
+      "dataKey": "tk_profesional",
+      "answer": 2
     },
     {
-      "dataKey": "total_persen_wilayah_jual_produk",
-      "answer": 0
+      "dataKey": "bulan_operasi",
+      "answer": [
+        {
+          "description": "",
+          "label": "Januari",
+          "value": "01",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "Agustus",
+          "value": "08",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "Oktober",
+          "value": "10",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "Desember",
+          "value": "12",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "Februari",
+          "value": "02",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "April",
+          "value": "04",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "Maret",
+          "value": "03",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "Mei",
+          "value": "05",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "Juni",
+          "value": "06",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "Juli",
+          "value": "07",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "September",
+          "value": "09",
+          "open": false
+        },
+        {
+          "description": "",
+          "label": "November",
+          "value": "11",
+          "open": false
+        }
+      ]
     },
     {
-      "dataKey": "total_persen_pemasaran_produk",
-      "answer": 0
+      "dataKey": "rata_rata_hari_kerja_per",
+      "answer": 6
+    },
+    {
+      "dataKey": "rata_rata_jam_kerja_pekerja",
+      "answer": 42
+    },
+    {
+      "dataKey": "apakah_semua_pekerja_memiliki_perjanjian",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "apakah_ada_pekerja_menerima_upah",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "apakah_usaha_perusahaan_memiliki_struktur",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "perangkat_digital",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "LAN",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "intranet",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "ekstranet",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "internet",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ya",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "website",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "fixed_broadband",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "mobile_broadband",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ya",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "VSAT",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "komunikasi",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ya",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "berjualan_online",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "berbelanja_online",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "mencari_info_produk",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "mencari_info_lembaga",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "akses_protal_pemerintah",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "transaksi_keuangan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "mengirim_produk",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "rekrutmen_pekerja",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "training_karyawan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kerja_luar_kantor",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pengembangan_usaha",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pemesanan_reservasi",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pemasaran_digital",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "berbasis_cloud",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pembayaran_digital",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "website_sendiri",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "media_sosial",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "marketplace",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "platform_B2B",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "aplikasi_pemesanan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "aplikasi_lainnya",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kehadiran_digital",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pelatihan_TI_pegawai",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "aplikasi_akuntansi",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "aplikasi_inventori",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "aplikasi_CRM",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "alat_pemasaran",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "alat_analisis",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "layanan_oss",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "layanan_efaktur",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "layanan_bpjs",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "layanan_djp_online",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "ekpor_impor_online",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "layanan_sapa_umkm",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "layanan_lkpp",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pendapatan_endorse",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "menghasilkan_data",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "membeli_data",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "menjual_data",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "invest_infrastruktur_digital",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "memiliki_aset_digital",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "platform_digital_ketiga",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "teknologi_utama_usaha",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Mekanik",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kegiatan_rnd",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sertifikat_hak_merek",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sertifikat_desain_industri",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sertifikat_hal_cipta",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sertifikat_hal_paten",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "riset_pengembangan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "eksplorasi_mineral",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "software_database",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "original_artistik",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "produk_haki_lain",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sertifikat_standar_nasional",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sertifikat_internasional",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kemitraan_usaha",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pembiayaan_formal",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "alasan_tidak_pembiayaan",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Tidak membutuhkan pembiayaan",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "wil_bahan_dalam_kab",
+      "answer": 50
+    },
+    {
+      "dataKey": "wil_bahan_dalam_prov",
+      "answer": 50
+    },
+    {
+      "dataKey": "keterbatasan_pasokan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "biaya_impor",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "regulasi_kompleks",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "fluktuasi_nilai_tukar",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kendala_bahan_lainnya",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "moda_angkutan_utama_beli",
+      "answer": [
+        {
+          "description": "",
+          "label": "6. Lainnya",
+          "value": "6",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "angkutan_utama_beli_lainnya",
+      "answer": "Sepeda motor"
+    },
+    {
+      "dataKey": "wil_jual_dalam_kab",
+      "answer": 100
+    },
+    {
+      "dataKey": "konsumen_rumah_tangga",
+      "answer": 100
+    },
+    {
+      "dataKey": "pronas_MBG",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pronas_FLPP",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pronas_KDMP",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pronas_sekolah_garuda",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pronas_cek_kesehatan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pronas_pembangunan_rs",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pronas_sekolah_rakyat",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pronas_rehap_sekolah",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pronas_tuberkulosis",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pronas_lumbung_pangan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pronas_bendungan_irigasi",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pronas_biodiesel",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "prospek_usaha",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Sama baik",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "rencana_pengembangan",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ya",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "memperluas_usaha",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ya",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "membuka_cabang",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "meningkatkan_keahlian",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "diversifikasi_produk",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "melengkapi_perizinan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "memperbaiki_pembukuan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pasar_ekspor",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "adopsi_teknologi",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "menambah_modal",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "menjalin_kemitraan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pengembangan_lainnya",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "permodalan_likuiditas",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "bahan_dagangan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kendala_pemasaran",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kendala_bbm",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kendala_infrastruktur",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kendala_birokrasi",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kendala_tenaga_kerja",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kendala_pungli",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kendala_pesaing",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kendala_faktor_alam",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kendala_2025_lainnya",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "instalasi_pengolah_limbah",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dibuang_ke_alam",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dikerjakan_pihak_lain",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pengolahan_limbah_lain",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kebijakan_ekonomi_hijau",
+      "answer": [
+        {
+          "description": "",
+          "label": "4. Penghargaan atau pengakuan usaha ramah lingkungan",
+          "value": "4",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "membayar_royalti_sda",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "listrik_energi_terbarukan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak Menggunakan",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "bahan_dari_laut",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "output_aktivitas_kelautan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "nama_responden",
+      "answer": "Roni sunandra"
+    },
+    {
+      "dataKey": "responden_nomor_hp_telepon",
+      "answer": "081933934967"
+    },
+    {
+      "dataKey": "waktu_selesai_pencacahan",
+      "answer": "2026-11-25T05:23:03.660Z"
     }
   ],
-  "templateVersion": "1.1.14",
-  "validationVersion": "1.1.14",
-  "updatedAt": "2026-11-12T10:19:36.791Z",
+  "templateVersion": "1.1.17",
+  "validationVersion": "1.1.17",
+  "updatedAt": "2026-11-30T18:43:10.493Z",
   "updatedBy": "tester",
-  "createdAt": "2026-11-09T03:42:09.968Z",
-  "createdBy": "Nadia Rahmawati"
+  "createdAt": "2026-11-25T05:21:45.895Z",
+  "createdBy": "YENINGSIH",
+  "isForceSubmit": false
 }

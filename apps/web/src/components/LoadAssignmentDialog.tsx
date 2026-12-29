@@ -181,7 +181,7 @@ export const LoadAssignmentDialog: React.FC<LoadAssignmentDialogProps> = ({ isOp
             id="assignment-input"
             data-autofocus
             placeholder="Paste Assignment ID, cURL command, or raw assignment JSON..."
-            className="w-full px-3 py-2.5 bg-canvas border border-border-control rounded text-xs font-mono text-foreground placeholder:text-[#8E9DAE] min-h-[140px] resize-y"
+            className="w-full px-3 py-2.5 bg-canvas border border-border-control rounded text-xs font-mono text-foreground placeholder:text-muted-foreground/70 min-h-[140px] resize-y"
             value={inputData}
             onChange={(e) => setInputData(e.target.value)}
             spellCheck={false}

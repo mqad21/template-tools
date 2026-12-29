@@ -1,0 +1,161 @@
+{
+  "description": "SENSUS EKONOMI 2026",
+  "dataKey": "SENSUS EKONOMI 2026",
+  "predata": [
+    {
+      "dataKey": "is_assignment_tambahan",
+      "answer": "1"
+    },
+    {
+      "dataKey": "prov",
+      "answer": "[32] JAWA BARAT"
+    },
+    {
+      "dataKey": "kab",
+      "answer": "[16] BEKASI"
+    },
+    {
+      "dataKey": "kec",
+      "answer": "[071] CIKARANG BARAT"
+    },
+    {
+      "dataKey": "desa",
+      "answer": "[010] TELAGAMURNI"
+    },
+    {
+      "dataKey": "klas_desa",
+      "answer": "Perkotaan"
+    },
+    {
+      "dataKey": "kode_sls",
+      "answer": "0092"
+    },
+    {
+      "dataKey": "nama_sls",
+      "answer": "RT 003 RW 017 DUSUN 3"
+    },
+    {
+      "dataKey": "jenis_prelist",
+      "answer": "UMKM"
+    },
+    {
+      "dataKey": "is_cawi",
+      "answer": 1
+    },
+    {
+      "dataKey": "is_usaha",
+      "answer": "1"
+    },
+    {
+      "dataKey": "is_prelist",
+      "answer": "1"
+    },
+    {
+      "dataKey": "is_keluarga"
+    },
+    {
+      "dataKey": "id_keluarga"
+    },
+    {
+      "dataKey": "no_kk"
+    },
+    {
+      "dataKey": "nomor_kartu_keluarga"
+    },
+    {
+      "dataKey": "nik",
+      "answer": "3216086812780005"
+    },
+    {
+      "dataKey": "nik_prelist",
+      "answer": "3216086812780005"
+    },
+    {
+      "dataKey": "nama_kk"
+    },
+    {
+      "dataKey": "nama_ak_lain"
+    },
+    {
+      "dataKey": "alamat_klrg"
+    },
+    {
+      "dataKey": "alamat_prelist",
+      "answer": "Perumahan Telaga Pesona Blok L42 No 4, RT 3/RW 17"
+    },
+    {
+      "dataKey": "nama_usaha_prelist",
+      "answer": [
+        {
+          "value": 1,
+          "label": "PESANAN KUE BASAH <ISMIANAH>"
+        }
+      ]
+    },
+    {
+      "dataKey": "idsbr#1",
+      "answer": "39705398"
+    },
+    {
+      "dataKey": "nib#1"
+    },
+    {
+      "dataKey": "punya_nib#1"
+    },
+    {
+      "dataKey": "nama_usaha#1",
+      "answer": "PESANAN KUE BASAH <ISMIANAH>"
+    },
+    {
+      "dataKey": "nama_komersial#1",
+      "answer": "PESANAN KUE BASAH <ISMIANAH>"
+    },
+    {
+      "dataKey": "skala_usaha#1",
+      "answer": "UMK"
+    },
+    {
+      "dataKey": "email#1"
+    },
+    {
+      "dataKey": "website#1"
+    },
+    {
+      "dataKey": "no_telp#1"
+    },
+    {
+      "dataKey": "hp#1",
+      "answer": "0895389540073"
+    },
+    {
+      "dataKey": "pengusaha#1",
+      "answer": "ISMIANAH"
+    },
+    {
+      "dataKey": "jk#1"
+    },
+    {
+      "dataKey": "nik_pengusaha#1",
+      "answer": "3216086812780005"
+    },
+    {
+      "dataKey": "keg_utama#1"
+    },
+    {
+      "dataKey": "produk#1"
+    },
+    {
+      "dataKey": "kategori#1"
+    },
+    {
+      "dataKey": "tahun_operasi#1",
+      "answer": "2000"
+    },
+    {
+      "dataKey": "kbli_prelist#1"
+    },
+    {
+      "dataKey": "kategori_2025#1"
+    }
+  ]
+}

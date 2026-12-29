@@ -58,10 +58,11 @@ interface State {
   principalInput: Principal | null
   selectedDataKey: string | null
   componentMap: Record<string, Component>
-  
+
   // Settings & Multi-template
+  theme: 'dark' | 'light'
   bearerToken: string
-  tokenSource: 'manual' | 'env' | ''
+  tokenSource: 'manual' | 'env' | 'sso' | ''
   useProxy: boolean
   currentTemplateId: string
   availableTemplateIds: string[]
@@ -88,8 +89,10 @@ interface State {
   isDownloadingVersion: string | null   // version string being downloaded, or null
   lastVersionFetch: number | null       // timestamp of last successful API fetch
   downloadProgress: number              // 0-100
-  
+
   // Actions
+  setTheme: (theme: 'dark' | 'light') => void
+  toggleTheme: () => void
   setSidebarMode: (mode: 'components' | 'presets' | 'responses' | 'template' | 'validation' | 'principals') => void
   setIsPrincipalsEditorOpen: (open: boolean) => void
   setUseProxy: (useProxy: boolean) => void
@@ -107,13 +110,13 @@ interface State {
   updateValidation: (dataKey: string, updates: Partial<TestFunction>) => void
   updatePresetEntry: (dataKey: string, answer: any) => void
   updateResponseEntry: (dataKey: string, answer: any) => void
-  
+
   // Storage actions
   loadCurrentTemplate: () => Promise<void>
   saveToLocalStorage: () => void
   fetchLocalTemplates: () => Promise<void>
   syncFromServer: (options?: { templateVersion?: string, validationVersion?: string }) => Promise<void>
-  setGlobalSettings: (token: string, source?: 'manual' | 'env') => void
+  setGlobalSettings: (token: string, source?: 'manual' | 'env' | 'sso') => void
   loadTokenFromDesktopEnv: (force?: boolean) => Promise<{ ok: boolean; source?: string; updated?: boolean; error?: string }>
   addTemplate: (templateId: string) => void
   switchTemplate: (templateId: string) => Promise<void>
@@ -132,6 +135,7 @@ interface State {
 }
 
 const STORAGE_KEYS = {
+  THEME: 'fasih_theme',
   TOKEN: 'fasih_bearer_token',
   TOKEN_SOURCE: 'fasih_token_source',
   USE_PROXY: 'fasih_use_proxy',
@@ -172,7 +176,7 @@ function loadStoredEngineConfig(templateId?: string): EngineConfig {
     if (raw) {
       return { ...DEFAULT_ENGINE_CONFIG, ...JSON.parse(raw) }
     }
-  } catch {}
+  } catch { }
   return DEFAULT_ENGINE_CONFIG
 }
 
@@ -184,13 +188,29 @@ function persistEngineConfig(config: EngineConfig, templateId?: string) {
     if (templateId) {
       localStorage.setItem(`fasih_engine_cfg_${templateId}`, json)
     }
-  } catch {}
+  } catch { }
+}
+
+function applyThemeToDocument(theme: 'dark' | 'light') {
+  if (typeof document === 'undefined') return
+  const root = document.documentElement
+  root.classList.toggle('light', theme === 'light')
+  root.classList.toggle('dark', theme === 'dark')
+}
+
+function getInitialTheme(): 'dark' | 'light' {
+  if (typeof window === 'undefined') return 'dark'
+  const saved = localStorage.getItem(STORAGE_KEYS.THEME)
+  const theme: 'dark' | 'light' = saved === 'light' ? 'light' : 'dark'
+  applyThemeToDocument(theme)
+  return theme
 }
 
 let saveDebounceTimer: any = null;
 let previewWidthDebounceTimer: any = null;
 
 export const useStore = create<State>((set, get) => ({
+  theme: getInitialTheme(),
   sidebarMode: 'components',
   isPrincipalsEditorOpen: false,
   template: null,
@@ -203,9 +223,9 @@ export const useStore = create<State>((set, get) => ({
   selectedDataKey: null,
   componentMap: {},
   isLoading: true,
-  
+
   bearerToken: typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEYS.TOKEN) || '' : '',
-  tokenSource: typeof window !== 'undefined' ? (localStorage.getItem(STORAGE_KEYS.TOKEN_SOURCE) as 'manual' | 'env' | '') || '' : '',
+  tokenSource: typeof window !== 'undefined' ? (localStorage.getItem(STORAGE_KEYS.TOKEN_SOURCE) as 'manual' | 'env' | 'sso' | '') || '' : '',
   useProxy: typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEYS.USE_PROXY) !== 'false' : true,
   currentTemplateId: typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEYS.CURRENT_ID) || '' : '',
   availableTemplateIds: typeof window !== 'undefined' ? JSON.parse(localStorage.getItem(STORAGE_KEYS.ID_LIST) || '[]') : [],
@@ -255,7 +275,7 @@ export const useStore = create<State>((set, get) => ({
   setPreviewMode: (previewMode) => {
     set({ previewMode })
     localStorage.setItem(STORAGE_KEYS.PREVIEW_MODE, previewMode)
-    
+
     // When switching to desktop, if width is too small, increase it
     if (previewMode === 'desktop' && get().previewWidth < 800) {
       get().setPreviewWidth(850)
@@ -288,8 +308,8 @@ export const useStore = create<State>((set, get) => ({
     }
     buildParentMap(template?.components)
 
-    set({ 
-      template, 
+    set({
+      template,
       componentMap: buildComponentMap(template?.components),
       parentMap
     })
@@ -319,6 +339,17 @@ export const useStore = create<State>((set, get) => ({
     set({ principalInput })
     get().saveToLocalStorage()
   },
+  setTheme: (theme) => {
+    set({ theme })
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(STORAGE_KEYS.THEME, theme)
+    }
+    applyThemeToDocument(theme)
+  },
+  toggleTheme: () => {
+    const next = get().theme === 'dark' ? 'light' : 'dark'
+    get().setTheme(next)
+  },
   setGlobalSettings: (token, source = 'manual') => {
     const clean = token.trim()
     const nextSource = clean ? source : ''
@@ -335,8 +366,8 @@ export const useStore = create<State>((set, get) => ({
       return { ok: false, error: 'Desktop environment variables are unavailable in extension context.' }
     }
     const { bearerToken, tokenSource } = get()
-    if (!force && bearerToken && tokenSource === 'manual') {
-      return { ok: false, error: 'Manual token active' }
+    if (!force && bearerToken && (tokenSource === 'manual' || tokenSource === 'sso')) {
+      return { ok: false, error: `${tokenSource === 'sso' ? 'SSO' : 'Manual'} token active` }
     }
     try {
       const res = await fetch('./api/local-token', { cache: 'no-store' })
@@ -417,7 +448,7 @@ export const useStore = create<State>((set, get) => ({
 
     const newComponents = findAndReplace(template.components)
     if (newComponents) {
-      set({ 
+      set({
         template: { ...template, components: newComponents },
         componentMap: buildComponentMap(newComponents)
       })
@@ -433,14 +464,14 @@ export const useStore = create<State>((set, get) => ({
 
     const index = validation.testFunctions.findIndex((tf: any) => tf.dataKey === dataKey)
     const newTestFunctions = [...validation.testFunctions]
-    
+
     if (index !== -1) {
       newTestFunctions[index] = { ...newTestFunctions[index], ...updates }
     } else {
       newTestFunctions.push({ dataKey, ...updates })
     }
-    
-    set({ 
+
+    set({
       validation: { ...validation, testFunctions: newTestFunctions }
     })
     get().saveToLocalStorage()
@@ -449,7 +480,7 @@ export const useStore = create<State>((set, get) => ({
   updatePresetEntry: (dataKey, answer) => {
     const { preset } = get()
     if (!preset || !preset.predata) return
-    
+
     const newPredata = [...preset.predata]
     const index = newPredata.findIndex((p: any) => p.dataKey === dataKey)
     if (index !== -1) {
@@ -464,7 +495,7 @@ export const useStore = create<State>((set, get) => ({
   updateResponseEntry: (dataKey, answer) => {
     const { response } = get()
     if (!response || !response.answers) return
-    
+
     const newAnswers = [...response.answers]
     const index = newAnswers.findIndex((a: any) => a.dataKey === dataKey)
     if (index !== -1) {
@@ -479,7 +510,7 @@ export const useStore = create<State>((set, get) => ({
   loadCurrentTemplate: async () => {
     set({ isLoading: true })
     const { currentTemplateId } = get()
-    
+
     if (!currentTemplateId) {
       set({ template: null, isLoading: false })
       return
@@ -539,7 +570,7 @@ export const useStore = create<State>((set, get) => ({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ template, validation, preset, response, principal, principalInput })
-          }).catch(() => {})
+          }).catch(() => { })
         }
       }
 
@@ -563,10 +594,10 @@ export const useStore = create<State>((set, get) => ({
       }
       buildParentMap(template?.components)
 
-      set({ 
-        template, 
-        validation, 
-        preset, 
+      set({
+        template,
+        validation,
+        preset,
         response,
         principal,
         principalInput,
@@ -574,7 +605,7 @@ export const useStore = create<State>((set, get) => ({
         parentMap,
         isLoading: false
       })
-      
+
       if (template?.title) {
         set({
           templateMetaMap: {
@@ -595,12 +626,12 @@ export const useStore = create<State>((set, get) => ({
 
   saveToLocalStorage: () => {
     const { template, validation, preset, response, principal, principalInput, currentTemplateId } = get()
-    
+
     const id = currentTemplateId || template?.id
     if (!id) return
 
     if (saveDebounceTimer) clearTimeout(saveDebounceTimer)
-    
+
     saveDebounceTimer = setTimeout(() => {
       // 1. Save directly to local device disk via /api/fs/template/:id
       fetch(`/api/fs/template/${id}`, {
@@ -630,8 +661,8 @@ export const useStore = create<State>((set, get) => ({
         localStorage.setItem(STORAGE_KEYS.RESPONSE(id), JSON.stringify(response))
         localStorage.setItem(STORAGE_KEYS.PRINCIPAL(id), JSON.stringify(principal))
         localStorage.setItem(STORAGE_KEYS.PRINCIPAL_INPUT(id), JSON.stringify(principalInput))
-      } catch {}
-      
+      } catch { }
+
       // Update ID list if new
       const { availableTemplateIds } = get()
       if (!availableTemplateIds.includes(id)) {
@@ -673,10 +704,10 @@ export const useStore = create<State>((set, get) => ({
     if (!currentTemplateId || !bearerToken) throw new Error('Missing template ID or token')
 
     const isExtension = typeof window !== 'undefined' && window.location.protocol === 'chrome-extension:';
-    
+
     // In extension, we fetch directly. In web, we use our proxy.
-    const baseUrl = isExtension 
-      ? 'https://fasih-qd.bps.go.id' 
+    const baseUrl = isExtension
+      ? 'https://fasih-qd.bps.go.id'
       : '/api/proxy';
 
     const fetchData = async (path: string) => {
@@ -691,10 +722,10 @@ export const useStore = create<State>((set, get) => ({
               reject(new Error('Sync Timeout: Background script not responding'));
             }, 15000);
 
-            win.chrome.runtime.sendMessage({ 
-              action: 'fetchFromBps', 
-              path, 
-              token: bearerToken 
+            win.chrome.runtime.sendMessage({
+              action: 'fetchFromBps',
+              path,
+              token: bearerToken
             }, (response: any) => {
               clearTimeout(timeout);
               console.log('[Store] Received response from background:', !!response);
@@ -749,12 +780,12 @@ export const useStore = create<State>((set, get) => ({
         fetchData(validationPath)
       ])
 
-      set({ 
-        template, 
+      set({
+        template,
         validation,
         componentMap: buildComponentMap(template?.components)
       })
-      
+
       get().saveToLocalStorage()
       console.log('Synchronized from server correctly')
     } catch (error: any) {
@@ -769,7 +800,7 @@ export const useStore = create<State>((set, get) => ({
       const newList = [...availableTemplateIds, templateId]
       set({ availableTemplateIds: newList })
       localStorage.setItem(STORAGE_KEYS.ID_LIST, JSON.stringify(newList))
-      
+
       // Initialize defaults for new template ID if they don't exist
       if (!localStorage.getItem(STORAGE_KEYS.RESPONSE(templateId))) {
         localStorage.setItem(STORAGE_KEYS.RESPONSE(templateId), JSON.stringify({ answers: [] }))
@@ -787,7 +818,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   deleteTemplate: (templateId) => {
-    fetch(`/api/fs/template/${templateId}`, { method: 'DELETE' }).catch(() => {})
+    fetch(`/api/fs/template/${templateId}`, { method: 'DELETE' }).catch(() => { })
     localStorage.removeItem(STORAGE_KEYS.TEMPLATE(templateId))
     localStorage.removeItem(STORAGE_KEYS.VALIDATION(templateId))
     localStorage.removeItem(STORAGE_KEYS.PRESET(templateId))
@@ -795,11 +826,11 @@ export const useStore = create<State>((set, get) => ({
     localStorage.removeItem(STORAGE_KEYS.PRINCIPAL(templateId))
     localStorage.removeItem(STORAGE_KEYS.PRINCIPAL_INPUT(templateId))
     localStorage.removeItem(`fasih_engine_cfg_${templateId}`)
-    
+
     const newList = get().availableTemplateIds.filter(id => id !== templateId)
     set({ availableTemplateIds: newList })
     localStorage.setItem(STORAGE_KEYS.ID_LIST, JSON.stringify(newList))
-    
+
     if (get().currentTemplateId === templateId) {
       set({ currentTemplateId: '', template: null, validation: null, preset: null, response: null, principal: null, principalInput: null })
       localStorage.setItem(STORAGE_KEYS.CURRENT_ID, '')
@@ -816,7 +847,7 @@ export const useStore = create<State>((set, get) => ({
           return data.version
         }
       }
-    } catch {}
+    } catch { }
     return null
   },
 

@@ -1,0 +1,85 @@
+{
+  "dataKey": "",
+  "description": "",
+  "answers": [
+    {
+      "dataKey": "daftar_krt",
+      "answer": [
+        {
+          "label": "MUHAIMIN",
+          "description": "KP. GUNUNG BATU",
+          "value": "01",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jenis_dokumen",
+      "answer": [
+        {
+          "label": "Dokumen VPKRT - BL 1",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "nama_dokumen#1",
+      "answer": "Dokumen VPKRT - BL 1"
+    },
+    {
+      "dataKey": "var_kunjungan#1",
+      "answer": [
+        {
+          "label": "Kunjungan I",
+          "value": "1"
+        },
+        {
+          "label": "Kunjungan II",
+          "value": "2"
+        },
+        {
+          "label": "Kunjungan III",
+          "value": "3"
+        },
+        {
+          "label": "Kunjungan IV",
+          "value": "4"
+        },
+        {
+          "label": "Kunjungan V",
+          "value": "5"
+        },
+        {
+          "label": "Kunjungan VI",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "dataKey": "bl1_cek",
+      "answer": true,
+      "updatedAt": 1796871715030,
+      "createdAt": 1796871676349
+    },
+    {
+      "dataKey": "bl1_tgl_cek",
+      "answer": "2026-12-31",
+      "updatedAt": 1796871682328,
+      "createdAt": 1796871682328
+    },
+    {
+      "dataKey": "admin_bl1",
+      "answer": false,
+      "updatedAt": 1796871717965,
+      "createdAt": 1796871697597
+    }
+  ],
+  "templateVersion": "0.0.05",
+  "validationVersion": "0.0.05",
+  "updatedAt": "2026-12-10T03:03:48.090Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-12-10T03:00:12.129Z",
+  "createdBy": "tester"
+}

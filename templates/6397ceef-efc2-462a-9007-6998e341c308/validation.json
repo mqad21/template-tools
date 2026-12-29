@@ -1,34 +1,6 @@
 {
   "description": "Aturan Validasi Kuesioner UC.SE2026-Keuangan",
   "dataKey": "uc_se2026_keuangan",
-  "version": "1.1.14",
-  "testFunctions": [
-    {
-      "dataKey": "kondisi_keberadaan_usaha",
-      "componentValidation": [
-        "kondisi_keberadaan_usaha"
-      ],
-      "validations": [
-        {
-          "test": "(function(){ let val = getValue('kondisi_keberadaan_usaha'); return !val || val === '' || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)); })()",
-          "message": "Rincian 109 - Kondisi keberadaan usaha/perusahaan wajib dipilih",
-          "type": 2
-        }
-      ]
-    },
-    {
-      "dataKey": "lokasi_tempat_usaha",
-      "componentValidation": [
-        "kondisi_keberadaan_usaha",
-        "lokasi_tempat_usaha"
-      ],
-      "validations": [
-        {
-          "test": "getValue('kondisi_keberadaan_usaha')?.[0]?.value == '1' && !getValue('lokasi_tempat_usaha')",
-          "message": "Rincian 110 - Lokasi aktivitas ekonomi wajib dipilih untuk usaha aktif",
-          "type": 2
-        }
-      ]
-    }
-  ]
+  "version": "1.1.17",
+  "testFunctions": []
 }

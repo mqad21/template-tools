@@ -1,0 +1,35 @@
+{
+  "principals": [
+    {
+      "dataKey": "nama_principal",
+      "answer": "undefined / ",
+      "principal": 1,
+      "columnName": "Nama Keluarga"
+    },
+    {
+      "dataKey": "keberadaan",
+      "answer": [
+        {
+          "label": "1 - Ditemukan",
+          "description": "",
+          "value": "01",
+          "open": false
+        }
+      ],
+      "principal": 9,
+      "columnName": "Keberadaan"
+    },
+    {
+      "dataKey": "status_keluarga_var",
+      "answer": "0",
+      "principal": 10,
+      "columnName": "Status Keluarga"
+    }
+  ],
+  "templateVersion": "0.1.05",
+  "validationVersion": "0.1.05",
+  "updatedAt": "2026-12-16T08:13:31.431Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-12-10T03:37:54.696Z",
+  "createdBy": "tester"
+}

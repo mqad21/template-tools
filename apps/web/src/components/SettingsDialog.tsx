@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Copy, Check, Eye, EyeOff, Trash2, Terminal, RefreshCw } from 'lucide-react'
+import { Copy, Check, Eye, EyeOff, Trash2, Terminal, RefreshCw, LogIn, Globe, Sun, Moon } from 'lucide-react'
 import { useStore } from '../store/useStore'
+import { loginWithSSO } from '../lib/oauth'
 import { cn } from '../lib/utils'
 import { Modal } from './Modal'
 
@@ -13,9 +14,11 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({ isOpen, onClose 
   const bearerToken = useStore(s => s.bearerToken)
   const tokenSource = useStore(s => s.tokenSource)
   const useProxy = useStore(s => s.useProxy)
+  const theme = useStore(s => s.theme)
   const setGlobalSettings = useStore(s => s.setGlobalSettings)
   const loadTokenFromDesktopEnv = useStore(s => s.loadTokenFromDesktopEnv)
   const setUseProxy = useStore(s => s.setUseProxy)
+  const toggleTheme = useStore(s => s.toggleTheme)
 
   const [token, setToken] = useState(bearerToken)
   const [showToken, setShowToken] = useState(false)
@@ -108,6 +111,11 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({ isOpen, onClose 
                   desktop env
                 </span>
               )}
+              {Boolean(token) && tokenSource === 'sso' && (
+                <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-sm bg-inset border border-border text-primary">
+                  sso
+                </span>
+              )}
             </div>
             <div className="flex items-center gap-1">
               {savedToken && (
@@ -147,14 +155,33 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({ isOpen, onClose 
           <textarea
             id="settings-bearer-token"
             data-autofocus
-            placeholder="Paste bearer token or load from desktop env..."
-            className="w-full px-3 py-2 bg-canvas border border-border-control rounded text-xs font-mono text-foreground placeholder:text-[#8E9DAE] resize-y min-h-[76px]"
+            placeholder="Paste bearer token or login via SSO..."
+            className="w-full px-3 py-2 bg-canvas border border-border-control rounded text-xs font-mono text-foreground placeholder:text-muted-foreground/70 resize-y min-h-[76px]"
             value={showToken ? token : tokenPreview}
             onFocus={() => setShowToken(true)}
             onBlur={() => setShowToken(false)}
             onChange={(e) => handleTokenChange(e.target.value)}
             spellCheck={false}
           />
+
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => loginWithSSO('pegawai')}
+              className="min-h-[36px] px-3 py-1.5 rounded border border-primary/40 bg-primary/10 hover:bg-primary hover:text-primary-foreground text-primary text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <LogIn className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>SSO Pegawai</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => loginWithSSO('eksternal')}
+              className="min-h-[36px] px-3 py-1.5 rounded border border-border-control bg-inset hover:border-primary text-foreground text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <Globe className="w-3.5 h-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
+              <span>SSO Eksternal</span>
+            </button>
+          </div>
 
           <div className="flex items-center justify-between gap-3 p-2.5 rounded border border-border bg-inset/40">
             <div className="min-w-0">
@@ -184,7 +211,39 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({ isOpen, onClose 
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-4 p-3 rounded border border-border bg-inset/50">
+          <div className="flex items-center justify-between gap-4 p-3 rounded border border-border bg-inset/50">
+            <div className="min-w-0">
+              <span id="theme-mode-label" className="block text-xs font-semibold text-foreground">
+                Appearance
+              </span>
+              <span className="block text-xs text-muted-foreground mt-0.5">
+                {theme === 'dark' ? 'Dark mode active' : 'Light mode active'}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={theme === 'light'}
+              aria-labelledby="theme-mode-label"
+              onClick={toggleTheme}
+              className="min-h-[34px] px-3 py-1.5 rounded border border-border-control bg-canvas hover:border-primary text-xs font-medium text-foreground flex items-center gap-1.5 shrink-0 transition-colors"
+            >
+              {theme === 'dark' ? (
+                <>
+                  <Moon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+                  <span>Dark</span>
+                </>
+              ) : (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-warning" aria-hidden="true" />
+                  <span>Light</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 p-3 rounded border border-border bg-inset/50">
           <div className="min-w-0">
             <span id="proxy-mode-label" className="block text-xs font-semibold text-foreground">
               {useProxy ? 'Proxy Mode' : 'Direct Mode'}

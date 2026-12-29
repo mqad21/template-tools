@@ -3,6 +3,7 @@ import { AlertCircle, Plus, Trash2, Check } from 'lucide-react'
 import { cn } from '../lib/utils'
 import Editor from '@monaco-editor/react'
 import { Modal } from './Modal'
+import { useStore } from '../store/useStore'
 
 interface EngineConfigDialogProps {
   isOpen: boolean
@@ -35,6 +36,7 @@ export const EngineConfigDialog: React.FC<EngineConfigDialogProps> = ({
   config,
   onSave,
 }) => {
+  const appTheme = useStore(s => s.theme)
   const [activeTab, setActiveTab] = useState<'params' | 'user' | 'remarks'>('params')
 
   const [mode, setMode] = useState(config.mode)
@@ -484,7 +486,7 @@ export const EngineConfigDialog: React.FC<EngineConfigDialogProps> = ({
               <div id="cfg-remark-json" className="h-[160px] border border-border-control rounded overflow-hidden bg-canvas">
                 <Editor
                   height="100%"
-                  theme="vs-dark"
+                  theme={appTheme === 'light' ? 'light' : 'vs-dark'}
                   language="json"
                   value={remarkJson}
                   onChange={val => {
@@ -632,7 +634,7 @@ export const EngineConfigDialog: React.FC<EngineConfigDialogProps> = ({
                 ) : (
                   <Editor
                     height="100%"
-                    theme="vs-dark"
+                    theme={appTheme === 'light' ? 'light' : 'vs-dark'}
                     language="json"
                     value={principalsJson}
                     onChange={val => {

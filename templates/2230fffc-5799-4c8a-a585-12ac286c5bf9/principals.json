@@ -1,0 +1,52 @@
+{
+  "principals": [
+    {
+      "dataKey": "nama_principal",
+      "answer": "NUR ALDIATMA / NASHIRAH RAFIANI",
+      "principal": 1,
+      "columnName": "Nama Keluarga/Bangunan/Usaha"
+    },
+    {
+      "dataKey": "idsbr_all",
+      "answer": "65 / ",
+      "principal": 3,
+      "columnName": "Nomor Urut Bangunan / IDSBR"
+    },
+    {
+      "dataKey": "nib_all",
+      "answer": "-",
+      "principal": 4,
+      "columnName": "NIB / No. KK"
+    },
+    {
+      "dataKey": "email_all",
+      "answer": "",
+      "principal": 5,
+      "columnName": "Email"
+    },
+    {
+      "dataKey": "skala_usaha_all",
+      "answer": "",
+      "principal": 6,
+      "columnName": "Skala Usaha / Jenis Prelist"
+    },
+    {
+      "dataKey": "jumlah_usaha_ditemukan",
+      "answer": "0",
+      "principal": 7,
+      "columnName": "Jumlah Usaha"
+    },
+    {
+      "dataKey": "idsbr_keluarga",
+      "answer": "",
+      "principal": 10,
+      "columnName": "IDSBR UMKM SLS Sama"
+    }
+  ],
+  "templateVersion": "7.1.5",
+  "validationVersion": "7.1.5",
+  "updatedAt": "2026-12-15T07:30:23.378Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-07-07T09:14:13.181Z",
+  "createdBy": "Nuryaningsih"
+}

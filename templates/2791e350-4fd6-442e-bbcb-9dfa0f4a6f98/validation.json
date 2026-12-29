@@ -1,0 +1,128 @@
+{
+  "version": "0.1.05",
+  "testFunctions": [
+    {
+      "dataKey": "nama_kk_edit",
+      "componentValidation": [
+        "nama_kk_edit"
+      ],
+      "validations": [
+        {
+          "test": "let nama_krt = String(getValue('nama_kk_edit'));  \nif (nama_krt?.length > 0) \n{\n    /[a-zA-Z]/.test(nama_krt) == false;\n}",
+          "message": "Nama tidak boleh terdiri angka semua",
+          "type": 2
+        },
+        {
+          "test": "let nama_krt = String(getValue('nama_kk_edit'));  \nnama_krt?.length < 4;",
+          "message": "Nama Kepala Keluarga (KK) minimal 4 huruf",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "nama_lain",
+      "componentValidation": [
+        "nama_lain",
+        "nama_kk"
+      ],
+      "validations": [
+        {
+          "test": "let nama_krt = String(getValue('nama_lain'));  \nnama_krt?.length < 3;",
+          "message": "Nama Anggota Keluarga Lainnya minimal 4 huruf",
+          "type": 1
+        },
+        {
+          "test": "let nama_krt = String(getValue('nama_kk'));  \nif (nama_krt?.length > 0) \n{\n    /[a-zA-Z]/.test(nama_krt) == false;\n}",
+          "message": "Nama tidak boleh terdiri angka semua",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "alamat",
+      "componentValidation": [
+        "alamat"
+      ],
+      "validations": [
+        {
+          "test": "(() => {\r\n  const isi = getValue('alamat');\r\n\r\n  if (!isi || isi === '-') return false;\r\n\r\n  const letterCount = (isi.match(/[a-zA-Z]/g) || []).length;\r\n\r\n  return letterCount < 8;\r\n})()",
+          "message": "Isian alamat harus lengkap. Tidak boleh hanya angka/karakter/spasi",
+          "type": 1
+        },
+        {
+          "test": "let nama_krt = String(getValue('alamat'));  \nnama_krt?.length < 8;",
+          "message": "Minimal 8 karakter",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "identifikasi",
+      "componentValidation": [
+        "nurt",
+        "identifikasi"
+      ],
+      "validations": [
+        {
+          "test": "let indeks = parseInt(getValue('nurt#'+getRowIndex(0))); \r\n//const indeks = getRowIndex(0);\r\nlet identifikasi = getValue('identifikasi#'+getRowIndex(0));\r\n\r\nindeks > 1 && identifikasi?.[0]?.value != 2",
+          "message": "Identifikasi KK/KRT untuk rumah tangga kedua dan seterusnya harus berkode 2",
+          "type": 2
+        },
+        {
+          "test": "let indeks = parseInt(getValue('nurt#'+getRowIndex(0))); \r\n// const indeks = getRowIndex(0);\r\nlet identifikasi = getValue('identifikasi#'+getRowIndex(0));\r\n\r\nindeks == 1 && identifikasi?.[0]?.value == 2",
+          "message": "Identifikasi KK/KRT untuk rumah tangga pertama harus berkode 1 atau 3",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "nama_krt",
+      "componentValidation": [
+        "nama_krt"
+      ],
+      "validations": [
+        {
+          "test": "let nama_krt = String(getValue('nama_krt#'+getRowIndex(0)));  \nif (nama_krt?.length > 0) \n{\n    /[a-zA-Z]/.test(nama_krt) == false;\n}",
+          "message": "Nama tidak boleh terdiri angka semua",
+          "type": 2
+        },
+        {
+          "test": "let nama_krt = String(getValue('nama_krt#'+getRowIndex(0)));  \nnama_krt?.length < 4;",
+          "message": "Nama minimal terisi 4 karakter",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "nama_info",
+      "componentValidation": [
+        "nama_info"
+      ],
+      "validations": [
+        {
+          "test": "let nama_krt = String(getValue('nama_info'));  \nnama_krt?.length < 4;",
+          "message": "Nama Pemberi Jawaban minimal 4 huruf",
+          "type": 1
+        },
+        {
+          "test": "let nama_krt = String(getValue('nama_info'));  \nif (nama_krt?.length > 0) \n{\n    /[a-zA-Z]/.test(nama_krt) == false;\n}",
+          "message": "Nama tidak boleh terdiri angka semua",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "email_info",
+      "componentValidation": [
+        "email_info"
+      ],
+      "validations": [
+        {
+          "test": "(function () {\r\n    var val = getValue('email_info');\r\n\r\n    if (!val) return false;\r\n\r\n    // trim check\r\n    if (val !== val.trim()) return true;\r\n\r\n    var email = val.toLowerCase();\r\n\r\n    // tidak boleh ada double dot\r\n    if (email.includes('..')) return true;\r\n\r\n    // regex email lebih strict\r\n    var pattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$/;\r\n\r\n    // harus match format dasar\r\n    if (!pattern.test(email)) return true;\r\n\r\n    // pecah local dan domain\r\n    var parts = email.split('@');\r\n\r\n    if (parts.length !== 2) return true;\r\n\r\n    var local = parts[0];\r\n    var domain = parts[1];\r\n\r\n    // local/domain tidak boleh diawali/diakhiri titik\r\n    if (\r\n        local.startsWith('.') ||\r\n        local.endsWith('.') ||\r\n        domain.startsWith('.') ||\r\n        domain.endsWith('.')\r\n    ) {\r\n        return true;\r\n    }\r\n\r\n    // TLD minimal 2 karakter\r\n    var domainParts = domain.split('.');\r\n    var tld = domainParts[domainParts.length - 1];\r\n\r\n    if (tld.length < 2) return true;\r\n\r\n    return false;\r\n})();",
+          "message": "Email tidak valid. Contoh penulisan: garuda@gmail.com",
+          "type": 1
+        }
+      ]
+    }
+  ]
+}

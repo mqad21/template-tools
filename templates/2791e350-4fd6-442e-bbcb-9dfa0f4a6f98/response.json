@@ -1,0 +1,435 @@
+{
+  "dataKey": "",
+  "description": "",
+  "answers": [
+    {
+      "dataKey": "kdprov",
+      "answer": 34
+    },
+    {
+      "dataKey": "kdkab",
+      "answer": 4
+    },
+    {
+      "dataKey": "kdprovkab",
+      "answer": 3404
+    },
+    {
+      "dataKey": "triwulan",
+      "answer": "1"
+    },
+    {
+      "dataKey": "no_keluarga_terbesar",
+      "answer": 0
+    },
+    {
+      "dataKey": "is_prelist",
+      "answer": 1
+    },
+    {
+      "dataKey": "nama_principal",
+      "answer": "undefined / "
+    },
+    {
+      "dataKey": "keberadaan",
+      "answer": [
+        {
+          "label": "1 - Ditemukan",
+          "description": "",
+          "value": "01",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "no_bangunan_terbesar",
+      "answer": 0
+    },
+    {
+      "dataKey": "jumlah_pmm",
+      "answer": 3
+    },
+    {
+      "dataKey": "nurt_terbesar#1",
+      "answer": 0
+    },
+    {
+      "dataKey": "nurt#1",
+      "answer": 1
+    },
+    {
+      "dataKey": "identifikasi#1",
+      "answer": [
+        {
+          "label": "1 - Kepala Keluarga (KK)",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "nama_krt#1",
+      "answer": "QADRI"
+    },
+    {
+      "dataKey": "pendidikan_krt#1",
+      "answer": [
+        {
+          "label": "2 - SMA",
+          "description": "",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jumlah_art#1",
+      "answer": 3
+    },
+    {
+      "dataKey": "art_bekerja#1",
+      "answer": [
+        {
+          "label": "1. Ya",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "status_kepemilikan#1",
+      "answer": [
+        {
+          "label": "1 - Milik Sendiri",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "rencana_pindah#1",
+      "answer": [
+        {
+          "label": "1. Ya",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "status_eligible#1",
+      "answer": "<div class=\"tw-font-normal tw-border-2 tw-text-center\" style=\"padding: 0.8em 0.8em 0.8em 0.8em; color: rgb(247 14 14); border-color: rgb(247 14 14); font-size:12.5px\"><b>TIDAK ELIGIBLE</b></div>"
+    },
+    {
+      "dataKey": "var_eligible#1",
+      "answer": 0
+    },
+    {
+      "dataKey": "status_rt#1",
+      "answer": "<div class=\"tw-font-normal tw-border-2 tw-text-center\" style=\"padding: 0.8em 0.8em 0.8em 0.8em; color: rgb(247 14 14); border-color: rgb(247 14 14); font-size:12.5px\"><b>TIDAK ELIGIBLE</b></div>"
+    },
+    {
+      "dataKey": "isClean#1",
+      "answer": "Clean"
+    },
+    {
+      "dataKey": "eligible_arr#1",
+      "answer": []
+    },
+    {
+      "dataKey": "noneligible_arr#1",
+      "answer": [
+        {
+          "no": 1,
+          "keberadaan": "01",
+          "nama_krt": "QADRI",
+          "jumlah_art": 3,
+          "art_bekerja": "1",
+          "rencana_pindah": "1",
+          "status": "TIDAK ELIGIBLE",
+          "data": "Clean"
+        }
+      ]
+    },
+    {
+      "dataKey": "eligible_no#1",
+      "answer": "0"
+    },
+    {
+      "dataKey": "nurt_terbesar#2",
+      "answer": 0
+    },
+    {
+      "dataKey": "nurt#2",
+      "answer": 2
+    },
+    {
+      "dataKey": "status_eligible#2",
+      "answer": "<div class=\"tw-font-normal tw-border-2 tw-text-center\" style=\"padding: 0.8em 0.8em 0.8em 0.8em; color: rgb(247 14 14); border-color: rgb(247 14 14); font-size:12.5px\"><b>TIDAK ELIGIBLE</b></div>"
+    },
+    {
+      "dataKey": "var_eligible#2",
+      "answer": 0
+    },
+    {
+      "dataKey": "status_rt#2",
+      "answer": "<div class=\"tw-font-normal tw-border-2 tw-text-center\" style=\"padding: 0.8em 0.8em 0.8em 0.8em; color: rgb(247 14 14); border-color: rgb(247 14 14); font-size:12.5px\"><b>TIDAK ELIGIBLE</b></div>"
+    },
+    {
+      "dataKey": "isClean#2",
+      "answer": "Clean"
+    },
+    {
+      "dataKey": "eligible_arr#2",
+      "answer": []
+    },
+    {
+      "dataKey": "noneligible_arr#2",
+      "answer": [
+        {
+          "no": 2,
+          "keberadaan": "01",
+          "status": "TIDAK ELIGIBLE",
+          "data": "Clean"
+        }
+      ],
+      "updatedAt": 1797408811329,
+      "createdAt": 1797408811329
+    },
+    {
+      "dataKey": "eligible_no#2",
+      "answer": "0"
+    },
+    {
+      "dataKey": "nurt_terbesar#3",
+      "answer": 0
+    },
+    {
+      "dataKey": "nurt#3",
+      "answer": 3
+    },
+    {
+      "dataKey": "status_eligible#3",
+      "answer": "<div class=\"tw-font-normal tw-border-2 tw-text-center\" style=\"padding: 0.8em 0.8em 0.8em 0.8em; color: rgb(247 14 14); border-color: rgb(247 14 14); font-size:12.5px\"><b>TIDAK ELIGIBLE</b></div>"
+    },
+    {
+      "dataKey": "var_eligible#3",
+      "answer": 0
+    },
+    {
+      "dataKey": "status_rt#3",
+      "answer": "<div class=\"tw-font-normal tw-border-2 tw-text-center\" style=\"padding: 0.8em 0.8em 0.8em 0.8em; color: rgb(247 14 14); border-color: rgb(247 14 14); font-size:12.5px\"><b>TIDAK ELIGIBLE</b></div>"
+    },
+    {
+      "dataKey": "isClean#3",
+      "answer": "Clean"
+    },
+    {
+      "dataKey": "eligible_arr#3",
+      "answer": []
+    },
+    {
+      "dataKey": "noneligible_arr#3",
+      "answer": [
+        {
+          "no": 3,
+          "keberadaan": "01",
+          "status": "TIDAK ELIGIBLE",
+          "data": "Clean"
+        }
+      ],
+      "updatedAt": 1797408811336,
+      "createdAt": 1797408811336
+    },
+    {
+      "dataKey": "eligible_no#3",
+      "answer": "0"
+    },
+    {
+      "dataKey": "tabel_kish",
+      "answer": [
+        [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          1,
+          7,
+          10
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          5,
+          8,
+          9
+        ],
+        [
+          2,
+          2,
+          1,
+          3,
+          6,
+          7,
+          3,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          3,
+          4,
+          2,
+          2,
+          4,
+          4,
+          7
+        ],
+        [
+          2,
+          3,
+          4,
+          4,
+          3,
+          3,
+          3,
+          2,
+          5
+        ],
+        [
+          1,
+          3,
+          4,
+          4,
+          4,
+          1,
+          5,
+          3,
+          8
+        ],
+        [
+          2,
+          3,
+          1,
+          4,
+          2,
+          3,
+          4,
+          5,
+          1
+        ],
+        [
+          1,
+          3,
+          3,
+          1,
+          1,
+          3,
+          8,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          3,
+          1,
+          4,
+          6,
+          6,
+          4,
+          3
+        ],
+        [
+          1,
+          3,
+          1,
+          1,
+          1,
+          4,
+          3,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "dataKey": "check_rt",
+      "answer": 0
+    },
+    {
+      "dataKey": "rt_eligible",
+      "answer": []
+    },
+    {
+      "dataKey": "rt_eligible_tampil",
+      "answer": "\n<div style=\"\n    font-family: Arial, sans-serif;\n    padding: 8px 2px;\n\">\n\n    \n        <div style=\"\n            padding: 20px;\n            text-align: center;\n            border: 1px dashed #DDDDDD;\n            border-radius: 10px;\n            color: #999999;\n            font-size: 13px;\n        \">\n            Tidak ada Ruta eligible\n        </div>\n        \n\n</div>\n"
+    },
+    {
+      "dataKey": "rt_noneligible",
+      "answer": []
+    },
+    {
+      "dataKey": "detail_rt",
+      "answer": [
+        {
+          "no": 1,
+          "jumlah_art": 3,
+          "art_bekerja": "1",
+          "rencana_pindah": "1",
+          "status": "TIDAK ELIGIBLE",
+          "data": "Clean"
+        },
+        {
+          "no": 2,
+          "status": "TIDAK ELIGIBLE",
+          "data": "Clean"
+        },
+        {
+          "no": 3,
+          "status": "TIDAK ELIGIBLE",
+          "data": "Clean"
+        }
+      ],
+      "updatedAt": 1797408811339,
+      "createdAt": 1797408811339
+    },
+    {
+      "dataKey": "status_keluarga_var",
+      "answer": "0"
+    },
+    {
+      "dataKey": "status_keluarga",
+      "answer": "<div class=\"tw-font-normal tw-border-2 tw-text-center\" style=\"padding: 0.8em 0.8em 0.8em 0.8em; color: rgb(247 14 14); border-color: rgb(247 14 14); font-size:12.5px\"><b>TIDAK ELIGIBLE</b></div>"
+    },
+    {
+      "dataKey": "kdstatus_kel",
+      "answer": ""
+    },
+    {
+      "dataKey": "no_nama_sampel",
+      "answer": "undefined - undefined"
+    },
+    {
+      "dataKey": "nurt_sampel",
+      "answer": "3404undefinedundefined"
+    }
+  ],
+  "templateVersion": "0.1.05",
+  "validationVersion": "0.1.05",
+  "updatedAt": "2026-12-16T08:13:31.431Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-12-10T03:37:54.696Z",
+  "createdBy": "tester"
+}

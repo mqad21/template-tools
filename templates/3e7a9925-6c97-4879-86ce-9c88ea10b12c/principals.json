@@ -1,0 +1,28 @@
+{
+  "principals": [
+    {
+      "dataKey": "sls",
+      "answer": "0001",
+      "principal": 1,
+      "columnName": "SLS"
+    },
+    {
+      "dataKey": "nama_principal",
+      "answer": "KANTOR HANSELA 7/KANTOR GRIYA HANSELA 7",
+      "principal": 2,
+      "columnName": "Nama Usaha"
+    },
+    {
+      "dataKey": "var_status_rl",
+      "answer": "1.  Mungkin Match",
+      "principal": 3,
+      "columnName": "Status RL"
+    }
+  ],
+  "templateVersion": "0.1.23",
+  "validationVersion": "0.1.8",
+  "updatedAt": "2026-12-16T08:13:09.187Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-12-15T07:31:12.196Z",
+  "createdBy": "tester"
+}

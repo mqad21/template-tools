@@ -1,0 +1,211 @@
+{
+  "description": "Validation Rules - Survei Usaha Event Gandrung Sewu 2026",
+  "templateId": "7bfda65f-c49a-4dbd-a0dd-6545a0c2b0b1",
+  "summary": {
+    "totalRules": 12,
+    "updatedAt": "2026-10-21T07:55:00.852Z"
+  },
+  "rules": [
+    {
+      "dataKey": "nomor_kontak_usaha",
+      "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">3</span> <span data-id=\"Nomor Telepon / WhatsApp (opsional)\" data-en=\"Telephone / WhatsApp number (optional)\">Nomor Telepon / WhatsApp (opsional)</span></span>",
+      "expression": "(function(){ let v = getValue('nomor_kontak_usaha'); if (v === null || v === undefined || String(v).trim() === '') return false; let s = String(v).trim(); if (!/^[0-9]+$/.test(s)) return true; return s.length < 8 || s.length > 15; })()",
+      "errorMessage": "Nomor Telepon/WhatsApp  hanya boleh berisi angka dan berjumlah antara 8 hingga 15 digit",
+      "type": 2
+    },
+    {
+      "dataKey": "jenis_usaha_lainnya",
+      "label": "<span class=\"q-num\">6.a</span> - <span data-id=\"Sebutkan jenis usaha lainnya\" data-en=\"Specify other business type\">Sebutkan jenis usaha lainnya</span>",
+      "expression": "(function(){ let ju = getValue('jenis_kegiatan_usaha'); let val = Array.isArray(ju) ? ju[0]?.value : (ju?.value || ju); if (String(val) === '99') return false; let v = getValue('jenis_usaha_lainnya'); return v !== null && v !== undefined && String(v).trim().length > 0; })()",
+      "errorMessage": "<span data-id=\"R6_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R6_others does not need to be filled (question skipped). Leave blank\">R6_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+      "type": 2
+    },
+    {
+      "dataKey": "pekerja_tetap_luar_jatim",
+      "label": "<span class=\"q-num\">9.a.3</span> - <span data-id=\"Di Luar Jawa Timur\" data-en=\"Outside East Java\">Di Luar Jawa Timur</span>",
+      "expression": "(function(){ let n1 = Number(getValue('pekerja_tetap_banyuwangi')) || 0; let n2 = Number(getValue('pekerja_tetap_jatim')) || 0; let n3 = Number(getValue('pekerja_tetap_luar_jatim')) || 0; return (n1 + n2 + n3) === 0; })()",
+      "errorMessage": "<span data-id=\"Cek kembali isian. Apakah benar tidak ada tenaga kerja tetap (termasuk pemilik yang terlibat aktif)?\" data-en=\"Please verify entry. Are there really no permanent workers (including actively involved owner)?\">Cek kembali isian. Apakah benar tidak ada tenaga kerja tetap (termasuk pemilik yang terlibat aktif)?</span>",
+      "type": 1
+    },
+    {
+      "dataKey": "jumlah_tambahan_pekerja",
+      "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">11</span> <span data-id=\"Berapa jumlah tambahan pekerja untuk event Gandrung Sewu? (orang)\" data-en=\"How many additional workers were hired for the Gandrung Sewu Event? (people)\">Berapa jumlah tambahan pekerja untuk event Gandrung Sewu? (orang)</span></span>",
+      "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '1') return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) < 1; })()",
+      "errorMessage": "<span data-id=\"Jumlah tambahan pekerja minimal 1 orang\" data-en=\"Number of additional workers must be at least 1 person\">Jumlah tambahan pekerja minimal 1 orang</span>",
+      "type": 2
+    },
+    {
+      "dataKey": "jumlah_tambahan_pekerja",
+      "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">11</span> <span data-id=\"Berapa jumlah tambahan pekerja untuk event Gandrung Sewu? (orang)\" data-en=\"How many additional workers were hired for the Gandrung Sewu Event? (people)\">Berapa jumlah tambahan pekerja untuk event Gandrung Sewu? (orang)</span></span>",
+      "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '1') return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; let r11 = Number(v) || 0; let t1 = Number(getValue('pekerja_tetap_banyuwangi')) || 0; let t2 = Number(getValue('pekerja_tetap_jatim')) || 0; let t3 = Number(getValue('pekerja_tetap_luar_jatim')) || 0; let h1 = Number(getValue('pekerja_harian_banyuwangi')) || 0; let h2 = Number(getValue('pekerja_harian_jatim')) || 0; let h3 = Number(getValue('pekerja_harian_luar_jatim')) || 0; let totalTK = t1 + t2 + t3 + h1 + h2 + h3; return r11 > totalTK; })()",
+      "errorMessage": "<span data-id=\"R11 tidak boleh > Total TK tetap dan TK tidak tetap (R9a1 s.d. R9b3)\" data-en=\"R11 cannot be greater than Total permanent and temporary workers (R9a1 to R9b3)\">R11 tidak boleh > Total TK tetap dan TK tidak tetap (R9a1 s.d. R9b3)</span>",
+      "type": 2
+    },
+    {
+      "dataKey": "tambahan_pekerja_banyuwangi",
+      "label": "<span class=\"q-num\">12.a</span> - <span data-id=\"Banyuwangi\" data-en=\"Banyuwangi\">Banyuwangi</span>",
+      "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '2') return false; let v = getValue('tambahan_pekerja_banyuwangi'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+      "errorMessage": "<span data-id=\"R12a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R12a does not need to be filled (question skipped). Leave blank\">R12a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+      "type": 2
+    },
+    {
+      "dataKey": "tambahan_pekerja_jatim",
+      "label": "<span class=\"q-num\">12.b</span> - <span data-id=\"Jawa Timur (Selain Banyuwangi)\" data-en=\"East Java (excluding Banyuwangi)\">Jawa Timur (Selain Banyuwangi)</span>",
+      "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '2') return false; let v = getValue('tambahan_pekerja_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+      "errorMessage": "<span data-id=\"R12b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R12b does not need to be filled (question skipped). Leave blank\">R12b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+      "type": 2
+    },
+    {
+      "dataKey": "tambahan_pekerja_luar_jatim",
+      "label": "<span class=\"q-num\">12.c</span> - <span data-id=\"Di Luar Jawa Timur\" data-en=\"Outside East Java\">Di Luar Jawa Timur</span>",
+      "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '2') return false; let v = getValue('tambahan_pekerja_luar_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+      "errorMessage": "<span data-id=\"R12c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R12c does not need to be filled (question skipped). Leave blank\">R12c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+      "type": 2
+    },
+    {
+      "dataKey": "total_tambahan_pekerja",
+      "label": "<span class=\"q-num\">12.d</span> - <span data-id=\"TOTAL (otomatis terisi)\" data-en=\"TOTAL (auto-calculated; must equal the answer to Question 11)\">TOTAL (otomatis terisi)</span>",
+      "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '1') return false; let r11 = Number(getValue('jumlah_tambahan_pekerja')) || 0; let n1 = Number(getValue('tambahan_pekerja_banyuwangi')) || 0; let n2 = Number(getValue('tambahan_pekerja_jatim')) || 0; let n3 = Number(getValue('tambahan_pekerja_luar_jatim')) || 0; let total = n1 + n2 + n3; return total !== r11; })()",
+      "errorMessage": "<span data-id=\"Total tenaga kerja tambahan (R12d) harus sama dengan jumlah tambahan pekerja pada R11\" data-en=\"Total additional workers (R12d) must equal additional workers count in R11\">Total tenaga kerja tambahan (R12d) harus sama dengan jumlah tambahan pekerja pada R11</span>",
+      "type": 2
+    },
+    {
+      "dataKey": "pendapatan_penjualan_utama",
+      "label": "<span class=\"q-num\">15.a</span> - <span data-id=\"Nilai produksi/penjualan/pendapatan barang dan jasa\" data-en=\"Value of production/sales/revenue of goods and services\">Nilai produksi/penjualan/pendapatan barang dan jasa</span>",
+      "expression": "(function(){ let a = Number(getValue('pendapatan_penjualan_utama')) || 0; let b = Number(getValue('pendapatan_usaha_lainnya')) || 0; return (a === 0 && b === 0); })()",
+      "errorMessage": "<span data-id=\"Cek kembali isian. Apakah benar total pendapatan terkait Event Gandrung Sewu Rp 0?\" data-en=\"Please verify entry. Is total revenue related to Gandrung Sewu Event really IDR 0?\">Cek kembali isian. Apakah benar total pendapatan terkait Event Gandrung Sewu Rp 0?</span>",
+      "type": 1
+    },
+    {
+      "dataKey": "total_pengeluaran_usaha",
+      "label": "<span class=\"q-num\">14.e</span> - <span data-id=\"TOTAL Pengeluaran (otomatis terisi)\" data-en=\"TOTAL Expenditures (auto-calculated)\">TOTAL Pengeluaran (otomatis terisi)</span>",
+      "expression": "(function(){ let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return exp === 0; })()",
+      "errorMessage": "<span data-id=\"Cek kembali isian: Apakah benar tidak ada pengeluaran sama sekali (Rp 0) terkait event Gandrung Sewu?\" data-en=\"Please verify: Are there really zero expenditures (IDR 0) related to the Gandrung Sewu event?\">Cek kembali isian: Apakah benar tidak ada pengeluaran sama sekali (Rp 0) terkait event Gandrung Sewu?</span>",
+      "type": 1
+    },
+    {
+      "dataKey": "selisih_pendapatan_pengeluaran",
+      "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">16</span> <span data-id=\"Selisih Pendapatan dan Pengeluaran (terisi otomatis)\" data-en=\"Difference between Revenue and Expenditure (auto-calculated)\">Selisih Pendapatan dan Pengeluaran (terisi otomatis)</span></span>",
+      "expression": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (rev > 0 && exp > rev); })()",
+      "errorMessage": "<span data-id=\"Cek kembali isian: Total pengeluaran lebih besar daripada total pendapatan (usaha mengalami defisit/rugi)\" data-en=\"Please verify: Total expenditures exceed total revenue (business experiencing deficit/loss)\">Cek kembali isian: Total pengeluaran lebih besar daripada total pendapatan (usaha mengalami defisit/rugi)</span>",
+      "type": 1
+    }
+  ],
+  "testFunctions": [
+    {
+      "dataKey": "nomor_kontak_usaha",
+      "validations": [
+        {
+          "test": "(function(){ let v = getValue('nomor_kontak_usaha'); if (v === null || v === undefined || String(v).trim() === '') return false; let s = String(v).trim(); if (!/^[0-9]+$/.test(s)) return true; return s.length < 8 || s.length > 15; })()",
+          "message": "Nomor Telepon/WhatsApp  hanya boleh berisi angka dan berjumlah antara 8 hingga 15 digit",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "jenis_usaha_lainnya",
+      "validations": [
+        {
+          "test": "(function(){ let ju = getValue('jenis_kegiatan_usaha'); let val = Array.isArray(ju) ? ju[0]?.value : (ju?.value || ju); if (String(val) === '99') return false; let v = getValue('jenis_usaha_lainnya'); return v !== null && v !== undefined && String(v).trim().length > 0; })()",
+          "message": "<span data-id=\"R6_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R6_others does not need to be filled (question skipped). Leave blank\">R6_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "pekerja_tetap_luar_jatim",
+      "validations": [
+        {
+          "test": "(function(){ let n1 = Number(getValue('pekerja_tetap_banyuwangi')) || 0; let n2 = Number(getValue('pekerja_tetap_jatim')) || 0; let n3 = Number(getValue('pekerja_tetap_luar_jatim')) || 0; return (n1 + n2 + n3) === 0; })()",
+          "message": "<span data-id=\"Cek kembali isian. Apakah benar tidak ada tenaga kerja tetap (termasuk pemilik yang terlibat aktif)?\" data-en=\"Please verify entry. Are there really no permanent workers (including actively involved owner)?\">Cek kembali isian. Apakah benar tidak ada tenaga kerja tetap (termasuk pemilik yang terlibat aktif)?</span>",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "jumlah_tambahan_pekerja",
+      "validations": [
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '1') return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) < 1; })()",
+          "message": "<span data-id=\"Jumlah tambahan pekerja minimal 1 orang\" data-en=\"Number of additional workers must be at least 1 person\">Jumlah tambahan pekerja minimal 1 orang</span>",
+          "type": 2
+        },
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '1') return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; let r11 = Number(v) || 0; let t1 = Number(getValue('pekerja_tetap_banyuwangi')) || 0; let t2 = Number(getValue('pekerja_tetap_jatim')) || 0; let t3 = Number(getValue('pekerja_tetap_luar_jatim')) || 0; let h1 = Number(getValue('pekerja_harian_banyuwangi')) || 0; let h2 = Number(getValue('pekerja_harian_jatim')) || 0; let h3 = Number(getValue('pekerja_harian_luar_jatim')) || 0; let totalTK = t1 + t2 + t3 + h1 + h2 + h3; return r11 > totalTK; })()",
+          "message": "<span data-id=\"R11 tidak boleh > Total TK tetap dan TK tidak tetap (R9a1 s.d. R9b3)\" data-en=\"R11 cannot be greater than Total permanent and temporary workers (R9a1 to R9b3)\">R11 tidak boleh > Total TK tetap dan TK tidak tetap (R9a1 s.d. R9b3)</span>",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "tambahan_pekerja_banyuwangi",
+      "validations": [
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '2') return false; let v = getValue('tambahan_pekerja_banyuwangi'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+          "message": "<span data-id=\"R12a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R12a does not need to be filled (question skipped). Leave blank\">R12a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "tambahan_pekerja_jatim",
+      "validations": [
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '2') return false; let v = getValue('tambahan_pekerja_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+          "message": "<span data-id=\"R12b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R12b does not need to be filled (question skipped). Leave blank\">R12b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "tambahan_pekerja_luar_jatim",
+      "validations": [
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '2') return false; let v = getValue('tambahan_pekerja_luar_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+          "message": "<span data-id=\"R12c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R12c does not need to be filled (question skipped). Leave blank\">R12c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "total_tambahan_pekerja",
+      "validations": [
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let val = Array.isArray(t) ? t[0]?.value : (t?.value || t); if (String(val) !== '1') return false; let r11 = Number(getValue('jumlah_tambahan_pekerja')) || 0; let n1 = Number(getValue('tambahan_pekerja_banyuwangi')) || 0; let n2 = Number(getValue('tambahan_pekerja_jatim')) || 0; let n3 = Number(getValue('tambahan_pekerja_luar_jatim')) || 0; let total = n1 + n2 + n3; return total !== r11; })()",
+          "message": "<span data-id=\"Total tenaga kerja tambahan (R12d) harus sama dengan jumlah tambahan pekerja pada R11\" data-en=\"Total additional workers (R12d) must equal additional workers count in R11\">Total tenaga kerja tambahan (R12d) harus sama dengan jumlah tambahan pekerja pada R11</span>",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "pendapatan_penjualan_utama",
+      "validations": [
+        {
+          "test": "(function(){ let a = Number(getValue('pendapatan_penjualan_utama')) || 0; let b = Number(getValue('pendapatan_usaha_lainnya')) || 0; return (a === 0 && b === 0); })()",
+          "message": "<span data-id=\"Cek kembali isian. Apakah benar total pendapatan terkait Event Gandrung Sewu Rp 0?\" data-en=\"Please verify entry. Is total revenue related to Gandrung Sewu Event really IDR 0?\">Cek kembali isian. Apakah benar total pendapatan terkait Event Gandrung Sewu Rp 0?</span>",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "total_pengeluaran_usaha",
+      "validations": [
+        {
+          "test": "(function(){ let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return exp === 0; })()",
+          "message": "<span data-id=\"Cek kembali isian: Apakah benar tidak ada pengeluaran sama sekali (Rp 0) terkait event Gandrung Sewu?\" data-en=\"Please verify: Are there really zero expenditures (IDR 0) related to the Gandrung Sewu event?\">Cek kembali isian: Apakah benar tidak ada pengeluaran sama sekali (Rp 0) terkait event Gandrung Sewu?</span>",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "selisih_pendapatan_pengeluaran",
+      "validations": [
+        {
+          "test": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (rev > 0 && exp > rev); })()",
+          "message": "<span data-id=\"Cek kembali isian: Total pengeluaran lebih besar daripada total pendapatan (usaha mengalami defisit/rugi)\" data-en=\"Please verify: Total expenditures exceed total revenue (business experiencing deficit/loss)\">Cek kembali isian: Total pengeluaran lebih besar daripada total pendapatan (usaha mengalami defisit/rugi)</span>",
+          "type": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2325 @@
+{
+  "id": "f10c5cd9-40df-4669-bf89-5d24feaabcf4",
+  "title": "<span data-id=\"GANDRUNG SEWU - INDEPTH USAHA\" data-en=\"GANDRUNG SEWU - INDEPTH USAHA\">GANDRUNG SEWU - INDEPTH USAHA</span>",
+  "dataKey": "indepth_usaha_gandrung_sewu_2026",
+  "acronym": "indepth_usaha_gandrung_sewu_2026",
+  "description": "<span data-id=\"Survei Usaha Event Gandrung Sewu 2026\" data-en=\"2026 Gandrung Sewu Event Business Survey\">Indepth Usaha Event Gandrung Sewu 2026</span>",
+  "version": "0.0.4",
+  "components": [
+    [
+      {
+        "label": "<span data-id=\"PENGANTAR\" data-en=\"INTRODUCTION\">PENGANTAR</span>",
+        "dataKey": "pengantar",
+        "description": "<span data-id=\"Pengantar Indepth Kuesioner Usaha/Tenant di Luar Kawasan Event Gandrung Sewu \" data-en=\"Introduction to 2026 Gandrung Sewu Household Questionnaire\">Pengantar Indepth Kuesioner Usaha/Tenant di Luar Kawasan Event Gandrung Sewu </span>",
+        "type": 1,
+        "components": [
+          [
+            {
+              "label": "<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <style>\n        body { margin: 0; padding: 0; font-family: Arial, sans-serif; }\n        .wrapper { margin: 0 auto; }\n        .header-container { display: flex; justify-content: space-between; align-items: center; gap: 15px; }\n        .col-left, .col-right { padding: 0 0px; display: flex; flex-direction: column; align-items: center; justify-content: center; }\n        .col-center { flex: 1.5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }\n        .img-side { height: 85px; width: auto; display: block; margin-bottom: 14px; }\n        .img-center { width: 88px; height: auto; display: block; margin-bottom: 12px; }\n        .badge-rahasia { display: inline-block; background: #000000; color: #ffffff; padding: 8px 16px; border-radius: 6px; font-size: 14px; line-height: 1; font-weight: 700; white-space: nowrap; }\n        .title-text { font-size: 14px; font-weight: 700; line-height: 1.45; color: #000000; }\n        @media (max-width: 600px) {\n            .wrapper { padding: 16px 0 0 0; }\n            .header-container { gap: 8px; }\n            .img-side { height: 20px; margin-bottom: 4px; }\n            .img-center { width: 50px; margin-bottom: 8px; }\n            .title-text { font-size: 13px; line-height: 1.3; }\n            .badge-rahasia { font-size: 10px; padding: 6px 10px; border-radius: 4px; }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"wrapper\">\n        <div class=\"header-container\">\n            <div class=\"col-left\">\n                <img src=\"https://upload.wikimedia.org/wikipedia/commons/2/28/Lambang_Badan_Pusat_Statistik_%28BPS%29_Indonesia.svg\" alt=\"Logo BPS\" decoding=\"async\" class=\"img-side\" style=\"width: 75px;margin-bottom: 10px\" />\n                <div class=\"badge-rahasia\"><span data-id=\"RAHASIA\" data-en=\"CONFIDENTIAL\">RAHASIA</span></div>\n            </div>\n            <div class=\"col-center\">\n                <img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/National_emblem_of_Indonesia_Garuda_Pancasila.svg/500px-National_emblem_of_Indonesia_Garuda_Pancasila.svg.png\" alt=\"Garuda Indonesia\" decoding=\"async\" class=\"img-center\" />\n                <div class=\"title-text\">\n                  <span data-id=\"REPUBLIK INDONESIA\" data-en=\"REPUBLIC OF INDONESIA\">REPUBLIK INDONESIA</span><br />\n                  <span data-id=\"KUESIONER INDEPTH USAHA EVENT GANDRUNG SEWU 2026\" data-en=\"2026 GANDRUNG SEWU HOUSEHOLD SURVEY QUESTIONNAIRE\">KUESIONER INDETPH USAHA EVENT GANDRUNG SEWU 2026</span><br />\n                  <span style=\"font-size: 0.85em; font-weight: 500;\" data-id=\"Indepth Kuesioner Usaha/Tenant di Luar Kawasan Event Gandrung Sewu\" data-en=\"Socio-Economic Impact of Gandrung Sewu Event on Households Around the Venue Area\">Indepth Kuesioner Usaha/Tenant di Luar Kawasan Event Gandrung Sewu</span>\n                </div>\n            </div>\n            <div class=\"col-right\">\n                <img src=\"https://fasih.bps.go.id/assets/injourney/injourney.png\" alt=\"Logo InJourney\" decoding=\"async\" class=\"img-side\" />\n            </div>\n        </div>\n    </div>\n</body>\n</html>",
+              "type": 3,
+              "dataKey": "judul_survei",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span data-id=\"Salam Pembuka\" data-en=\"Greetings\">Salam Pembuka</span>",
+              "type": 4,
+              "dataKey": "salam_pembuka",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "expression": "new Date().getHours() >= 4 && new Date().getHours() < 11 ? { id: 'Selamat pagi', en: 'Good morning' } : new Date().getHours() >= 11 && new Date().getHours() < 15 ? { id: 'Selamat siang', en: 'Good afternoon' } : new Date().getHours() >= 15 && new Date().getHours() < 18 ? { id: 'Selamat sore', en: 'Good afternoon' } : { id: 'Selamat malam', en: 'Good evening' }",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<style>\n:root { --se-primary: #DC2626; --se-primary-soft: #FEF2F2; --se-success: #22C55E; --se-bg: #FFFFFF; --se-border: #FCA5A5; --se-text: #374151; --se-muted: #6B7280; }\nhtml.dark { --se-bg: #1F2937; --se-border: #FCA5A5; --se-text: #F3F4F6; --se-muted: #D1D5DB; --se-primary-soft: #FEF2F2; }\n.se-card { max-width: 820px; margin: 8px auto 8px; background: var(--se-bg); border: 2px solid var(--se-border); border-radius: 12px; box-shadow: none; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; }\n.se-content { padding: 20px; }\n.se-intro-text p { margin: 0; color: var(--se-text); line-height: 1.6; font-size: 13px; }\n.se-intro-hint { margin-top: 18px; padding: 12px 14px; background: #fef2f2; border: 1px dashed #f87171; border-radius: 8px; display: flex; align-items: center; gap: 10px; color: #991b1b; font-size: 13px; }\nhtml.dark .se-intro-hint { background: #450a0a !important; border-color: #991b1b !important; color: #fecdd3 !important; }\n@media(max-width: 768px) { .se-content { padding: 13px; } }\n</style>\n<div class=\"se-card\">\n    <div class=\"se-content\">\n        <div class=\"se-intro-text\">\n            <p style=\"text-align: justify;\">\n                $salam_pembuka, <span data-id=\"Bapak/Ibu\" data-en=\"Sir/Madam\">Bapak/Ibu</span>. <span data-id=\"Kami sedang melaksanakan Survei Dampak Sosial Ekonomi Event Gandrung Sewu 2026 terhadap Rumah Tangga di Sekitar Kawasan Pelaksanaan, hasil kolaborasi Badan Pusat Statistik (BPS), InJourney, dan Pemerintah Kabupaten Banyuwangi. Survei ini bertujuan untuk memperoleh data statistik guna menghitung dampak penyelenggaraan event Gandrung Sewu terhadap perekonomian dan kesejahteraan rumah tangga lokal.\" data-en=\"We are conducting the 2026 Gandrung Sewu Socio-Economic Household Impact Survey, a collaboration between BPS-Statistics Indonesia, InJourney, and Banyuwangi Regency Government. This survey aims to obtain statistical data to assess the impact of the Gandrung Sewu event on the local household economy and welfare.\">Kami sedang melaksanakan Survei Dampak Sosial Ekonomi Event Gandrung Sewu 2026 terhadap Rumah Tangga di Sekitar Kawasan Pelaksanaan, hasil kolaborasi Badan Pusat Statistik (BPS), InJourney, dan Pemerintah Kabupaten Banyuwangi. Survei ini bertujuan untuk memperoleh data statistik guna menghitung dampak penyelenggaraan event Gandrung Sewu terhadap perekonomian dan kesejahteraan rumah tangga lokal.</span>\n            </p>\n            <br>\n            <p style=\"text-align: justify;\">\n                <span data-id=\"Informasi yang Bapak/Ibu berikan akan dijaga kerahasiaannya dan digunakan semata-mata untuk kepentingan statistik. Hasil survei akan disajikan secara agregat tanpa mengungkapkan identitas individu maupun rumah tangga responden.\" data-en=\"The information you provide will be kept strictly confidential and used solely for statistical purposes. Survey results will be presented in aggregate form without disclosing the identity of individual respondents or households.\">Informasi yang Bapak/Ibu berikan akan dijaga kerahasiaannya dan digunakan semata-mata untuk kepentingan statistik. Hasil survei akan disajikan secara agregat tanpa mengungkapkan identitas individu maupun rumah tangga responden.</span>\n            </p>\n            <br>\n            <p style=\"text-align: justify;\">\n                <span data-id=\"Kami mohon kesediaan Bapak/Ibu untuk menjawab beberapa pertanyaan sesuai dengan kondisi yang sebenarnya. Terima kasih atas waktu, kerja sama, dan partisipasi Bapak/Ibu.\" data-en=\"We kindly ask for your willingness to answer several questions according to actual conditions. Thank you for your time, cooperation, and participation.\">Kami mohon kesediaan Bapak/Ibu untuk menjawab beberapa pertanyaan sesuai dengan kondisi yang sebenarnya. Terima kasih atas waktu, kerja sama, dan partisipasi Bapak/Ibu.</span>\n            </p>\n            <div class=\"se-intro-hint\">\n                <svg style=\"width: 20px; height: 20px; flex-shrink: 0;\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <circle cx=\"12\" cy=\"12\" r=\"10\"></circle>\n                    <line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line>\n                    <line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line>\n                </svg>\n                <div>\n                    <span data-id=\"Petunjuk: Silakan klik tombol \" data-en=\"Instruction: Please click the \">Petunjuk: Silakan klik tombol </span><strong><span data-id=\"Berikutnya\" data-en=\"Next\">Berikutnya</span></strong><span data-id=\" di bawah untuk melanjutkan ke pertanyaan BAGIAN A.\" data-en=\" button below to proceed to SECTION A questions.\"> di bawah untuk melanjutkan ke pertanyaan BAGIAN A.</span>\n                </div>\n            </div>\n        </div>\n    </div>\n</div>",
+              "type": 3,
+              "dataKey": "teks_pengantar",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "labelVariable": [
+                {
+                  "variable": "salam_pembuka",
+                  "value": "getValue('salam_pembuka')"
+                }
+              ],
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.875em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-group-divider {\n  display: block; width: 100%; margin: 1.75rem 0 0.85rem 0; padding: 0.85rem 1.15rem;\n  background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);\n  border: 1px solid #ccfbf1; border-left: 5px solid #0f766e; border-radius: 8px; box-sizing: border-box;\n  box-shadow: 0 2px 4px rgba(15,118,110,0.06); position: relative;\n}\n.q-group-divider .q-group-title {\n  display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.95rem; color: #0f766e; letter-spacing: 0.015em;\n}\n.q-group-divider .q-group-title .q-num {\n  background: #ccfbf1; color: #115e59; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; font-weight: 600;\n}\n.q-group-divider .q-group-desc {\n  font-size: 0.825rem; font-weight: 400; color: #475569; margin-top: 0.35rem; line-height: 1.45;\n}\n</style>",
+              "type": 3,
+              "dataKey": "css_pengantar",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            }
+          ]
+        ]
+      },
+      {
+        "label": "<span data-id=\"BAGIAN 1\" data-en=\"SECTION 1\">BAGIAN 1</span>",
+        "dataKey": "identitas_usaha",
+        "description": "<span data-id=\"IDENTITAS & KARAKTERISTIK USAHA\" data-en=\"BUSINESS IDENTITY & CHARACTERISTICS\">IDENTITAS & KARAKTERISTIK USAHA</span>",
+        "type": 1,
+        "components": [
+          [
+            {
+              "label": "<div class=\"gandrung-banner\">\n  <div class=\"gandrung-banner-header\">\n    <div class=\"gandrung-banner-badge\">I</div>\n    <div class=\"gandrung-banner-info\">\n      <div class=\"gandrung-banner-sub\"><span data-id=\"IDENTITAS & KARAKTERISTIK USAHA\" data-en=\"BUSINESS IDENTITY & CHARACTERISTICS\">IDENTITAS & KARAKTERISTIK USAHA</span></div>\n      <div class=\"gandrung-banner-title\"><span data-id=\"SECTION I: IDENTITAS & KARAKTERISTIK USAHA\" data-en=\"SECTION I: BUSINESS IDENTITY & CHARACTERISTICS\">SECTION I: IDENTITAS & KARAKTERISTIK USAHA</span></div>\n    </div>\n  </div>\n\n  <svg viewBox=\"0 0 800 155\" preserveAspectRatio=\"none\" class=\"gandrung-banner-satin\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"satinMain\" x1=\"0\" y1=\"0\" x2=\"0.2\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb19a\"/>\n        <stop offset=\".12\" stop-color=\"#ff6657\"/>\n        <stop offset=\".25\" stop-color=\"#ef2835\"/>\n        <stop offset=\".43\" stop-color=\"#a90822\"/>\n        <stop offset=\".57\" stop-color=\"#d9162d\"/>\n        <stop offset=\".72\" stop-color=\"#790817\"/>\n        <stop offset=\".87\" stop-color=\"#c91c2c\"/>\n        <stop offset=\"1\" stop-color=\"#ff8170\"/>\n      </linearGradient>\n\n      <linearGradient id=\"satinFold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n        <stop offset=\"0\" stop-color=\"#680617\"/>\n        <stop offset=\".16\" stop-color=\"#d51a2b\"/>\n        <stop offset=\".25\" stop-color=\"#ff9b82\"/>\n        <stop offset=\".32\" stop-color=\"#ef2936\"/>\n        <stop offset=\".52\" stop-color=\"#a30920\"/>\n        <stop offset=\".7\" stop-color=\"#f63a3c\"/>\n        <stop offset=\".86\" stop-color=\"#b00b22\"/>\n        <stop offset=\"1\" stop-color=\"#ff8872\"/>\n      </linearGradient>\n\n      <linearGradient id=\"satinEdge\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb9a1\"/>\n        <stop offset=\".35\" stop-color=\"#ff5a50\"/>\n        <stop offset=\"1\" stop-color=\"#8e071b\"/>\n      </linearGradient>\n\n      <filter id=\"clothShadow\" x=\"-20%\" y=\"-40%\" width=\"140%\" height=\"200%\">\n        <feGaussianBlur stdDeviation=\"4\"/>\n      </filter>\n\n      <filter id=\"clothTexture\">\n        <feTurbulence type=\"fractalNoise\" baseFrequency=\".035 .22\" numOctaves=\"2\" seed=\"8\" result=\"noise\"/>\n        <feColorMatrix in=\"noise\" type=\"saturate\" values=\"0\" result=\"mono\"/>\n        <feComponentTransfer>\n          <feFuncA type=\"table\" tableValues=\"0 .13\"/>\n        </feComponentTransfer>\n      </filter>\n    </defs>\n\n    <path d=\"M-40 27 C85 100 166 -7 294 38 S526 121 840 17 L840 65 C570 153 437 95 293 88 S91 141 -40 82 Z\" fill=\"#36030d\" opacity=\".55\" filter=\"url(#clothShadow)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 43 C566 125 432 69 290 70 S91 117 -40 58 Z\" fill=\"url(#satinMain)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 12 C568 106 439 52 290 48 S88 91 -40 39 Z\" fill=\"url(#satinFold)\" opacity=\".8\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0\" fill=\"none\" stroke=\"#ffc0a5\" stroke-width=\"3.5\" opacity=\".9\"/>\n    <path d=\"M-30 36 C76 90 164 14 278 46 S514 111 830 24\" fill=\"none\" stroke=\"#670719\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".5\"/>\n    <path d=\"M-30 30 C76 82 164 5 278 38 S514 103 830 15\" fill=\"none\" stroke=\"#ff8c77\" stroke-width=\"2\" opacity=\".85\"/>\n    <path d=\"M-40 58 C91 117 164 42 290 70 S566 125 840 43 L840 64 C573 151 433 105 292 94 S87 139 -40 82 Z\" fill=\"#9f0a20\"/>\n    <path d=\"M-40 82 C87 139 164 66 292 94 S573 151 840 64\" fill=\"none\" stroke=\"url(#satinEdge)\" stroke-width=\"4\"/>\n    <rect x=\"0\" y=\"0\" width=\"800\" height=\"155\" filter=\"url(#clothTexture)\" opacity=\".2\" pointer-events=\"none\"/>\n    <path d=\"M655 57 C681 68 701 82 713 105 L739 92 C722 73 701 57 682 45 Z\" fill=\"#bf1228\"/>\n    <path d=\"M655 57 C681 68 701 82 713 105\" fill=\"none\" stroke=\"#ffad91\" stroke-width=\"2\"/>\n    <path d=\"M682 45 C701 57 722 73 739 92\" fill=\"none\" stroke=\"#74091b\" stroke-width=\"2\"/>\n  </svg>\n\n  <div class=\"gandrung-banner-gold\"></div>\n</div>",
+              "type": 3,
+              "dataKey": "header_identitas_usaha",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">1</span> - <span data-id=\"Nama Usaha\" data-en=\"Business Name\">Nama Usaha</span>",
+              "type": 25,
+              "dataKey": "nama_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": true,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">2</span> - <span data-id=\"Nama Pemilik/Pengelola\" data-en=\"Name of Owner / Manager\">Nama Pemilik/Pengelola</span>",
+              "type": 25,
+              "dataKey": "nama_pemilik_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": true,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">3</span> - <span data-id=\"No telp/whatsapp (tidak wajib terisi)\" data-en=\"Phone / WhatsApp Number (optional)\">No telp/whatsapp (tidak wajib terisi)</span>",
+              "type": 25,
+              "dataKey": "nomor_kontak_usaha",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "hint": "08xxxxxxxxxx",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let v = getValue('nomor_kontak_usaha'); if (!v || String(v).trim() === '') return false; let s = String(v).trim().replace(/[^0-9]/g, ''); return s.length < 9 || s.length > 15; })()",
+                  "test": "(function(){ let v = getValue('nomor_kontak_usaha'); if (!v || String(v).trim() === '') return false; let s = String(v).trim().replace(/[^0-9]/g, ''); return s.length < 9 || s.length > 15; })()",
+                  "message": "Periksa kembali nomor telepon/WhatsApp",
+                  "errorMessage": "Periksa kembali nomor telepon/WhatsApp",
+                  "type": 1,
+                  "componentValidation": "nomor_kontak_usaha"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let v = getValue('nomor_kontak_usaha'); if (!v || String(v).trim() === '') return false; let s = String(v).trim().replace(/[^0-9]/g, ''); return s.length < 9 || s.length > 15; })()",
+                  "test": "(function(){ let v = getValue('nomor_kontak_usaha'); if (!v || String(v).trim() === '') return false; let s = String(v).trim().replace(/[^0-9]/g, ''); return s.length < 9 || s.length > 15; })()",
+                  "message": "Periksa kembali nomor telepon/WhatsApp",
+                  "errorMessage": "Periksa kembali nomor telepon/WhatsApp",
+                  "type": 1,
+                  "componentValidation": "nomor_kontak_usaha"
+                }
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">4</span> - <span data-id=\"Apakah usaha ini menerima manfaat/terdampak oleh pelaksanaan Event Gandrung Sewu?\" data-en=\"Does this business receive benefits / is it impacted by the Gandrung Sewu Event?\">Apakah usaha ini menerima manfaat/terdampak oleh pelaksanaan Event Gandrung Sewu?</span>",
+              "type": 26,
+              "dataKey": "menerima_manfaat",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "<span data-id=\"(1) Ya\" data-en=\"(1) Yes\">(1) Ya</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"(2) Tidak\" data-en=\"(2) No\">(2) Tidak</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">5</span> - <span data-id=\"Jenis Kelamin Pemilik/Pengelola\" data-en=\"Gender of Owner / Manager\">Jenis Kelamin Pemilik/Pengelola</span>",
+              "type": 26,
+              "dataKey": "jenis_kelamin_pemilik",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "<span data-id=\"(1) Laki-laki\" data-en=\"(1) Male\">(1) Laki-laki</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"(2) Perempuan\" data-en=\"(2) Female\">(2) Perempuan</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<div class=\"q-group-header\"><div class=\"q-group-title q-main-label\"><span class=\"q-num-main\">6</span><span><span data-id=\"Lokasi Usaha Selain di Kawasan Event Gandrung Sewu\" data-en=\"Business location outside the Gandrung Sewu Event area\">Lokasi Usaha <span class=\"q-hl\">Selain</span> di Kawasan Event Gandrung Sewu</span></span></div></div>",
+              "type": 3,
+              "dataKey": "header_lokasi_usaha",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">6.a</span> - <span data-id=\"Provinsi\" data-en=\"Province\">Provinsi</span>",
+              "type": 27,
+              "dataKey": "provinsi_lokasi_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "sourceSelect": [
+                {
+                  "id": "ba704ae5-3290-4fa3-a304-11c424d1eb74",
+                  "version": "1",
+                  "tableName": "master_wilayah_prov_urut_nama",
+                  "value": "kdprov",
+                  "desc": "namaprov",
+                  "fullDesc": "",
+                  "parentCondition": []
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 2,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">6.b</span> - <span data-id=\"Kabupaten/Kota\" data-en=\"Regency / City\">Kabupaten/Kota</span>",
+              "type": 27,
+              "dataKey": "kabupaten_lokasi_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "sourceSelect": [
+                {
+                  "id": "84c8d51e-f1bf-4aac-a7b8-012a34bf2a4b",
+                  "version": "1",
+                  "tableName": "master_wilayah_kab_urut_nama",
+                  "value": "kdprovkab",
+                  "desc": "namakab",
+                  "fullDesc": "",
+                  "parentCondition": [
+                    {
+                      "key": "kdprov",
+                      "value": "provinsi_lokasi_usaha"
+                    }
+                  ]
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 2,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">6.c</span> - <span data-id=\"Kecamatan\" data-en=\"Sub-district\">Kecamatan</span>",
+              "type": 27,
+              "dataKey": "kecamatan_lokasi_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "sourceSelect": [
+                {
+                  "id": "9249af43-5686-47f1-a1b9-8853dd6d7c65",
+                  "version": "1",
+                  "tableName": "master_wilayah_kec_urut_nama",
+                  "value": "kdprovkabkec",
+                  "desc": "namakec",
+                  "fullDesc": "",
+                  "parentCondition": [
+                    {
+                      "key": "kdprov",
+                      "value": "kabupaten_lokasi_usaha"
+                    }
+                  ]
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 2,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">6.d</span> - <span data-id=\"Desa/Kelurahan\" data-en=\"Village / Urban Village\">Desa/Kelurahan</span>",
+              "type": 27,
+              "dataKey": "desa_kelurahan_lokasi_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "sourceSelect": [
+                {
+                  "id": "7c8b2869-90a6-4885-a7a4-7d4f943e4fe5",
+                  "version": "1",
+                  "tableName": "master_wilayah_desa_urut_nama",
+                  "value": "kddesafull",
+                  "desc": "namadesa",
+                  "fullDesc": "",
+                  "parentCondition": [
+                    {
+                      "key": "kdprovkabkec",
+                      "value": "kecamatan_lokasi_usaha"
+                    }
+                  ]
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 2,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">7</span> - <span data-id=\"Jenis Usaha\" data-en=\"Business Type\">Jenis Usaha</span>",
+              "type": 26,
+              "dataKey": "jenis_kegiatan_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "value": "1",
+                  "label": "<span data-id=\"Usaha makanan/minuman\" data-en=\"Food & beverage business\">Usaha makanan/minuman</span>",
+                  "open": false,
+                  "description": ""
+                },
+                {
+                  "value": "2",
+                  "label": "<span data-id=\"Toko souvenier/oleh-oleh\" data-en=\"Souvenir / gift shop\">Toko souvenier/oleh-oleh</span>",
+                  "open": false,
+                  "description": ""
+                },
+                {
+                  "value": "3",
+                  "label": "<span data-id=\"Travel\" data-en=\"Travel & tour services\">Travel</span>",
+                  "open": false,
+                  "description": ""
+                },
+                {
+                  "value": "4",
+                  "label": "<span data-id=\"Jasa Pendukung event (penyewaan sound system, make up, kostum, dll)\" data-en=\"Event support services (sound system rental, makeup, costume, etc.)\">Jasa Pendukung event (penyewaan sound system, make up, kostum, dll)</span>",
+                  "open": false,
+                  "description": ""
+                },
+                {
+                  "value": "5",
+                  "label": "<span data-id=\"Lainnya (sebutkan)\" data-en=\"Other (specify)\">Lainnya (sebutkan)</span>",
+                  "open": false,
+                  "description": ""
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">7.e</span> - <span data-id=\"Lainnya (sebutkan)\" data-en=\"Other (specify)\">Lainnya (sebutkan)</span>",
+              "type": 25,
+              "dataKey": "kegiatan_usaha_lainnya",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableCondition": "let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let tb = getValue('jenis_kegiatan_usaha'); let is5 = (Array.isArray(tb) ? tb[0]?.value : (tb?.value || tb)) == '5'; isM && is5",
+              "componentEnable": [
+                "menerima_manfaat",
+                "jenis_kegiatan_usaha"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let ju = getValue('jenis_kegiatan_usaha'); let val = Array.isArray(ju) ? ju[0]?.value : (ju?.value || ju); if (!isM || String(val) !== '5') { let v = getValue('kegiatan_usaha_lainnya'); return v !== null && v !== undefined && String(v).trim().length > 0; } return false; })()",
+                  "test": "(function(){ let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let ju = getValue('jenis_kegiatan_usaha'); let val = Array.isArray(ju) ? ju[0]?.value : (ju?.value || ju); if (!isM || String(val) !== '5') { let v = getValue('kegiatan_usaha_lainnya'); return v !== null && v !== undefined && String(v).trim().length > 0; } return false; })()",
+                  "message": "R7_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "errorMessage": "R7_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "type": 2,
+                  "componentValidation": "kegiatan_usaha_lainnya,jenis_kegiatan_usaha,menerima_manfaat"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let ju = getValue('jenis_kegiatan_usaha'); let val = Array.isArray(ju) ? ju[0]?.value : (ju?.value || ju); if (!isM || String(val) !== '5') { let v = getValue('kegiatan_usaha_lainnya'); return v !== null && v !== undefined && String(v).trim().length > 0; } return false; })()",
+                  "test": "(function(){ let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let ju = getValue('jenis_kegiatan_usaha'); let val = Array.isArray(ju) ? ju[0]?.value : (ju?.value || ju); if (!isM || String(val) !== '5') { let v = getValue('kegiatan_usaha_lainnya'); return v !== null && v !== undefined && String(v).trim().length > 0; } return false; })()",
+                  "message": "R7_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "errorMessage": "R7_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "type": 2,
+                  "componentValidation": "kegiatan_usaha_lainnya,jenis_kegiatan_usaha,menerima_manfaat"
+                }
+              ]
+            },
+            {
+              "label": "<div class=\"q-group-header\"><div class=\"q-group-title q-main-label\"><span class=\"q-num-main\">8</span><span><span data-id=\"Kegiatan Utama dan Produk Utama Usaha\" data-en=\"Main business activity and main products sold\">Kegiatan Utama dan Produk Utama Usaha</span></span></div></div>",
+              "type": 3,
+              "dataKey": "header_kegiatan_produk",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">8.a</span> - <span data-id=\"Kegiatan Utama (pendapatan terbesar) usaha ini? (Tuliskan selengkapnya)\" data-en=\"Main business activity (generating largest revenue)? (Write in full detail)\">Kegiatan Utama (pendapatan terbesar) usaha ini? (Tuliskan selengkapnya)</span>",
+              "type": 30,
+              "dataKey": "kegiatan_utama_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "hint": "Tuliskan selengkapnya kegiatan utama usaha",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">8.b</span> - <span data-id=\"Produk Utama yang Dijual\" data-en=\"Main Products Sold\">Produk Utama yang Dijual</span>",
+              "type": 25,
+              "dataKey": "produk_utama_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">9</span> - <span data-id=\"Skala Usaha (berdasarkan pendapatan tahun 2025)\" data-en=\"Business Scale (based on 2025 annual revenue)\">Skala Usaha (berdasarkan pendapatan tahun 2025)</span>",
+              "type": 26,
+              "dataKey": "skala_kategori_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "value": "1",
+                  "label": "<span data-id=\"(1) Usaha Mikro (<= 2 Miliar Rupiah)\" data-en=\"(1) Micro enterprise (<= IDR 2 billion)\">(1) Usaha Mikro (<= 2 Miliar Rupiah)</span>",
+                  "open": false,
+                  "description": ""
+                },
+                {
+                  "value": "2",
+                  "label": "<span data-id=\"(2) Usaha Kecil (> 2 s.d. 15 Miliar Rupiah)\" data-en=\"(2) Small enterprise (> IDR 2 billion to IDR 15 billion)\">(2) Usaha Kecil (> 2 s.d. 15 Miliar Rupiah)</span>",
+                  "open": false,
+                  "description": ""
+                },
+                {
+                  "value": "3",
+                  "label": "<span data-id=\"(3) Usaha Menengah (> 15 s.d. 50 Miliar Rupiah)\" data-en=\"(3) Medium enterprise (> IDR 15 billion to IDR 50 billion)\">(3) Usaha Menengah (> 15 s.d. 50 Miliar Rupiah)</span>",
+                  "open": false,
+                  "description": ""
+                },
+                {
+                  "value": "4",
+                  "label": "<span data-id=\"(4) Usaha Besar (> 50 Miliar Rupiah)\" data-en=\"(4) Large enterprise (> IDR 50 billion)\">(4) Usaha Besar (> 50 Miliar Rupiah)</span>",
+                  "open": false,
+                  "description": ""
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.875em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-group-divider {\n  display: block; width: 100%; margin: 1.75rem 0 0.85rem 0; padding: 0.85rem 1.15rem;\n  background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);\n  border: 1px solid #ccfbf1; border-left: 5px solid #0f766e; border-radius: 8px; box-sizing: border-box;\n  box-shadow: 0 2px 4px rgba(15,118,110,0.06); position: relative;\n}\n.q-group-divider .q-group-title {\n  display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.95rem; color: #0f766e; letter-spacing: 0.015em;\n}\n.q-group-divider .q-group-title .q-num {\n  background: #ccfbf1; color: #115e59; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; font-weight: 600;\n}\n.q-group-divider .q-group-desc {\n  font-size: 0.825rem; font-weight: 400; color: #475569; margin-top: 0.35rem; line-height: 1.45;\n}\n</style>",
+              "type": 3,
+              "dataKey": "css_identitas_usaha",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            }
+          ]
+        ]
+      },
+      {
+        "label": "<span data-id=\"BAGIAN 2\" data-en=\"SECTION 2\">BAGIAN 2</span>",
+        "dataKey": "tenaga_kerja",
+        "description": "<span data-id=\"TENAGA KERJA\" data-en=\"WORKFORCE\">TENAGA KERJA</span>",
+        "type": 1,
+        "components": [
+          [
+            {
+              "label": "<div class=\"gandrung-banner\">\n  <div class=\"gandrung-banner-header\">\n    <div class=\"gandrung-banner-badge\">II</div>\n    <div class=\"gandrung-banner-info\">\n      <div class=\"gandrung-banner-sub\"><span data-id=\"TENAGA KERJA\" data-en=\"WORKFORCE\">TENAGA KERJA</span></div>\n      <div class=\"gandrung-banner-title\"><span data-id=\"SECTION II: TENAGA KERJA\" data-en=\"SECTION II: WORKFORCE\">SECTION II: TENAGA KERJA</span></div>\n    </div>\n  </div>\n\n  <svg viewBox=\"0 0 800 155\" preserveAspectRatio=\"none\" class=\"gandrung-banner-satin\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"satinMain\" x1=\"0\" y1=\"0\" x2=\"0.2\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb19a\"/>\n        <stop offset=\".12\" stop-color=\"#ff6657\"/>\n        <stop offset=\".25\" stop-color=\"#ef2835\"/>\n        <stop offset=\".43\" stop-color=\"#a90822\"/>\n        <stop offset=\".57\" stop-color=\"#d9162d\"/>\n        <stop offset=\".72\" stop-color=\"#790817\"/>\n        <stop offset=\".87\" stop-color=\"#c91c2c\"/>\n        <stop offset=\"1\" stop-color=\"#ff8170\"/>\n      </linearGradient>\n\n      <linearGradient id=\"satinFold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n        <stop offset=\"0\" stop-color=\"#680617\"/>\n        <stop offset=\".16\" stop-color=\"#d51a2b\"/>\n        <stop offset=\".25\" stop-color=\"#ff9b82\"/>\n        <stop offset=\".32\" stop-color=\"#ef2936\"/>\n        <stop offset=\".52\" stop-color=\"#a30920\"/>\n        <stop offset=\".7\" stop-color=\"#f63a3c\"/>\n        <stop offset=\".86\" stop-color=\"#b00b22\"/>\n        <stop offset=\"1\" stop-color=\"#ff8872\"/>\n      </linearGradient>\n\n      <linearGradient id=\"satinEdge\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb9a1\"/>\n        <stop offset=\".35\" stop-color=\"#ff5a50\"/>\n        <stop offset=\"1\" stop-color=\"#8e071b\"/>\n      </linearGradient>\n\n      <filter id=\"clothShadow\" x=\"-20%\" y=\"-40%\" width=\"140%\" height=\"200%\">\n        <feGaussianBlur stdDeviation=\"4\"/>\n      </filter>\n\n      <filter id=\"clothTexture\">\n        <feTurbulence type=\"fractalNoise\" baseFrequency=\".035 .22\" numOctaves=\"2\" seed=\"8\" result=\"noise\"/>\n        <feColorMatrix in=\"noise\" type=\"saturate\" values=\"0\" result=\"mono\"/>\n        <feComponentTransfer>\n          <feFuncA type=\"table\" tableValues=\"0 .13\"/>\n        </feComponentTransfer>\n      </filter>\n    </defs>\n\n    <path d=\"M-40 27 C85 100 166 -7 294 38 S526 121 840 17 L840 65 C570 153 437 95 293 88 S91 141 -40 82 Z\" fill=\"#36030d\" opacity=\".55\" filter=\"url(#clothShadow)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 43 C566 125 432 69 290 70 S91 117 -40 58 Z\" fill=\"url(#satinMain)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 12 C568 106 439 52 290 48 S88 91 -40 39 Z\" fill=\"url(#satinFold)\" opacity=\".8\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0\" fill=\"none\" stroke=\"#ffc0a5\" stroke-width=\"3.5\" opacity=\".9\"/>\n    <path d=\"M-30 36 C76 90 164 14 278 46 S514 111 830 24\" fill=\"none\" stroke=\"#670719\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".5\"/>\n    <path d=\"M-30 30 C76 82 164 5 278 38 S514 103 830 15\" fill=\"none\" stroke=\"#ff8c77\" stroke-width=\"2\" opacity=\".85\"/>\n    <path d=\"M-40 58 C91 117 164 42 290 70 S566 125 840 43 L840 64 C573 151 433 105 292 94 S87 139 -40 82 Z\" fill=\"#9f0a20\"/>\n    <path d=\"M-40 82 C87 139 164 66 292 94 S573 151 840 64\" fill=\"none\" stroke=\"url(#satinEdge)\" stroke-width=\"4\"/>\n    <rect x=\"0\" y=\"0\" width=\"800\" height=\"155\" filter=\"url(#clothTexture)\" opacity=\".2\" pointer-events=\"none\"/>\n    <path d=\"M655 57 C681 68 701 82 713 105 L739 92 C722 73 701 57 682 45 Z\" fill=\"#bf1228\"/>\n    <path d=\"M655 57 C681 68 701 82 713 105\" fill=\"none\" stroke=\"#ffad91\" stroke-width=\"2\"/>\n    <path d=\"M682 45 C701 57 722 73 739 92\" fill=\"none\" stroke=\"#74091b\" stroke-width=\"2\"/>\n  </svg>\n\n  <div class=\"gandrung-banner-gold\"></div>\n</div>",
+              "type": 3,
+              "dataKey": "header_tenaga_kerja",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<div class=\"q-group-header\"><div class=\"q-group-title q-main-label\"><span class=\"q-num-main\">10</span><span><span data-id=\"Jumlah tenaga kerja pada saat event Gandrung Sewu:\" data-en=\"Number of workers during the Gandrung Sewu Event:\">Jumlah tenaga kerja pada saat event Gandrung Sewu:</span></span></div></div>",
+              "type": 3,
+              "dataKey": "header_pekerja_event",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<div class=\"q-subgroup-header\"><div class=\"q-subgroup-title\"><span class=\"q-num\">10.a</span><span data-id=\"Tenaga kerja tetap (termasuk pemilik yang terlibat aktif mengelola usaha)\" data-en=\"Permanent workers (including the owner if actively involved in managing the business)\">Tenaga kerja <span class=\"q-hl\">tetap</span> (termasuk pemilik yang terlibat aktif mengelola usaha)</span></div></div>",
+              "type": 3,
+              "dataKey": "header_pekerja_tetap",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">10.a.1</span> - <span data-id=\"Dari Banyuwangi\" data-en=\"In Banyuwangi\">Dari Banyuwangi</span>",
+              "type": 28,
+              "dataKey": "pekerja_tetap_banyuwangi",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": 0,
+                  "max": 1000
+                }
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_tetap_banyuwangi')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_tetap_banyuwangi')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_tetap_banyuwangi"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_tetap_banyuwangi')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_tetap_banyuwangi')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_tetap_banyuwangi"
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">10.a.2</span> - <span data-id=\"Jawa Timur (Selain Banyuwangi)\" data-en=\"East Java (Outside Banyuwangi)\">Jawa Timur (Selain Banyuwangi)</span>",
+              "type": 28,
+              "dataKey": "pekerja_tetap_jatim",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": 0,
+                  "max": 1000
+                }
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_tetap_jatim')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_tetap_jatim')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_tetap_jatim"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_tetap_jatim')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_tetap_jatim')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_tetap_jatim"
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">10.a.3</span> - <span data-id=\"Di Luar Jawa Timur\" data-en=\"Outside East Java\">Di Luar Jawa Timur</span>",
+              "type": 28,
+              "dataKey": "pekerja_tetap_luar_jatim",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": 0,
+                  "max": 1000
+                }
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_tetap_luar_jatim')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_tetap_luar_jatim')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_tetap_luar_jatim"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_tetap_luar_jatim')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_tetap_luar_jatim')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_tetap_luar_jatim"
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<div class=\"q-subgroup-header\"><div class=\"q-subgroup-title\"><span class=\"q-num\">10.b</span><span data-id=\"Tenaga kerja tidak tetap / harian\" data-en=\"Temporary / daily workers\">Tenaga kerja <span class=\"q-hl\">tidak tetap / harian</span></span></div></div>",
+              "type": 3,
+              "dataKey": "header_pekerja_harian",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">10.b.1</span> - <span data-id=\"Dari Banyuwangi\" data-en=\"In Banyuwangi\">Dari Banyuwangi</span>",
+              "type": 28,
+              "dataKey": "pekerja_harian_banyuwangi",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": 0,
+                  "max": 1000
+                }
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_harian_banyuwangi')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_harian_banyuwangi')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_harian_banyuwangi"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_harian_banyuwangi')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_harian_banyuwangi')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_harian_banyuwangi"
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">10.b.2</span> - <span data-id=\"Jawa Timur (Selain Banyuwangi)\" data-en=\"East Java (Outside Banyuwangi)\">Jawa Timur (Selain Banyuwangi)</span>",
+              "type": 28,
+              "dataKey": "pekerja_harian_jatim",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": 0,
+                  "max": 1000
+                }
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_harian_jatim')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_harian_jatim')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_harian_jatim"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_harian_jatim')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_harian_jatim')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_harian_jatim"
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">10.b.3</span> - <span data-id=\"Di Luar Jawa Timur\" data-en=\"Outside East Java\">Di Luar Jawa Timur</span>",
+              "type": 28,
+              "dataKey": "pekerja_harian_luar_jatim",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": 0,
+                  "max": 1000
+                }
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_harian_luar_jatim')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_harian_luar_jatim')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_harian_luar_jatim"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let v = Number(getValue('pekerja_harian_luar_jatim')) || 0; return v > 100; })()",
+                  "test": "(function(){ let v = Number(getValue('pekerja_harian_luar_jatim')) || 0; return v > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "pekerja_harian_luar_jatim"
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">11</span> - <span data-id=\"Apakah menambah tenaga kerja untuk memenuhi permintaan yang berkaitan dengan Event Gandrung Sewu?\" data-en=\"Did you hire additional workers to meet demand related to the Gandrung Sewu Event?\">Apakah menambah tenaga kerja untuk memenuhi permintaan yang berkaitan dengan Event Gandrung Sewu?</span>",
+              "type": 26,
+              "dataKey": "penambahan_tenaga_kerja",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "<span data-id=\"(1) Ya\" data-en=\"(1) Yes\">(1) Ya</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"(2) Tidak\" data-en=\"(2) No\">(2) Tidak</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">12</span> - <span data-id=\"Berapa jumlah tambahan pekerja untuk event Gandrung Sewu? (orang)\" data-en=\"How many additional workers were hired for the Gandrung Sewu Event? (people)\">Berapa jumlah tambahan pekerja untuk event Gandrung Sewu? (orang)</span>",
+              "type": 28,
+              "dataKey": "jumlah_tambahan_pekerja",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": 0,
+                  "max": 1000
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let tb = getValue('penambahan_tenaga_kerja'); let is1 = (Array.isArray(tb) ? tb[0]?.value : (tb?.value || tb)) == '1'; isM && is1",
+              "componentEnable": [
+                "menerima_manfaat",
+                "penambahan_tenaga_kerja"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) < 1; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) < 1; })()",
+                  "message": "Jumlah tambahan pekerja minimal 1 orang",
+                  "errorMessage": "Jumlah tambahan pekerja minimal 1 orang",
+                  "type": 2,
+                  "componentValidation": "jumlah_tambahan_pekerja,penambahan_tenaga_kerja"
+                },
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) > 100; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar tambahan pekerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar tambahan pekerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "jumlah_tambahan_pekerja,penambahan_tenaga_kerja"
+                },
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('jumlah_tambahan_pekerja'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('jumlah_tambahan_pekerja'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "message": "R11 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "errorMessage": "R11 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "type": 2,
+                  "componentValidation": "jumlah_tambahan_pekerja,penambahan_tenaga_kerja"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) < 1; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) < 1; })()",
+                  "message": "Jumlah tambahan pekerja minimal 1 orang",
+                  "errorMessage": "Jumlah tambahan pekerja minimal 1 orang",
+                  "type": 2,
+                  "componentValidation": "jumlah_tambahan_pekerja,penambahan_tenaga_kerja"
+                },
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) > 100; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) > 100; })()",
+                  "message": "Cek kembali isian. Apakah benar tambahan pekerja lebih dari 100 orang?",
+                  "errorMessage": "Cek kembali isian. Apakah benar tambahan pekerja lebih dari 100 orang?",
+                  "type": 1,
+                  "componentValidation": "jumlah_tambahan_pekerja,penambahan_tenaga_kerja"
+                },
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('jumlah_tambahan_pekerja'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('jumlah_tambahan_pekerja'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "message": "R11 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "errorMessage": "R11 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "type": 2,
+                  "componentValidation": "jumlah_tambahan_pekerja,penambahan_tenaga_kerja"
+                }
+              ]
+            },
+            {
+              "label": "<div class=\"q-group-header\"><div class=\"q-group-title q-main-label\"><span class=\"q-num-main\">13</span><span><span data-id=\"Jumlah tenaga kerja tambahan berdasarkan asal tempat tinggal (orang)\" data-en=\"Number of additional workers by place of residence (people)\">Jumlah tenaga kerja tambahan berdasarkan asal tempat tinggal (orang)</span></span></div><div class=\"q-group-desc\"></div></div>",
+              "type": 3,
+              "dataKey": "header_tambahan_pekerja",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableCondition": "let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let tb = getValue('penambahan_tenaga_kerja'); let is1 = (Array.isArray(tb) ? tb[0]?.value : (tb?.value || tb)) == '1'; isM && is1",
+              "componentEnable": [
+                "menerima_manfaat",
+                "penambahan_tenaga_kerja"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">13.a</span> - <span data-id=\"Banyuwangi\" data-en=\"Banyuwangi\">Banyuwangi</span>",
+              "type": 28,
+              "dataKey": "tambahan_pekerja_banyuwangi",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": 0,
+                  "max": 1000
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let tb = getValue('penambahan_tenaga_kerja'); let is1 = (Array.isArray(tb) ? tb[0]?.value : (tb?.value || tb)) == '1'; isM && is1",
+              "componentEnable": [
+                "menerima_manfaat",
+                "penambahan_tenaga_kerja"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_banyuwangi'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_banyuwangi'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "message": "R12a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "errorMessage": "R12a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "type": 2,
+                  "componentValidation": "tambahan_pekerja_banyuwangi,penambahan_tenaga_kerja"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_banyuwangi'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_banyuwangi'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "message": "R12a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "errorMessage": "R12a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "type": 2,
+                  "componentValidation": "tambahan_pekerja_banyuwangi,penambahan_tenaga_kerja"
+                }
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">13.b</span> - <span data-id=\"Jawa Timur (Selain Banyuwangi)\" data-en=\"East Java (Outside Banyuwangi)\">Jawa Timur (Selain Banyuwangi)</span>",
+              "type": 28,
+              "dataKey": "tambahan_pekerja_jatim",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": 0,
+                  "max": 1000
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let tb = getValue('penambahan_tenaga_kerja'); let is1 = (Array.isArray(tb) ? tb[0]?.value : (tb?.value || tb)) == '1'; isM && is1",
+              "componentEnable": [
+                "menerima_manfaat",
+                "penambahan_tenaga_kerja"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "message": "R12b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "errorMessage": "R12b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "type": 2,
+                  "componentValidation": "tambahan_pekerja_jatim,penambahan_tenaga_kerja"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "message": "R12b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "errorMessage": "R12b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "type": 2,
+                  "componentValidation": "tambahan_pekerja_jatim,penambahan_tenaga_kerja"
+                }
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">13.c</span> - <span data-id=\"Di Luar Jawa Timur\" data-en=\"Outside East Java\">Di Luar Jawa Timur</span>",
+              "type": 28,
+              "dataKey": "tambahan_pekerja_luar_jatim",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": 0,
+                  "max": 1000
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let tb = getValue('penambahan_tenaga_kerja'); let is1 = (Array.isArray(tb) ? tb[0]?.value : (tb?.value || tb)) == '1'; isM && is1",
+              "componentEnable": [
+                "menerima_manfaat",
+                "penambahan_tenaga_kerja"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_luar_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_luar_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "message": "R12c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "errorMessage": "R12c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "type": 2,
+                  "componentValidation": "tambahan_pekerja_luar_jatim,penambahan_tenaga_kerja"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_luar_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_luar_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+                  "message": "R12c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "errorMessage": "R12c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+                  "type": 2,
+                  "componentValidation": "tambahan_pekerja_luar_jatim,penambahan_tenaga_kerja"
+                }
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">13.d</span> - <span data-id=\"TOTAL (otomatis terisi)\" data-en=\"TOTAL (auto-calculated)\">TOTAL (otomatis terisi)</span>",
+              "type": 4,
+              "dataKey": "total_tambahan_pekerja",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "expression": "(Number(getValue('tambahan_pekerja_banyuwangi')) || 0) + (Number(getValue('tambahan_pekerja_jatim')) || 0) + (Number(getValue('tambahan_pekerja_luar_jatim')) || 0)",
+              "componentVar": [
+                "tambahan_pekerja_banyuwangi",
+                "tambahan_pekerja_jatim",
+                "tambahan_pekerja_luar_jatim"
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let tb = getValue('penambahan_tenaga_kerja'); let is1 = (Array.isArray(tb) ? tb[0]?.value : (tb?.value || tb)) == '1'; isM && is1",
+              "componentEnable": [
+                "menerima_manfaat",
+                "penambahan_tenaga_kerja"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let r11 = Number(getValue('jumlah_tambahan_pekerja')) || 0; let n1 = Number(getValue('tambahan_pekerja_banyuwangi')) || 0; let n2 = Number(getValue('tambahan_pekerja_jatim')) || 0; let n3 = Number(getValue('tambahan_pekerja_luar_jatim')) || 0; let total = n1 + n2 + n3; return total !== r11; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let r11 = Number(getValue('jumlah_tambahan_pekerja')) || 0; let n1 = Number(getValue('tambahan_pekerja_banyuwangi')) || 0; let n2 = Number(getValue('tambahan_pekerja_jatim')) || 0; let n3 = Number(getValue('tambahan_pekerja_luar_jatim')) || 0; let total = n1 + n2 + n3; return total !== r11; })()",
+                  "message": "Total tenaga kerja tambahan berdasarkan asal (R12d) harus sama dengan jumlah tambahan pekerja pada R11",
+                  "errorMessage": "Total tenaga kerja tambahan berdasarkan asal (R12d) harus sama dengan jumlah tambahan pekerja pada R11",
+                  "type": 2,
+                  "componentValidation": "total_tambahan_pekerja,jumlah_tambahan_pekerja,tambahan_pekerja_banyuwangi,tambahan_pekerja_jatim,tambahan_pekerja_luar_jatim,penambahan_tenaga_kerja"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let r11 = Number(getValue('jumlah_tambahan_pekerja')) || 0; let n1 = Number(getValue('tambahan_pekerja_banyuwangi')) || 0; let n2 = Number(getValue('tambahan_pekerja_jatim')) || 0; let n3 = Number(getValue('tambahan_pekerja_luar_jatim')) || 0; let total = n1 + n2 + n3; return total !== r11; })()",
+                  "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let r11 = Number(getValue('jumlah_tambahan_pekerja')) || 0; let n1 = Number(getValue('tambahan_pekerja_banyuwangi')) || 0; let n2 = Number(getValue('tambahan_pekerja_jatim')) || 0; let n3 = Number(getValue('tambahan_pekerja_luar_jatim')) || 0; let total = n1 + n2 + n3; return total !== r11; })()",
+                  "message": "Total tenaga kerja tambahan berdasarkan asal (R12d) harus sama dengan jumlah tambahan pekerja pada R11",
+                  "errorMessage": "Total tenaga kerja tambahan berdasarkan asal (R12d) harus sama dengan jumlah tambahan pekerja pada R11",
+                  "type": 2,
+                  "componentValidation": "total_tambahan_pekerja,jumlah_tambahan_pekerja,tambahan_pekerja_banyuwangi,tambahan_pekerja_jatim,tambahan_pekerja_luar_jatim,penambahan_tenaga_kerja"
+                }
+              ],
+              "render": true,
+              "renderType": 1
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.875em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-group-divider {\n  display: block; width: 100%; margin: 1.75rem 0 0.85rem 0; padding: 0.85rem 1.15rem;\n  background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);\n  border: 1px solid #ccfbf1; border-left: 5px solid #0f766e; border-radius: 8px; box-sizing: border-box;\n  box-shadow: 0 2px 4px rgba(15,118,110,0.06); position: relative;\n}\n.q-group-divider .q-group-title {\n  display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.95rem; color: #0f766e; letter-spacing: 0.015em;\n}\n.q-group-divider .q-group-title .q-num {\n  background: #ccfbf1; color: #115e59; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; font-weight: 600;\n}\n.q-group-divider .q-group-desc {\n  font-size: 0.825rem; font-weight: 400; color: #475569; margin-top: 0.35rem; line-height: 1.45;\n}\n</style>",
+              "type": 3,
+              "dataKey": "css_tenaga_kerja",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            }
+          ]
+        ],
+        "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+        "componentEnable": [
+          "menerima_manfaat"
+        ]
+      },
+      {
+        "label": "<span data-id=\"BAGIAN 3\" data-en=\"SECTION 3\">BAGIAN 3</span>",
+        "dataKey": "input_output",
+        "description": "<span data-id=\"INPUT PRODUKSI & NILAI OUTPUT\" data-en=\"PRODUCTION INPUTS & OUTPUT VALUE\">INPUT PRODUKSI & NILAI OUTPUT</span>",
+        "type": 1,
+        "components": [
+          [
+            {
+              "label": "<div class=\"gandrung-banner\">\n  <div class=\"gandrung-banner-header\">\n    <div class=\"gandrung-banner-badge\">III</div>\n    <div class=\"gandrung-banner-info\">\n      <div class=\"gandrung-banner-sub\"><span data-id=\"INPUT PRODUKSI & NILAI OUTPUT\" data-en=\"PRODUCTION INPUTS & OUTPUT VALUE\">INPUT PRODUKSI & NILAI OUTPUT</span></div>\n      <div class=\"gandrung-banner-title\"><span data-id=\"SECTION III: INPUT PRODUKSI/PENGELUARAN DAN NILAI OUTPUT/PENDAPATAN\" data-en=\"SECTION III: PRODUCTION INPUTS/EXPENDITURES AND OUTPUT VALUE/REVENUE\">SECTION III: INPUT PRODUKSI/PENGELUARAN DAN NILAI OUTPUT/PENDAPATAN</span></div>\n    </div>\n  </div>\n\n  <svg viewBox=\"0 0 800 155\" preserveAspectRatio=\"none\" class=\"gandrung-banner-satin\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"satinMain\" x1=\"0\" y1=\"0\" x2=\"0.2\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb19a\"/>\n        <stop offset=\".12\" stop-color=\"#ff6657\"/>\n        <stop offset=\".25\" stop-color=\"#ef2835\"/>\n        <stop offset=\".43\" stop-color=\"#a90822\"/>\n        <stop offset=\".57\" stop-color=\"#d9162d\"/>\n        <stop offset=\".72\" stop-color=\"#790817\"/>\n        <stop offset=\".87\" stop-color=\"#c91c2c\"/>\n        <stop offset=\"1\" stop-color=\"#ff8170\"/>\n      </linearGradient>\n\n      <linearGradient id=\"satinFold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n        <stop offset=\"0\" stop-color=\"#680617\"/>\n        <stop offset=\".16\" stop-color=\"#d51a2b\"/>\n        <stop offset=\".25\" stop-color=\"#ff9b82\"/>\n        <stop offset=\".32\" stop-color=\"#ef2936\"/>\n        <stop offset=\".52\" stop-color=\"#a30920\"/>\n        <stop offset=\".7\" stop-color=\"#f63a3c\"/>\n        <stop offset=\".86\" stop-color=\"#b00b22\"/>\n        <stop offset=\"1\" stop-color=\"#ff8872\"/>\n      </linearGradient>\n\n      <linearGradient id=\"satinEdge\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb9a1\"/>\n        <stop offset=\".35\" stop-color=\"#ff5a50\"/>\n        <stop offset=\"1\" stop-color=\"#8e071b\"/>\n      </linearGradient>\n\n      <filter id=\"clothShadow\" x=\"-20%\" y=\"-40%\" width=\"140%\" height=\"200%\">\n        <feGaussianBlur stdDeviation=\"4\"/>\n      </filter>\n\n      <filter id=\"clothTexture\">\n        <feTurbulence type=\"fractalNoise\" baseFrequency=\".035 .22\" numOctaves=\"2\" seed=\"8\" result=\"noise\"/>\n        <feColorMatrix in=\"noise\" type=\"saturate\" values=\"0\" result=\"mono\"/>\n        <feComponentTransfer>\n          <feFuncA type=\"table\" tableValues=\"0 .13\"/>\n        </feComponentTransfer>\n      </filter>\n    </defs>\n\n    <path d=\"M-40 27 C85 100 166 -7 294 38 S526 121 840 17 L840 65 C570 153 437 95 293 88 S91 141 -40 82 Z\" fill=\"#36030d\" opacity=\".55\" filter=\"url(#clothShadow)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 43 C566 125 432 69 290 70 S91 117 -40 58 Z\" fill=\"url(#satinMain)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 12 C568 106 439 52 290 48 S88 91 -40 39 Z\" fill=\"url(#satinFold)\" opacity=\".8\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0\" fill=\"none\" stroke=\"#ffc0a5\" stroke-width=\"3.5\" opacity=\".9\"/>\n    <path d=\"M-30 36 C76 90 164 14 278 46 S514 111 830 24\" fill=\"none\" stroke=\"#670719\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".5\"/>\n    <path d=\"M-30 30 C76 82 164 5 278 38 S514 103 830 15\" fill=\"none\" stroke=\"#ff8c77\" stroke-width=\"2\" opacity=\".85\"/>\n    <path d=\"M-40 58 C91 117 164 42 290 70 S566 125 840 43 L840 64 C573 151 433 105 292 94 S87 139 -40 82 Z\" fill=\"#9f0a20\"/>\n    <path d=\"M-40 82 C87 139 164 66 292 94 S573 151 840 64\" fill=\"none\" stroke=\"url(#satinEdge)\" stroke-width=\"4\"/>\n    <rect x=\"0\" y=\"0\" width=\"800\" height=\"155\" filter=\"url(#clothTexture)\" opacity=\".2\" pointer-events=\"none\"/>\n    <path d=\"M655 57 C681 68 701 82 713 105 L739 92 C722 73 701 57 682 45 Z\" fill=\"#bf1228\"/>\n    <path d=\"M655 57 C681 68 701 82 713 105\" fill=\"none\" stroke=\"#ffad91\" stroke-width=\"2\"/>\n    <path d=\"M682 45 C701 57 722 73 739 92\" fill=\"none\" stroke=\"#74091b\" stroke-width=\"2\"/>\n  </svg>\n\n  <div class=\"gandrung-banner-gold\"></div>\n</div>\n",
+              "type": 3,
+              "dataKey": "header_input_output",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<div class=\"q-group-header\"><div class=\"q-group-title q-main-label\"><span class=\"q-num-main\">14</span><span><span data-id=\"Bentuk peningkatan kapasitas:\" data-en=\"Forms of capacity increase:\">Bentuk peningkatan kapasitas:</span></span></div></div>",
+              "type": 3,
+              "dataKey": "peningkatan_kapasitas_header",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">14.a</span> - <span data-id=\"Menambah jam operasional\" data-en=\"Increase operating hours\">Menambah jam operasional</span>",
+              "type": 26,
+              "dataKey": "peningkatan_kapasitas_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "<span data-id=\"(1) Ya\" data-en=\"(1) Yes\">(1) Ya</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"(2) Tidak\" data-en=\"(2) No\">(2) Tidak</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">14.b</span> - <span data-id=\"Menambah jumlah produksi\" data-en=\"Increase production volume\">Menambah jumlah produksi</span>",
+              "type": 26,
+              "dataKey": "kapasitas_tambah_produksi",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "<span data-id=\"(1) Ya\" data-en=\"(1) Yes\">(1) Ya</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"(2) Tidak\" data-en=\"(2) No\">(2) Tidak</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">14.c</span> - <span data-id=\"Menambah stok\" data-en=\"Increase stock / inventory\">Menambah stok</span>",
+              "type": 26,
+              "dataKey": "kapasitas_tambah_stok",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "<span data-id=\"(1) Ya\" data-en=\"(1) Yes\">(1) Ya</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"(2) Tidak\" data-en=\"(2) No\">(2) Tidak</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">14.d</span> - <span data-id=\"Menambah tempat/lokasi produksi\" data-en=\"Add / expand production location or business space\">Menambah tempat/lokasi produksi</span>",
+              "type": 26,
+              "dataKey": "kapasitas_tambah_tempat",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "<span data-id=\"(1) Ya\" data-en=\"(1) Yes\">(1) Ya</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"(2) Tidak\" data-en=\"(2) No\">(2) Tidak</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">14.e</span> - <span data-id=\"Menambah peralatan\" data-en=\"Add equipment\">Menambah peralatan</span>",
+              "type": 26,
+              "dataKey": "kapasitas_tambah_peralatan",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "<span data-id=\"(1) Ya\" data-en=\"(1) Yes\">(1) Ya</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"(2) Tidak\" data-en=\"(2) No\">(2) Tidak</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">14.f</span> - <span data-id=\"Menambah kendaraan\" data-en=\"Add vehicles\">Menambah kendaraan</span>",
+              "type": 26,
+              "dataKey": "kapasitas_tambah_kendaraan",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "<span data-id=\"(1) Ya\" data-en=\"(1) Yes\">(1) Ya</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"(2) Tidak\" data-en=\"(2) No\">(2) Tidak</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">14.g</span> - <span data-id=\"Lainnya (sebutkan)\" data-en=\"Other (specify)\">Lainnya (sebutkan)</span>",
+              "type": 25,
+              "dataKey": "kapasitas_tambah_lainnya",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<div class=\"q-group-header\"><div class=\"q-group-title q-main-label\"><span class=\"q-num-main\">15</span><span><span data-id=\"Pengeluaran Terkait Event Gandrung Sewu (rupiah)\" data-en=\"Total expenditures related to the Gandrung Sewu Event (IDR)\">Pengeluaran Terkait Event Gandrung Sewu (rupiah)</span></span></div></div>",
+              "type": 3,
+              "dataKey": "header_pengeluaran_usaha",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">15.a</span> - <span data-id=\"Upah/gaji\" data-en=\"Wages / salaries\">Upah/gaji</span>",
+              "type": 20,
+              "dataKey": "biaya_upah_pekerja",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": "0",
+                  "max": "10000000000"
+                }
+              ],
+              "currency": "IDR",
+              "separatorFormat": "id-ID",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">15.b</span> - <span data-id=\"Biaya operasional (air, listrik, pulsa, internet, pemeliharaan, biaya angkutan, sewa peralatan, promosi, kebersihan, pendaftaran, dll)\" data-en=\"Operating expenses (water, electricity, phone credit, internet, maintenance, transport, equipment rental, promotion, cleaning, registration, etc.)\">Biaya operasional (air, listrik, pulsa, internet, pemeliharaan, biaya angkutan, sewa peralatan, promosi, kebersihan, pendaftaran, dll)</span>",
+              "type": 20,
+              "dataKey": "biaya_operasional_usaha",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": "0",
+                  "max": "10000000000"
+                }
+              ],
+              "currency": "IDR",
+              "separatorFormat": "id-ID",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<div class=\"q-subgroup-header\"><div class=\"q-subgroup-title\"><span class=\"q-num\">15.c</span><span data-id=\"Biaya produksi (bahan baku, dll)\" data-en=\"Production costs (raw materials, etc.)\">Biaya produksi (<span class=\"q-hl\">bahan baku</span>, dll)</span></div></div>",
+              "type": 3,
+              "dataKey": "header_biaya_produksi",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">15.c.1</span> - <span data-id=\"Dari Banyuwangi\" data-en=\"From Banyuwangi\">Dari Banyuwangi</span>",
+              "type": 20,
+              "dataKey": "biaya_produksi_banyuwangi",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": "0",
+                  "max": "10000000000"
+                }
+              ],
+              "currency": "IDR",
+              "separatorFormat": "id-ID",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">15.c.2</span> - <span data-id=\"Jawa Timur (Selain Banyuwangi)\" data-en=\"East Java (Outside Banyuwangi)\">Jawa Timur (Selain Banyuwangi)</span>",
+              "type": 20,
+              "dataKey": "biaya_produksi_jatim",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": "0",
+                  "max": "10000000000"
+                }
+              ],
+              "currency": "IDR",
+              "separatorFormat": "id-ID",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">15.c.3</span> - <span data-id=\"Di Luar Jawa Timur\" data-en=\"Outside East Java\">Di Luar Jawa Timur</span>",
+              "type": 20,
+              "dataKey": "biaya_produksi_luar_jatim",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": "0",
+                  "max": "10000000000"
+                }
+              ],
+              "currency": "IDR",
+              "separatorFormat": "id-ID",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<div class=\"q-subgroup-header\"><div class=\"q-subgroup-title\"><span class=\"q-num\">15.d</span><span data-id=\"Biaya pembelian barang yang dijual kembali (khusus usaha perdagangan)\" data-en=\"Cost of goods purchased for resale (for trading businesses)\">Biaya pembelian barang yang dijual kembali (<span class=\"q-hl\">khusus usaha perdagangan</span>)</span></div></div>",
+              "type": 3,
+              "dataKey": "header_pembelian_barang",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">15.d.1</span> - <span data-id=\"Dari Banyuwangi\" data-en=\"From Banyuwangi\">Dari Banyuwangi</span>",
+              "type": 20,
+              "dataKey": "pembelian_barang_banyuwangi",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": "0",
+                  "max": "10000000000"
+                }
+              ],
+              "currency": "IDR",
+              "separatorFormat": "id-ID",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">15.d.2</span> - <span data-id=\"Jawa Timur (Selain Banyuwangi)\" data-en=\"East Java (Outside Banyuwangi)\">Jawa Timur (Selain Banyuwangi)</span>",
+              "type": 20,
+              "dataKey": "pembelian_barang_jatim",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": "0",
+                  "max": "10000000000"
+                }
+              ],
+              "currency": "IDR",
+              "separatorFormat": "id-ID",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">15.d.3</span> - <span data-id=\"Di Luar Jawa Timur\" data-en=\"Outside East Java\">Di Luar Jawa Timur</span>",
+              "type": 20,
+              "dataKey": "pembelian_barang_luar_jatim",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": "0",
+                  "max": "10000000000"
+                }
+              ],
+              "currency": "IDR",
+              "separatorFormat": "id-ID",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">15.e</span> - <span data-id=\"TOTAL Pengeluaran (otomatis terisi)\" data-en=\"TOTAL Expenditures (auto-calculated)\">TOTAL Pengeluaran (otomatis terisi)</span>",
+              "type": 4,
+              "dataKey": "total_pengeluaran_usaha",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "expression": "'Rp ' + (['biaya_upah_pekerja','biaya_operasional_usaha','biaya_produksi_banyuwangi','biaya_produksi_jatim','biaya_produksi_luar_jatim','pembelian_barang_banyuwangi','pembelian_barang_jatim','pembelian_barang_luar_jatim'].reduce((acc, k) => acc + (Number(String(getValue(k)||0).replace(/[^0-9-]/g, '')) || 0), 0)).toLocaleString('id-ID')",
+              "componentVar": [
+                "biaya_upah_pekerja",
+                "biaya_operasional_usaha",
+                "biaya_produksi_banyuwangi",
+                "biaya_produksi_jatim",
+                "biaya_produksi_luar_jatim",
+                "pembelian_barang_banyuwangi",
+                "pembelian_barang_jatim",
+                "pembelian_barang_luar_jatim"
+              ],
+              "render": true,
+              "renderType": 1,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (exp > 0 && rev > 0 && exp > rev); })()",
+                  "test": "(function(){ let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (exp > 0 && rev > 0 && exp > rev); })()",
+                  "message": "Cek kembali isian. Total pengeluaran lebih besar dari total nilai produksi/penjualan/pendapatan",
+                  "errorMessage": "Cek kembali isian. Total pengeluaran lebih besar dari total nilai produksi/penjualan/pendapatan",
+                  "type": 1,
+                  "componentValidation": "total_pengeluaran_usaha,total_pendapatan_usaha"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (exp > 0 && rev > 0 && exp > rev); })()",
+                  "test": "(function(){ let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (exp > 0 && rev > 0 && exp > rev); })()",
+                  "message": "Cek kembali isian. Total pengeluaran lebih besar dari total nilai produksi/penjualan/pendapatan",
+                  "errorMessage": "Cek kembali isian. Total pengeluaran lebih besar dari total nilai produksi/penjualan/pendapatan",
+                  "type": 1,
+                  "componentValidation": "total_pengeluaran_usaha,total_pendapatan_usaha"
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<div class=\"q-group-header\"><div class=\"q-group-title q-main-label\"><span class=\"q-num-main\">16</span><span><span data-id=\"Total Nilai produksi / penjualan / pendapatan Terkait Event Gandrung Sewu (rupiah)\" data-en=\"Total value of production / sales / revenue related to the Gandrung Sewu Event (IDR)\">Total Nilai produksi / penjualan / pendapatan Terkait Event Gandrung Sewu (rupiah)</span></span></div></div>",
+              "type": 3,
+              "dataKey": "header_pendapatan_usaha",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">16.a</span> - <span data-id=\"Nilai produksi/penjualan/pendapatan barang dan jasa\" data-en=\"Production/sales/revenue value of goods and services\">Nilai produksi/penjualan/pendapatan barang dan jasa</span>",
+              "type": 20,
+              "dataKey": "pendapatan_penjualan_utama",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": "0",
+                  "max": "10000000000"
+                }
+              ],
+              "currency": "IDR",
+              "separatorFormat": "id-ID",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">16.b</span> - <span data-id=\"Pendapatan lainnya yang dihasilkan\" data-en=\"Other income generated\">Pendapatan lainnya yang dihasilkan</span>",
+              "type": 20,
+              "dataKey": "pendapatan_usaha_lainnya",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "rangeInput": [
+                {
+                  "min": "0",
+                  "max": "10000000000"
+                }
+              ],
+              "currency": "IDR",
+              "separatorFormat": "id-ID",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">16.c</span> - <span data-id=\"TOTAL produksi/penjualan/pendapatan (otomatis terisi)\" data-en=\"TOTAL production/sales/revenue (auto-calculated)\">TOTAL produksi/penjualan/pendapatan (otomatis terisi)</span>",
+              "type": 4,
+              "dataKey": "total_pendapatan_usaha",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "expression": "'Rp ' + ((Number(String(getValue('pendapatan_penjualan_utama')||0).replace(/[^0-9-]/g, '')) || 0) + (Number(String(getValue('pendapatan_usaha_lainnya')||0).replace(/[^0-9-]/g, '')) || 0)).toLocaleString('id-ID')",
+              "componentVar": [
+                "pendapatan_penjualan_utama",
+                "pendapatan_usaha_lainnya"
+              ],
+              "render": true,
+              "renderType": 1,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return rev === 0; })()",
+                  "test": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return rev === 0; })()",
+                  "message": "Cek kembali isian. Apakah benar total nilai produksi/penjualan/pendapatan terkait event Rp 0?",
+                  "errorMessage": "Cek kembali isian. Apakah benar total nilai produksi/penjualan/pendapatan terkait event Rp 0?",
+                  "type": 1,
+                  "componentValidation": "total_pendapatan_usaha"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return rev === 0; })()",
+                  "test": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return rev === 0; })()",
+                  "message": "Cek kembali isian. Apakah benar total nilai produksi/penjualan/pendapatan terkait event Rp 0?",
+                  "errorMessage": "Cek kembali isian. Apakah benar total nilai produksi/penjualan/pendapatan terkait event Rp 0?",
+                  "type": 1,
+                  "componentValidation": "total_pendapatan_usaha"
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">17</span> - <span data-id=\"Selisih Pendapatan dan Pengeluaran (terisi otomatis)\" data-en=\"Difference between Revenue and Expenditure (auto-calculated)\">Selisih Pendapatan dan Pengeluaran (terisi otomatis)</span>",
+              "type": 4,
+              "dataKey": "selisih_pendapatan_pengeluaran",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "expression": "(function(){ let rev = (Number(String(getValue('total_pendapatan_usaha')||0).replace(/[^0-9-]/g, '')) || 0); let exp = (Number(String(getValue('total_pengeluaran_usaha')||0).replace(/[^0-9-]/g, '')) || 0); let diff = rev - exp; return (diff < 0 ? '-Rp ' : 'Rp ') + Math.abs(diff).toLocaleString('id-ID'); })()",
+              "componentVar": [
+                "total_pendapatan_usaha",
+                "total_pengeluaran_usaha"
+              ],
+              "render": true,
+              "renderType": 1,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "validations": [
+                {
+                  "expression": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (rev > 0 && exp > rev); })()",
+                  "test": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (rev > 0 && exp > rev); })()",
+                  "message": "Cek kembali isian: Total pengeluaran lebih besar daripada total pendapatan (usaha mengalami defisit/rugi)",
+                  "errorMessage": "Cek kembali isian: Total pengeluaran lebih besar daripada total pendapatan (usaha mengalami defisit/rugi)",
+                  "type": 1,
+                  "componentValidation": "total_pendapatan_usaha,total_pengeluaran_usaha"
+                }
+              ],
+              "validation": [
+                {
+                  "expression": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (rev > 0 && exp > rev); })()",
+                  "test": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (rev > 0 && exp > rev); })()",
+                  "message": "Cek kembali isian: Total pengeluaran lebih besar daripada total pendapatan (usaha mengalami defisit/rugi)",
+                  "errorMessage": "Cek kembali isian: Total pengeluaran lebih besar daripada total pendapatan (usaha mengalami defisit/rugi)",
+                  "type": 1,
+                  "componentValidation": "total_pendapatan_usaha,total_pengeluaran_usaha"
+                }
+              ],
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.875em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-group-divider {\n  display: block; width: 100%; margin: 1.75rem 0 0.85rem 0; padding: 0.85rem 1.15rem;\n  background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);\n  border: 1px solid #ccfbf1; border-left: 5px solid #0f766e; border-radius: 8px; box-sizing: border-box;\n  box-shadow: 0 2px 4px rgba(15,118,110,0.06); position: relative;\n}\n.q-group-divider .q-group-title {\n  display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.95rem; color: #0f766e; letter-spacing: 0.015em;\n}\n.q-group-divider .q-group-title .q-num {\n  background: #ccfbf1; color: #115e59; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; font-weight: 600;\n}\n.q-group-divider .q-group-desc {\n  font-size: 0.825rem; font-weight: 400; color: #475569; margin-top: 0.35rem; line-height: 1.45;\n}\n</style>",
+              "type": 3,
+              "dataKey": "css_input_output",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            }
+          ]
+        ],
+        "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+        "componentEnable": [
+          "menerima_manfaat"
+        ]
+      },
+      {
+        "label": "<span data-id=\"EVALUASI, KELUHAN, DAN MASUKAN\" data-en=\"EVALUASI, KELUHAN, DAN MASUKAN\">EVALUASI, KELUHAN, DAN MASUKAN</span>",
+        "dataKey": "evaluasi_seksi",
+        "description": "<span data-id=\"EVALUASI, KELUHAN, DAN MASUKAN\" data-en=\"EVALUASI, KELUHAN, DAN MASUKAN\">EVALUASI, KELUHAN, DAN MASUKAN</span>",
+        "type": 1,
+        "components": [
+          [
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.875em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-group-divider {\n  display: block; width: 100%; margin: 1.75rem 0 0.85rem 0; padding: 0.85rem 1.15rem;\n  background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);\n  border: 1px solid #ccfbf1; border-left: 5px solid #0f766e; border-radius: 8px; box-sizing: border-box;\n  box-shadow: 0 2px 4px rgba(15,118,110,0.06); position: relative;\n}\n.q-group-divider .q-group-title {\n  display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.95rem; color: #0f766e; letter-spacing: 0.015em;\n}\n.q-group-divider .q-group-title .q-num {\n  background: #ccfbf1; color: #115e59; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; font-weight: 600;\n}\n.q-group-divider .q-group-desc {\n  font-size: 0.825rem; font-weight: 400; color: #475569; margin-top: 0.35rem; line-height: 1.45;\n}\n</style>",
+              "dataKey": "css_evaluasi_seksi",
+              "type": 3,
+              "required": false,
+              "position": 0
+            },
+            {
+              "label": "<div class=\"gandrung-banner\">\n  <div class=\"gandrung-banner-header\">\n    <div class=\"gandrung-banner-badge\">IV</div>\n    <div class=\"gandrung-banner-info\">\n      <div class=\"gandrung-banner-sub\"><span data-id=\"EVALUASI, KELUHAN, DAN MASUKAN\" data-en=\"PRODUCTION INPUTS & OUTPUT VALUE\">EVALUASI, KELUHAN, DAN MASUKAN</span></div>\n      <div class=\"gandrung-banner-title\"><span data-id=\"SECTION IV: EVALUASI, KELUHAN, DAN MASUKAN\" data-en=\"SECTION IV: EVALUASI, KELUHAN, DAN MASUKAN\">SECTION IV: EVALUASI, KELUHAN, DAN MASUKAN</span></div>\n    </div>\n  </div>\n\n  <svg viewBox=\"0 0 800 155\" preserveAspectRatio=\"none\" class=\"gandrung-banner-satin\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"satinMain\" x1=\"0\" y1=\"0\" x2=\"0.2\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb19a\"/>\n        <stop offset=\".12\" stop-color=\"#ff6657\"/>\n        <stop offset=\".25\" stop-color=\"#ef2835\"/>\n        <stop offset=\".43\" stop-color=\"#a90822\"/>\n        <stop offset=\".57\" stop-color=\"#d9162d\"/>\n        <stop offset=\".72\" stop-color=\"#790817\"/>\n        <stop offset=\".87\" stop-color=\"#c91c2c\"/>\n        <stop offset=\"1\" stop-color=\"#ff8170\"/>\n      </linearGradient>\n\n      <linearGradient id=\"satinFold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n        <stop offset=\"0\" stop-color=\"#680617\"/>\n        <stop offset=\".16\" stop-color=\"#d51a2b\"/>\n        <stop offset=\".25\" stop-color=\"#ff9b82\"/>\n        <stop offset=\".32\" stop-color=\"#ef2936\"/>\n        <stop offset=\".52\" stop-color=\"#a30920\"/>\n        <stop offset=\".7\" stop-color=\"#f63a3c\"/>\n        <stop offset=\".86\" stop-color=\"#b00b22\"/>\n        <stop offset=\"1\" stop-color=\"#ff8872\"/>\n      </linearGradient>\n\n      <linearGradient id=\"satinEdge\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb9a1\"/>\n        <stop offset=\".35\" stop-color=\"#ff5a50\"/>\n        <stop offset=\"1\" stop-color=\"#8e071b\"/>\n      </linearGradient>\n\n      <filter id=\"clothShadow\" x=\"-20%\" y=\"-40%\" width=\"140%\" height=\"200%\">\n        <feGaussianBlur stdDeviation=\"4\"/>\n      </filter>\n\n      <filter id=\"clothTexture\">\n        <feTurbulence type=\"fractalNoise\" baseFrequency=\".035 .22\" numOctaves=\"2\" seed=\"8\" result=\"noise\"/>\n        <feColorMatrix in=\"noise\" type=\"saturate\" values=\"0\" result=\"mono\"/>\n        <feComponentTransfer>\n          <feFuncA type=\"table\" tableValues=\"0 .13\"/>\n        </feComponentTransfer>\n      </filter>\n    </defs>\n\n    <path d=\"M-40 27 C85 100 166 -7 294 38 S526 121 840 17 L840 65 C570 153 437 95 293 88 S91 141 -40 82 Z\" fill=\"#36030d\" opacity=\".55\" filter=\"url(#clothShadow)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 43 C566 125 432 69 290 70 S91 117 -40 58 Z\" fill=\"url(#satinMain)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 12 C568 106 439 52 290 48 S88 91 -40 39 Z\" fill=\"url(#satinFold)\" opacity=\".8\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0\" fill=\"none\" stroke=\"#ffc0a5\" stroke-width=\"3.5\" opacity=\".9\"/>\n    <path d=\"M-30 36 C76 90 164 14 278 46 S514 111 830 24\" fill=\"none\" stroke=\"#670719\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".5\"/>\n    <path d=\"M-30 30 C76 82 164 5 278 38 S514 103 830 15\" fill=\"none\" stroke=\"#ff8c77\" stroke-width=\"2\" opacity=\".85\"/>\n    <path d=\"M-40 58 C91 117 164 42 290 70 S566 125 840 43 L840 64 C573 151 433 105 292 94 S87 139 -40 82 Z\" fill=\"#9f0a20\"/>\n    <path d=\"M-40 82 C87 139 164 66 292 94 S573 151 840 64\" fill=\"none\" stroke=\"url(#satinEdge)\" stroke-width=\"4\"/>\n    <rect x=\"0\" y=\"0\" width=\"800\" height=\"155\" filter=\"url(#clothTexture)\" opacity=\".2\" pointer-events=\"none\"/>\n    <path d=\"M655 57 C681 68 701 82 713 105 L739 92 C722 73 701 57 682 45 Z\" fill=\"#bf1228\"/>\n    <path d=\"M655 57 C681 68 701 82 713 105\" fill=\"none\" stroke=\"#ffad91\" stroke-width=\"2\"/>\n    <path d=\"M682 45 C701 57 722 73 739 92\" fill=\"none\" stroke=\"#74091b\" stroke-width=\"2\"/>\n  </svg>\n\n  <div class=\"gandrung-banner-gold\"></div>\n</div>\n",
+              "type": 3,
+              "dataKey": "header_evaluasi",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<div style=\"padding:6px 0 2px 0;font-size:14px;font-weight:700;color:#1e293b;border-bottom:1px solid #e2e8f0;margin-bottom:8px;\">\n  <span data-id=\"(Bagian ini ditujukan untuk menggali opini kualitatif secara mendalam dari pelaku usaha)\" data-en=\"Details of Trip Expenditures (per Person)\">(Bagian ini ditujukan untuk menggali opini kualitatif secara mendalam dari pelaku usaha)</span>\n</div>",
+              "type": 3,
+              "dataKey": "evaluasi_head",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">1</span> - <span data-id=\"Kendala dan Keluhan Operasional\" data-en=\"Operational Constraints and Complaints\">Kendala dan Keluhan Operasional</span>",
+              "type": 30,
+              "dataKey": "kendala_keluhan",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "hint": "<span data-id=\"Selama periode Event Gandrung Sewu, apakah ada kendala, keluhan, atau dampak negatif yang mengganggu operasional bisnis Anda (misalnya: kemacetan yang menghambat distribusi bahan baku, kelangkaan barang, pemadaman listrik, atau tamu reguler yang justru membatalkan kunjungan)? Mohon ceritakan.\" data-en=\"During the Gandrung Sewu Event period, were there any constraints, complaints, or negative impacts affecting your business operations? Please explain.\">Selama periode Event Gandrung Sewu, apakah ada kendala, keluhan, atau dampak negatif yang mengganggu operasional bisnis Anda (misalnya: kemacetan yang menghambat distribusi bahan baku, kelangkaan barang, pemadaman listrik, atau tamu reguler yang justru membatalkan kunjungan)? Mohon ceritakan.</span>",
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">2</span> - <span data-id=\"Efektivitas Promosi bagi Usaha Luar Kawasan\" data-en=\"Promotional Effectiveness for Businesses Outside Area\">Efektivitas Promosi bagi Usaha Luar Kawasan</span>",
+              "type": 30,
+              "dataKey": "efektivitas_promosi",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "hint": "<span data-id=\"Menurut Anda, apakah promosi dan rangkaian acara Event Gandrung Sewu sudah cukup berhasil menarik wisatawan untuk juga membelanjakan uangnya di tempat usaha Anda yang berada di luar lokasi utama event? Mengapa?\" data-en=\"In your opinion, were the promotions and events of Gandrung Sewu successful in attracting tourists to spend at your business outside the main event location? Why?\">Menurut Anda, apakah promosi dan rangkaian acara Event Gandrung Sewu sudah cukup berhasil menarik wisatawan untuk juga membelanjakan uangnya di tempat usaha Anda yang berada di luar lokasi utama event? Mengapa?</span>",
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">3</span> - <span data-id=\"Pemerataan Dampak Ekonomi\" data-en=\"Equitable Economic Impact\">Pemerataan Dampak Ekonomi</span>",
+              "type": 30,
+              "dataKey": "pemerataan_dampak",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "hint": "<span data-id=\"Apakah Anda merasa bahwa keuntungan dari event ini sudah dinikmati secara merata oleh para pengusaha di Banyuwangi, atau hanya terpusat pada kelompok tertentu saja? Mohon pendapatnya.\" data-en=\"Do you feel the economic benefits of this event were distributed fairly among entrepreneurs in Banyuwangi or concentrated on certain groups? Please give your thoughts.\">Apakah Anda merasa bahwa keuntungan dari event ini sudah dinikmati secara merata oleh para pengusaha di Banyuwangi, atau hanya terpusat pada kelompok tertentu saja? Mohon pendapatnya.</span>",
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<span class=\"q-num\">4</span> - <span data-id=\"Saran dan Harapan untuk Penyelenggara/Pemerintah\" data-en=\"Suggestions and Expectations for Organizers/Government\">Saran dan Harapan untuk Penyelenggara/Pemerintah</span>",
+              "type": 30,
+              "dataKey": "saran_harapan",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true,
+              "hint": "<span data-id=\"Sebagai pelaku usaha, fasilitas, kebijakan, atau dukungan seperti apa yang Anda harapkan dari Pemerintah Kabupaten Banyuwangi di event Gandrung Sewu tahun depan agar usaha Anda bisa mendapatkan dampak positif yang lebih besar?\" data-en=\"As a business owner, what facilities, policies, or support do you expect from the Banyuwangi Regency Government for next year's event to gain greater positive impact?\">Sebagai pelaku usaha, fasilitas, kebijakan, atau dukungan seperti apa yang Anda harapkan dari Pemerintah Kabupaten Banyuwangi di event Gandrung Sewu tahun depan agar usaha Anda bisa mendapatkan dampak positif yang lebih besar?</span>",
+              "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+              "componentEnable": [
+                "menerima_manfaat"
+              ]
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-hint { display: block; font-size: 0.8em; font-weight: 500; color: #b45309; margin-top: 0.2rem; line-height: 1.35; }\nhtml.dark .q-hint { color: #fbbf24; }\n\n/* HIGHLIGHT KATA PENTING */\n.q-hl {\n  display: inline-block;\n  background: #fee2e2;\n  color: #991b1b;\n  padding: 0.5px 5px;\n  border-radius: 3px;\n  font-weight: 700;\n  border: 1px solid #fca5a5;\n  letter-spacing: 0.015em;\n  font-size: 0.9em;\n}\nhtml.dark .q-hl {\n  background: #7f1d1d;\n  color: #fecdd3;\n  border-color: #991b1b;\n}\n\n/* 1. GARIS PEMBATAS ATAS GRUP PERTANYAAN BESERTA LABEL */\n.q-group-header {\n  display: block;\n  width: 100%;\n  margin: 1.25rem 0 0.5rem 0;\n  padding-top: 0.75rem;\n  border-top: 2px solid #e2e8f0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-header {\n  border-top-color: #334155;\n}\n\nhtml.dark \n\n\n.q-group-header .q-group-desc {\n  font-size: 0.8rem;\n  font-weight: 500;\n  color: #64748b;\n  margin-top: 0.25rem;\n  line-height: 1.4;\n}\nhtml.dark .q-group-header .q-group-desc {\n  color: #94a3b8;\n}\n\n/* 2. SUB-GRUP HEADER (e.g. 9.a, 9.b, 15.a, 15.b, ...) */\n.q-subgroup-header {\n  display: block;\n  width: 100%;\n  margin: 0.65rem 0 0.35rem 0;\n  padding: 0.4rem 0.65rem;\n  background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);\n  border-left: 3.5px solid #dc2626;\n  border-radius: 0 4px 4px 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-subgroup-header {\n  background: linear-gradient(90deg, #18181b 0%, #111827 100%);\n  border-left-color: #ef4444;\n}\n.q-subgroup-header .q-subgroup-title {\n  font-weight: 600;\n  font-size: 0.85rem;\n  color: #334155;\n  line-height: 1.35;\n}\nhtml.dark .q-subgroup-header .q-subgroup-title {\n  color: #cbd5e1;\n}\n.q-subgroup-header .q-num {\n  font-family: monospace;\n  font-weight: 700;\n  color: #dc2626;\n  margin-right: 0.35rem;\n}\nhtml.dark .q-subgroup-header .q-num {\n  color: #f87171;\n}\n\n/* 3. GARIS PEMBATAS AKHIR GRUP (SIMPEL & KONSISTEN) */\n.q-group-end {\n  display: block;\n  width: 100%;\n  height: 0;\n  border: none;\n  border-bottom: 2px solid #e2e8f0;\n  margin: 0.85rem 0 1rem 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-end {\n  border-bottom-color: #334155;\n}\n\n/* Fallback styling pada pertanyaan penutup grup */\n:has(> [name=\"lokasi_kabupaten\"]),\n:has(> [name=\"tk_tidaktetap_luar_jatim\"]),\n:has(> [name=\"biaya_beli_luar_jatim\"]),\n:has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom: 1.5px solid #e2e8f0;\n  padding-bottom: 0.85rem;\n  margin-bottom: 0.85rem;\n}\nhtml.dark :has(> [name=\"lokasi_kabupaten\"]),\nhtml.dark :has(> [name=\"tk_tidaktetap_luar_jatim\"]),\nhtml.dark :has(> [name=\"biaya_beli_luar_jatim\"]),\nhtml.dark :has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom-color: #334155;\n}\n\n/* GANDRUNG_BANNER_START (ASLI DENGAN WAVE SATIN) */\n#set_nik_kk { display: none; }\n.gandrung-banner {\n  position: relative;\n  overflow: hidden;\n  isolation: isolate;\n  background: linear-gradient(120deg, #751316, #b52227 65%, #d94332);\n  border-radius: 8px;\n  font-family: Arial, Helvetica, sans-serif;\n  color: #ffffff;\n  margin-bottom: 0.75rem;\n}\n.gandrung-banner-header {\n  position: relative;\n  z-index: 2;\n  padding: 10px 14px 4px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.gandrung-banner-badge {\n  flex-shrink: 0;\n  width: 26px;\n  height: 26px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(135deg, #fff0b4, #d9a83c);\n  color: #79171b;\n  border-radius: 5px;\n  font-family: Georgia, serif;\n  font-size: 15px;\n  font-weight: bold;\n  box-shadow: 0 2px 5px rgba(74, 8, 8, 0.4);\n}\n.gandrung-banner-info { min-width: 0; }\n.gandrung-banner-sub {\n  font-size: 8.5px;\n  letter-spacing: 1.2px;\n  color: #ffdfa0;\n  margin-bottom: 2px;\n  text-transform: uppercase;\n}\n.gandrung-banner-title {\n  font-size: clamp(12px, 2.2vw, 15px);\n  font-weight: 700;\n  line-height: 1.25;\n  color: #ffffff;\n}\n.gandrung-banner-satin {\n  display: block;\n  width: 100%;\n  height: 45px;\n  margin-top: -2px;\n}\n.gandrung-banner-gold {\n  height: 2px;\n  background: linear-gradient(90deg, #9b702d, #ffe8a0, #d5a039, #fff0bb, #9b702d);\n}\n.blok-header {\n  font-size: 12px;\n  font-weight: 700;\n  color: #ffffff;\n  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);\n  padding: 6px 12px;\n  border-left: 6px solid #991b1b;\n  border-radius: 5px;\n  line-height: 1.25;\n  text-align: center;\n  box-shadow: 0 2px 5px rgba(185, 28, 28, 0.2);\n  letter-spacing: 0.5px;\n  margin: 0.75rem 0 0.4rem 0;\n}\n/* GANDRUNG_BANNER_END */\n\n\n\n\n\n\n\n/* LABEL & NOMOR PERTANYAAN UTAMA (NON-SUB & GROUPING) - SOFT BOLD 600 */\n.q-main-label,\n.q-group-header .q-group-title {\n  display: flex !important;\n  align-items: flex-start !important;\n  gap: 0.5rem !important;\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n  color: #1e293b !important;\n  line-height: 1.4 !important;\n  flex-wrap: nowrap !important;\n}\nhtml.dark .q-main-label,\nhtml.dark .q-group-header .q-group-title {\n  color: #f1f5f9 !important;\n}\n.q-group-header .q-group-title > span:last-child {\n  flex: 1 !important;\n  min-width: 0 !important;\n}\nlabel:has(.q-main-label),\ndiv:has(> .q-main-label),\n.v-label:has(.q-main-label) {\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n}\n\n.q-num-main,\n.q-group-header .q-num {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  min-width: 25px !important;\n  height: 23px !important;\n  padding: 0 6px !important;\n  background: #fee2e2 !important;\n  color: #991b1b !important;\n  border: 1px solid #fca5a5 !important;\n  border-radius: 4px !important;\n  font-size: 0.825rem !important;\n  font-weight: 600 !important;\n  font-family: monospace !important;\n  box-shadow: 0 1px 2px rgba(153, 27, 27, 0.08) !important;\n  vertical-align: middle !important;\n  margin-right: 0.35rem !important;\n  flex-shrink: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.dark .q-num-main,\nhtml.dark .q-group-header .q-num {\n  background: #7f1d1d !important;\n  color: #fecdd3 !important;\n  border-color: #991b1b !important;\n}\n\n</style>",
+              "type": 3,
+              "dataKey": "css_evaluasi",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            }
+          ]
+        ],
+        "enableCondition": "let m = getValue('menerima_manfaat'); (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'",
+        "componentEnable": [
+          "menerima_manfaat"
+        ]
+      },
+      {
+        "label": "<span data-id=\"CATATAN\" data-en=\"NOTES\">CATATAN</span>",
+        "dataKey": "catatan_seksi",
+        "description": "<span data-id=\"CATATAN\" data-en=\"NOTES\">CATATAN</span>",
+        "type": 1,
+        "components": [
+          [
+            {
+              "label": "<div class=\"gandrung-banner\">\n  <div class=\"gandrung-banner-header\">\n    <div class=\"gandrung-banner-badge\">III</div>\n    <div class=\"gandrung-banner-info\">\n      <div class=\"gandrung-banner-sub\"><span data-id=\"INPUT PRODUKSI & NILAI OUTPUT\" data-en=\"PRODUCTION INPUTS & OUTPUT VALUE\">INPUT PRODUKSI & NILAI OUTPUT</span></div>\n      <div class=\"gandrung-banner-title\"><span data-id=\"BAGIAN III: INPUT PRODUKSI/PENGELUARAN DAN NILAI OUTPUT/PENDAPATAN\" data-en=\"SECTION III: PRODUCTION INPUTS/EXPENDITURES AND OUTPUT VALUE/REVENUE\">BAGIAN III: INPUT PRODUKSI/PENGELUARAN DAN NILAI OUTPUT/PENDAPATAN</span></div>\n    </div>\n  </div>\n\n  <svg viewBox=\"0 0 800 155\" preserveAspectRatio=\"none\" class=\"gandrung-banner-satin\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"satinMain\" x1=\"0\" y1=\"0\" x2=\"0.2\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb19a\"/>\n        <stop offset=\".12\" stop-color=\"#ff6657\"/>\n        <stop offset=\".25\" stop-color=\"#ef2835\"/>\n        <stop offset=\".43\" stop-color=\"#a90822\"/>\n        <stop offset=\".57\" stop-color=\"#d9162d\"/>\n        <stop offset=\".72\" stop-color=\"#790817\"/>\n        <stop offset=\".87\" stop-color=\"#c91c2c\"/>\n        <stop offset=\"1\" stop-color=\"#ff8170\"/>\n      </linearGradient>\n\n      <linearGradient id=\"satinFold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n        <stop offset=\"0\" stop-color=\"#680617\"/>\n        <stop offset=\".16\" stop-color=\"#d51a2b\"/>\n        <stop offset=\".25\" stop-color=\"#ff9b82\"/>\n        <stop offset=\".32\" stop-color=\"#ef2936\"/>\n        <stop offset=\".52\" stop-color=\"#a30920\"/>\n        <stop offset=\".7\" stop-color=\"#f63a3c\"/>\n        <stop offset=\".86\" stop-color=\"#b00b22\"/>\n        <stop offset=\"1\" stop-color=\"#ff8872\"/>\n      </linearGradient>\n\n      <linearGradient id=\"satinEdge\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb9a1\"/>\n        <stop offset=\".35\" stop-color=\"#ff5a50\"/>\n        <stop offset=\"1\" stop-color=\"#8e071b\"/>\n      </linearGradient>\n\n      <filter id=\"clothShadow\" x=\"-20%\" y=\"-40%\" width=\"140%\" height=\"200%\">\n        <feGaussianBlur stdDeviation=\"4\"/>\n      </filter>\n\n      <filter id=\"clothTexture\">\n        <feTurbulence type=\"fractalNoise\" baseFrequency=\".035 .22\" numOctaves=\"2\" seed=\"8\" result=\"noise\"/>\n        <feColorMatrix in=\"noise\" type=\"saturate\" values=\"0\" result=\"mono\"/>\n        <feComponentTransfer>\n          <feFuncA type=\"table\" tableValues=\"0 .13\"/>\n        </feComponentTransfer>\n      </filter>\n    </defs>\n\n    <path d=\"M-40 27 C85 100 166 -7 294 38 S526 121 840 17 L840 65 C570 153 437 95 293 88 S91 141 -40 82 Z\" fill=\"#36030d\" opacity=\".55\" filter=\"url(#clothShadow)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 43 C566 125 432 69 290 70 S91 117 -40 58 Z\" fill=\"url(#satinMain)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 12 C568 106 439 52 290 48 S88 91 -40 39 Z\" fill=\"url(#satinFold)\" opacity=\".8\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0\" fill=\"none\" stroke=\"#ffc0a5\" stroke-width=\"3.5\" opacity=\".9\"/>\n    <path d=\"M-30 36 C76 90 164 14 278 46 S514 111 830 24\" fill=\"none\" stroke=\"#670719\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".5\"/>\n    <path d=\"M-30 30 C76 82 164 5 278 38 S514 103 830 15\" fill=\"none\" stroke=\"#ff8c77\" stroke-width=\"2\" opacity=\".85\"/>\n    <path d=\"M-40 58 C91 117 164 42 290 70 S566 125 840 43 L840 64 C573 151 433 105 292 94 S87 139 -40 82 Z\" fill=\"#9f0a20\"/>\n    <path d=\"M-40 82 C87 139 164 66 292 94 S573 151 840 64\" fill=\"none\" stroke=\"url(#satinEdge)\" stroke-width=\"4\"/>\n    <rect x=\"0\" y=\"0\" width=\"800\" height=\"155\" filter=\"url(#clothTexture)\" opacity=\".2\" pointer-events=\"none\"/>\n    <path d=\"M655 57 C681 68 701 82 713 105 L739 92 C722 73 701 57 682 45 Z\" fill=\"#bf1228\"/>\n    <path d=\"M655 57 C681 68 701 82 713 105\" fill=\"none\" stroke=\"#ffad91\" stroke-width=\"2\"/>\n    <path d=\"M682 45 C701 57 722 73 739 92\" fill=\"none\" stroke=\"#74091b\" stroke-width=\"2\"/>\n  </svg>\n\n  <div class=\"gandrung-banner-gold\"></div>\n</div>\n",
+              "type": 3,
+              "dataKey": "catatan_head",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span data-id=\"Catatan Petugas Survei\" data-en=\"Surveyor Notes\">Catatan Petugas Survei</span>",
+              "type": 30,
+              "dataKey": "catatan_petugas_survei",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.875em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-group-divider {\n  display: block; width: 100%; margin: 1.75rem 0 0.85rem 0; padding: 0.85rem 1.15rem;\n  background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);\n  border: 1px solid #ccfbf1; border-left: 5px solid #0f766e; border-radius: 8px; box-sizing: border-box;\n  box-shadow: 0 2px 4px rgba(15,118,110,0.06); position: relative;\n}\n.q-group-divider .q-group-title {\n  display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.95rem; color: #0f766e; letter-spacing: 0.015em;\n}\n.q-group-divider .q-group-title .q-num {\n  background: #ccfbf1; color: #115e59; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; font-weight: 600;\n}\n.q-group-divider .q-group-desc {\n  font-size: 0.825rem; font-weight: 400; color: #475569; margin-top: 0.35rem; line-height: 1.45;\n}\n</style>",
+              "type": 3,
+              "dataKey": "css_catatan_seksi",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            }
+          ]
+        ]
+      }
+    ]
+  ],
+  "themeColor": "#dc2626"
+}

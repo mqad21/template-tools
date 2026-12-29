@@ -89,6 +89,7 @@ async function syncComponent(templateId, targetDataKey, projectRoot) {
   }
 
   const serverCompsCache = new Map();
+  let serverSectionsCache = null;
 
   for (const key of keys) {
     let foundComp = null;
@@ -113,7 +114,15 @@ async function syncComponent(templateId, targetDataKey, projectRoot) {
       continue;
     }
 
-    const secId = foundSec.id;
+    let secId = foundSec.id;
+    if (!secId) {
+      if (!serverSectionsCache) {
+        const secListRes = await api.listSections(templateId);
+        serverSectionsCache = secListRes.data || [];
+      }
+      const serverSec = serverSectionsCache.find(s => s.dataKey === foundSec.dataKey);
+      secId = serverSec?.id;
+    }
     if (!secId) {
       throw new Error(`Section ${foundSec.dataKey} lacks server UUID id.`);
     }

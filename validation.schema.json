@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "3.1",
+  "components": {
+    "schemas": {
+      "Validation": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "dataKey": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "testFunctions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TestFunction"
+            }
+          }
+        },
+        "required": [
+          "testFunctions"
+        ],
+        "description": "validation input data, validation is test collection to\nall of data to validate if questtionnaire answers are valid"
+      },
+      "TestFunction": {
+        "type": "object",
+        "properties": {
+          "dataKey": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "validations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationTest"
+            }
+          },
+          "componentValidation": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "dataKey",
+          "validations",
+          "componentValidation"
+        ]
+      },
+      "ValidationTest": {
+        "type": "object",
+        "properties": {
+          "test": {
+            "type": "string"
+          },
+          "message": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/LocaleText"
+              }
+            ]
+          },
+          "type": {
+            "$ref": "#/components/schemas/ValidationType"
+          }
+        },
+        "required": [
+          "test",
+          "message",
+          "type"
+        ]
+      },
+      "LocaleText": {
+        "type": "object",
+        "properties": {
+          "default": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "default"
+        ],
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "ValidationType": {
+        "oneOf": [
+          {
+            "const": 1
+          },
+          {
+            "const": 2
+          }
+        ]
+      }
+    }
+  },
+  "schema": {
+    "$ref": "#/components/schemas/Validation"
+  },
+  "$ref": "#/components/schemas/Validation",
+  "additionalProperties": false
+}

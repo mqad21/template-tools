@@ -5,7 +5,8 @@ import { FormPreview } from './components/FormPreview'
 import { useStore } from './store/useStore'
 import {
   RefreshCw, Settings, AlertCircle, CheckCircle2, Loader2,
-  Database, FileJson, Cpu, GitCompare, MoreHorizontal, PanelLeftClose, PanelLeftOpen
+  Database, FileJson, Cpu, GitCompare, MoreHorizontal, PanelLeftClose, PanelLeftOpen,
+  Sun, Moon
 } from 'lucide-react'
 import { SettingsDialog } from './components/SettingsDialog'
 import { TemplateSwitcher } from './components/TemplateSwitcher'
@@ -14,6 +15,7 @@ import { CompareDialog } from './components/CompareDialog'
 import { LoadAssignmentDialog } from './components/LoadAssignmentDialog'
 import { TemplateVersionDialog } from './components/TemplateVersionDialog'
 import { cn } from './lib/utils'
+import { handleSSOCallback } from './lib/oauth'
 
 function App() {
   const loadCurrentTemplate = useStore(s => s.loadCurrentTemplate)
@@ -25,6 +27,8 @@ function App() {
   const assignmentId = useStore(s => s.assignmentId)
   const addTemplate = useStore(s => s.addTemplate)
   const switchTemplate = useStore(s => s.switchTemplate)
+  const theme = useStore(s => s.theme)
+  const toggleTheme = useStore(s => s.toggleTheme)
 
   const [sidebarWidth, setSidebarWidth] = useState(272)
   const [editorWidth, setEditorWidth] = useState(460)
@@ -54,7 +58,11 @@ function App() {
 
   useEffect(() => {
     if (!isExtension) {
-      useStore.getState().loadTokenFromDesktopEnv(false)
+      handleSSOCallback().then((loggedIn) => {
+        if (!loggedIn) {
+          useStore.getState().loadTokenFromDesktopEnv(false)
+        }
+      })
       useStore.getState().fetchLocalTemplates()
     }
     useStore.getState().loadBuiltInEngineVersion()
@@ -474,6 +482,20 @@ function App() {
               </div>
             </>
           )}
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+            className="min-w-[40px] min-h-[40px] sm:min-w-[34px] sm:min-h-[34px] flex items-center justify-center rounded border border-border-control bg-inset hover:border-primary text-foreground shrink-0 transition-colors"
+          >
+            {theme === 'dark' ? (
+              <Sun className="w-3.5 h-3.5 text-warning" aria-hidden="true" />
+            ) : (
+              <Moon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+            )}
+          </button>
         </nav>
       </header>
 
@@ -542,7 +564,7 @@ function App() {
                       placeholder="e.g. 64c0f8..."
                       value={emptyIdInput}
                       onChange={e => setEmptyIdInput(e.target.value)}
-                      className="w-full px-3 py-2.5 bg-canvas border border-border-control rounded text-xs font-mono text-foreground placeholder:text-[#8E9DAE]"
+                      className="w-full px-3 py-2.5 bg-canvas border border-border-control rounded text-xs font-mono text-foreground placeholder:text-muted-foreground/70"
                     />
                   </div>
 

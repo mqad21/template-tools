@@ -1,0 +1,420 @@
+{
+  "dataKey": "",
+  "description": "",
+  "answers": [
+    {
+      "dataKey": "provinsi",
+      "answer": "[35] JAWA TIMUR"
+    },
+    {
+      "dataKey": "kabupaten",
+      "answer": "[13] PROBOLINGGO"
+    },
+    {
+      "dataKey": "kecamatan",
+      "answer": "[150] KRAKSAAN"
+    },
+    {
+      "dataKey": "desa",
+      "answer": "[001] KREGENAN"
+    },
+    {
+      "dataKey": "nama_sls",
+      "answer": "RT 01 RW 03 DUSUN MASJID"
+    },
+    {
+      "dataKey": "nama_krt",
+      "answer": "FATHUROZI/HAMDANA"
+    },
+    {
+      "dataKey": "alamat",
+      "answer": "DUSUN MASJID RT 001 RW 003"
+    },
+    {
+      "dataKey": "ubah_identitas",
+      "answer": [
+        {
+          "label": "1. Ya",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "hasil_pendataan",
+      "answer": "BL-1: 1 | BL-2: 1"
+    },
+    {
+      "dataKey": "jenis_dokumen",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        },
+        {
+          "label": "Dokumen VPKRT - BL 1",
+          "description": "",
+          "value": "1",
+          "open": false
+        },
+        {
+          "label": "Dokumen VPKRT - BL 2",
+          "description": "",
+          "value": "2",
+          "open": false
+        },
+        {
+          "label": "Dokumen VPKRT - BL 3",
+          "description": "",
+          "value": "3",
+          "open": false
+        },
+        {
+          "label": "Dokumen VPKRT - LK (HR)",
+          "description": "",
+          "value": "4",
+          "open": false
+        },
+        {
+          "label": "Dokumen VPKRT - S",
+          "description": "",
+          "value": "5",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "var_dokumen_bl",
+      "answer": [
+        {
+          "label": "Dokumen BL 1",
+          "value": "1"
+        },
+        {
+          "label": "Dokumen BL 2",
+          "value": "2"
+        },
+        {
+          "label": "Dokumen BL 3",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "dataKey": "hasil_pendataan_bl#1",
+      "answer": [
+        {
+          "label": "1 - Berhasil dicacah",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "keg_kunjungan_bl#1",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        },
+        {
+          "label": "Penyerahan Dokumen",
+          "description": "",
+          "value": "1",
+          "open": false
+        },
+        {
+          "label": "Pemeriksaan Dokumen",
+          "description": "",
+          "value": "2",
+          "open": false
+        },
+        {
+          "label": "Pengambilan Dokumen",
+          "description": "",
+          "value": "3",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "nama_dokumen#1#1",
+      "answer": "Dokumen VPKRT - BL 1"
+    },
+    {
+      "dataKey": "tgl_kunjungan_bl#1#1",
+      "answer": "2026-12-11"
+    },
+    {
+      "dataKey": "keg_label_bl#1#1",
+      "answer": "Penyerahan Dokumen"
+    },
+    {
+      "dataKey": "doc_short#1#1",
+      "answer": "BL-1"
+    },
+    {
+      "dataKey": "nama_dokumen#1#2",
+      "answer": "Dokumen VPKRT - BL 2"
+    },
+    {
+      "dataKey": "tgl_kunjungan_bl#1#2",
+      "answer": "2026-12-11"
+    },
+    {
+      "dataKey": "keg_label_bl#1#2",
+      "answer": "Pemeriksaan Dokumen"
+    },
+    {
+      "dataKey": "doc_short#1#2",
+      "answer": "BL-1"
+    },
+    {
+      "dataKey": "nama_dokumen#1#3",
+      "answer": "Dokumen VPKRT - BL 3"
+    },
+    {
+      "dataKey": "keg_label_bl#1#3",
+      "answer": "Pengambilan Dokumen"
+    },
+    {
+      "dataKey": "doc_short#1#3",
+      "answer": "BL-1"
+    },
+    {
+      "dataKey": "moda_pendataan#1",
+      "answer": [
+        {
+          "label": "1 - PAPI",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "hasil_pendataan_bl#2",
+      "answer": [
+        {
+          "label": "1 - Berhasil dicacah",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "keg_kunjungan_bl#2",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        },
+        {
+          "label": "Penyerahan Dokumen",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "nama_dokumen#2#1",
+      "answer": "Dokumen VPKRT - BL 1"
+    },
+    {
+      "dataKey": "keg_label_bl#2#1",
+      "answer": "Penyerahan Dokumen"
+    },
+    {
+      "dataKey": "doc_short#2#1",
+      "answer": "BL-2"
+    },
+    {
+      "dataKey": "moda_pendataan#2",
+      "answer": [
+        {
+          "label": "2 - CAWI",
+          "description": "",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "daftar_arte#2",
+      "answer": [
+        {
+          "label": "lastId#2",
+          "value": "0"
+        },
+        {
+          "value": 1,
+          "label": "QADRI"
+        },
+        {
+          "value": 2,
+          "label": "JOKO"
+        }
+      ]
+    },
+    {
+      "dataKey": "nu_arte#2#1",
+      "answer": 1
+    },
+    {
+      "dataKey": "nama_arte#2#1",
+      "answer": ""
+    },
+    {
+      "dataKey": "nu_arte#2#2",
+      "answer": 2
+    },
+    {
+      "dataKey": "nama_arte#2#2",
+      "answer": ""
+    },
+    {
+      "dataKey": "hubungan_arte#2#2",
+      "answer": [
+        {
+          "label": "1. Kepala rumah tangga",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "partisipasi_sekolah#2#2",
+      "answer": [
+        {
+          "label": "2. Masih bersekolah",
+          "description": "",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "daftar_artl#2",
+      "answer": [
+        {
+          "label": "lastId#1",
+          "value": "0"
+        },
+        {
+          "value": 1,
+          "label": "QADRI"
+        }
+      ]
+    },
+    {
+      "dataKey": "nu_artl#2#1",
+      "answer": 1
+    },
+    {
+      "dataKey": "hubungan_artl#2#1",
+      "answer": [
+        {
+          "label": "3. Sopir",
+          "description": "",
+          "value": "3",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "art_tidak_menginap#2",
+      "answer": [
+        {
+          "label": "2. Tidak",
+          "description": "",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "nested_non_makanan#2",
+      "answer": [
+        {
+          "value": "1",
+          "label": "Pengeluaran Non Makanan #1"
+        }
+      ]
+    },
+    {
+      "dataKey": "no_urut_barang#2#1",
+      "answer": 2
+    },
+    {
+      "dataKey": "art_13_tahun#2",
+      "answer": []
+    },
+    {
+      "dataKey": "hasil_pendataan_bl2",
+      "answer": [
+        {
+          "label": "1 - Berhasil dicacah",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "keg_kunjungan_bl2",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        },
+        {
+          "label": "Penyerahan Dokumen",
+          "description": "",
+          "value": "1",
+          "open": false
+        },
+        {
+          "label": "Pemeriksaan Dokumen",
+          "description": "",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "hasil_pendataan_bl3",
+      "answer": [
+        {
+          "label": "1 - Berhasil dicacah",
+          "description": "",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "keg_kunjungan_bl3",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "mode",
+      "answer": "CAWI"
+    }
+  ],
+  "templateVersion": "0.1.18",
+  "validationVersion": "0.1.18",
+  "updatedAt": "2026-12-28T17:57:30.907Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-12-10T03:05:12.517Z",
+  "createdBy": "tester"
+}

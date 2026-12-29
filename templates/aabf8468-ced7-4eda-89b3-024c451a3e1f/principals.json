@@ -1,0 +1,16 @@
+{
+  "principals": [
+    {
+      "dataKey": "hasil_pendataan",
+      "answer": "BL-1: 1 | BL-2: 1",
+      "principal": 4,
+      "columnName": "Hasil Pendataan"
+    }
+  ],
+  "templateVersion": "0.1.18",
+  "validationVersion": "0.1.18",
+  "updatedAt": "2026-12-28T17:57:30.907Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-12-10T03:05:12.517Z",
+  "createdBy": "tester"
+}

@@ -1,0 +1,1797 @@
+{
+  "id": "02253659-12a6-4889-b66a-ac4e9c218d4d",
+  "title": "<span data-id=\"GANDRUNG SEWU - SURVEI RUMAH TANGGA\" data-en=\"GANDRUNG SEWU - HOUSEHOLD SURVEY\">GANDRUNG SEWU - SURVEI RUMAH TANGGA</span>",
+  "dataKey": "survei_rumahtangga_gandrung_sewu_2026",
+  "acronym": "survei_rumahtangga_gandrung_sewu_2026",
+  "description": "<span data-id=\"Survei Rumah Tangga Event Gandrung Sewu 2026\" data-en=\"2026 Gandrung Sewu Event Household Survey\">Survei Rumah Tangga Event Gandrung Sewu 2026</span>",
+  "version": "0.0.5",
+  "components": [
+    [
+      {
+        "label": "<span data-id=\"PENGANTAR\" data-en=\"INTRODUCTION\">PENGANTAR</span>",
+        "dataKey": "pengantar",
+        "description": "<span data-id=\"Pengantar Kuesioner Rumah Tangga Gandrung Sewu 2026\" data-en=\"Introduction to 2026 Gandrung Sewu Household Questionnaire\">Pengantar Kuesioner Rumah Tangga Gandrung Sewu 2026</span>",
+        "type": 1,
+        "components": [
+          [
+            {
+              "label": "<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <style>\n        body { margin: 0; padding: 0; font-family: Arial, sans-serif; }\n        .wrapper { margin: 0 auto; }\n        .header-container { display: flex; justify-content: space-between; align-items: center; gap: 15px; }\n        .col-left, .col-right { padding: 0 0px; display: flex; flex-direction: column; align-items: center; justify-content: center; }\n        .col-center { flex: 1.5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }\n        .img-side { height: 85px; width: auto; display: block; margin-bottom: 14px; }\n        .img-center { width: 88px; height: auto; display: block; margin-bottom: 12px; }\n        .badge-rahasia { display: inline-block; background: #000000; color: #ffffff; padding: 8px 16px; border-radius: 6px; font-size: 14px; line-height: 1; font-weight: 700; white-space: nowrap; }\n        .title-text { font-size: 14px; font-weight: 700; line-height: 1.45; color: #000000; }\n        @media (max-width: 600px) {\n            .wrapper { padding: 16px 0 0 0; }\n            .header-container { gap: 8px; }\n            .img-side { height: 20px; margin-bottom: 4px; }\n            .img-center { width: 50px; margin-bottom: 8px; }\n            .title-text { font-size: 13px; line-height: 1.3; }\n            .badge-rahasia { font-size: 10px; padding: 6px 10px; border-radius: 4px; }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"wrapper\">\n        <div class=\"header-container\">\n            <div class=\"col-left\">\n                <img src=\"https://upload.wikimedia.org/wikipedia/commons/2/28/Lambang_Badan_Pusat_Statistik_%28BPS%29_Indonesia.svg\" alt=\"Logo BPS\" decoding=\"async\" class=\"img-side\" style=\"width: 75px;margin-bottom: 10px\" />\n                <div class=\"badge-rahasia\"><span data-id=\"RAHASIA\" data-en=\"CONFIDENTIAL\">RAHASIA</span></div>\n            </div>\n            <div class=\"col-center\">\n                <img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/National_emblem_of_Indonesia_Garuda_Pancasila.svg/500px-National_emblem_of_Indonesia_Garuda_Pancasila.svg.png\" alt=\"Garuda Indonesia\" decoding=\"async\" class=\"img-center\" />\n                <div class=\"title-text\">\n                  <span data-id=\"REPUBLIK INDONESIA\" data-en=\"REPUBLIC OF INDONESIA\">REPUBLIK INDONESIA</span><br />\n                  <span data-id=\"KUESIONER RUMAH TANGGA EVENT GANDRUNG SEWU 2026\" data-en=\"2026 GANDRUNG SEWU HOUSEHOLD SURVEY QUESTIONNAIRE\">KUESIONER RUMAH TANGGA EVENT GANDRUNG SEWU 2026</span><br />\n                  <span style=\"font-size: 0.85em; font-weight: 500;\" data-id=\"Dampak Sosial Ekonomi Event Gandrung Sewuterhadap Rumah Tangga di Sekitar Kawasan Pelaksanaan\" data-en=\"Socio-Economic Impact of Gandrung Sewu Event on Households Around the Venue Area\">Dampak Sosial Ekonomi Event Gandrung Sewuterhadap Rumah Tangga di Sekitar Kawasan Pelaksanaan</span>\n                </div>\n            </div>\n            <div class=\"col-right\">\n                <img src=\"https://fasih.bps.go.id/assets/injourney/injourney.png\" alt=\"Logo InJourney\" decoding=\"async\" class=\"img-side\" />\n            </div>\n        </div>\n    </div>\n</body>\n</html>",
+              "type": 3,
+              "dataKey": "judul_survei",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span data-id=\"Salam Pembuka\" data-en=\"Greetings\">Salam Pembuka</span>",
+              "type": 4,
+              "dataKey": "salam_pembuka",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "expression": "new Date().getHours() >= 4 && new Date().getHours() < 11 ? { id: 'Selamat pagi', en: 'Good morning' } : new Date().getHours() >= 11 && new Date().getHours() < 15 ? { id: 'Selamat siang', en: 'Good afternoon' } : new Date().getHours() >= 15 && new Date().getHours() < 18 ? { id: 'Selamat sore', en: 'Good afternoon' } : { id: 'Selamat malam', en: 'Good evening' }",
+              "enableRemark": false
+            },
+            {
+              "label": "<style>\n:root { --se-primary: #DC2626; --se-primary-soft: #FEF2F2; --se-success: #22C55E; --se-bg: #FFFFFF; --se-border: #FCA5A5; --se-text: #374151; --se-muted: #6B7280; }\nhtml.dark { --se-bg: #1F2937; --se-border: #FCA5A5; --se-text: #F3F4F6; --se-muted: #D1D5DB; --se-primary-soft: #FEF2F2; }\n.se-card { max-width: 820px; margin: 8px auto 8px; background: var(--se-bg); border: 2px solid var(--se-border); border-radius: 12px; box-shadow: none; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; }\n.se-content { padding: 20px; }\n.se-intro-text p { margin: 0; color: var(--se-text); line-height: 1.6; font-size: 13px; }\n.se-intro-hint { margin-top: 18px; padding: 12px 14px; background: #fef2f2; border: 1px dashed #f87171; border-radius: 8px; display: flex; align-items: center; gap: 10px; color: #991b1b; font-size: 13px; }\nhtml.dark .se-intro-hint { background: #450a0a !important; border-color: #991b1b !important; color: #fecdd3 !important; }\n@media(max-width: 768px) { .se-content { padding: 13px; } }\n</style>\n<div class=\"se-card\">\n    <div class=\"se-content\">\n        <div class=\"se-intro-text\">\n            <p style=\"text-align: justify;\">\n                $salam_pembuka, <span data-id=\"Bapak/Ibu\" data-en=\"Sir/Madam\">Bapak/Ibu</span>. <span data-id=\"Kami sedang melaksanakan Survei Dampak Sosial Ekonomi Event Gandrung Sewu 2026 terhadap Rumah Tangga di Sekitar Kawasan Pelaksanaan, hasil kolaborasi Badan Pusat Statistik (BPS), InJourney, dan Pemerintah Kabupaten Banyuwangi. Survei ini bertujuan untuk memperoleh data statistik guna menghitung dampak penyelenggaraan event Gandrung Sewu terhadap perekonomian dan kesejahteraan rumah tangga lokal.\" data-en=\"We are conducting the 2026 Gandrung Sewu Socio-Economic Household Impact Survey, a collaboration between BPS-Statistics Indonesia, InJourney, and Banyuwangi Regency Government. This survey aims to obtain statistical data to assess the impact of the Gandrung Sewu event on the local household economy and welfare.\">Kami sedang melaksanakan Survei Dampak Sosial Ekonomi Event Gandrung Sewu 2026 terhadap Rumah Tangga di Sekitar Kawasan Pelaksanaan, hasil kolaborasi Badan Pusat Statistik (BPS), InJourney, dan Pemerintah Kabupaten Banyuwangi. Survei ini bertujuan untuk memperoleh data statistik guna menghitung dampak penyelenggaraan event Gandrung Sewu terhadap perekonomian dan kesejahteraan rumah tangga lokal.</span>\n            </p>\n            <br>\n            <p style=\"text-align: justify;\">\n                <span data-id=\"Informasi yang Bapak/Ibu berikan akan dijaga kerahasiaannya dan digunakan semata-mata untuk kepentingan statistik. Hasil survei akan disajikan secara agregat tanpa mengungkapkan identitas individu maupun rumah tangga responden.\" data-en=\"The information you provide will be kept strictly confidential and used solely for statistical purposes. Survey results will be presented in aggregate form without disclosing the identity of individual respondents or households.\">Informasi yang Bapak/Ibu berikan akan dijaga kerahasiaannya dan digunakan semata-mata untuk kepentingan statistik. Hasil survei akan disajikan secara agregat tanpa mengungkapkan identitas individu maupun rumah tangga responden.</span>\n            </p>\n            <br>\n            <p style=\"text-align: justify;\">\n                <span data-id=\"Kami mohon kesediaan Bapak/Ibu untuk menjawab beberapa pertanyaan sesuai dengan kondisi yang sebenarnya. Terima kasih atas waktu, kerja sama, dan partisipasi Bapak/Ibu.\" data-en=\"We kindly ask for your willingness to answer several questions according to actual conditions. Thank you for your time, cooperation, and participation.\">Kami mohon kesediaan Bapak/Ibu untuk menjawab beberapa pertanyaan sesuai dengan kondisi yang sebenarnya. Terima kasih atas waktu, kerja sama, dan partisipasi Bapak/Ibu.</span>\n            </p>\n            <div class=\"se-intro-hint\">\n                <svg style=\"width: 20px; height: 20px; flex-shrink: 0;\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <circle cx=\"12\" cy=\"12\" r=\"10\"></circle>\n                    <line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line>\n                    <line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line>\n                </svg>\n                <div>\n                    <span data-id=\"Petunjuk: Silakan klik tombol \" data-en=\"Instruction: Please click the \">Petunjuk: Silakan klik tombol </span><strong><span data-id=\"Berikutnya\" data-en=\"Next\">Berikutnya</span></strong><span data-id=\" di bawah untuk melanjutkan ke pertanyaan BAGIAN A.\" data-en=\" button below to proceed to SECTION A questions.\"> di bawah untuk melanjutkan ke pertanyaan BAGIAN A.</span>\n                </div>\n            </div>\n        </div>\n    </div>\n</div>",
+              "type": 3,
+              "dataKey": "teks_pengantar",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "labelVariable": [
+                {
+                  "variable": "salam_pembuka",
+                  "value": "getValue('salam_pembuka')"
+                }
+              ],
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-hint { display: block; font-size: 0.8em; font-weight: 500; color: #b45309; margin-top: 0.2rem; line-height: 1.35; }\nhtml.dark .q-hint { color: #fbbf24; }\n\n/* HIGHLIGHT KATA PENTING */\n.q-hl {\n  display: inline-block;\n  background: #fee2e2;\n  color: #991b1b;\n  padding: 0.5px 5px;\n  border-radius: 3px;\n  font-weight: 700;\n  border: 1px solid #fca5a5;\n  letter-spacing: 0.015em;\n  font-size: 0.9em;\n}\nhtml.dark .q-hl {\n  background: #7f1d1d;\n  color: #fecdd3;\n  border-color: #991b1b;\n}\n\n/* 1. GARIS PEMBATAS ATAS GRUP PERTANYAAN BESERTA LABEL */\n.q-group-header {\n  display: block;\n  width: 100%;\n  margin: 1.25rem 0 0.5rem 0;\n  padding-top: 0.75rem;\n  border-top: 2px solid #e2e8f0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-header {\n  border-top-color: #334155;\n}\n\nhtml.dark \n\n\n.q-group-header .q-group-desc {\n  font-size: 0.8rem;\n  font-weight: 500;\n  color: #64748b;\n  margin-top: 0.25rem;\n  line-height: 1.4;\n}\nhtml.dark .q-group-header .q-group-desc {\n  color: #94a3b8;\n}\n\n/* 2. SUB-GRUP HEADER (e.g. 9.a, 9.b, 15.a, 15.b, ...) */\n.q-subgroup-header {\n  display: block;\n  width: 100%;\n  margin: 0.65rem 0 0.35rem 0;\n  padding: 0.4rem 0.65rem;\n  background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);\n  border-left: 3.5px solid #dc2626;\n  border-radius: 0 4px 4px 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-subgroup-header {\n  background: linear-gradient(90deg, #18181b 0%, #111827 100%);\n  border-left-color: #ef4444;\n}\n.q-subgroup-header .q-subgroup-title {\n  font-weight: 600;\n  font-size: 0.85rem;\n  color: #334155;\n  line-height: 1.35;\n}\nhtml.dark .q-subgroup-header .q-subgroup-title {\n  color: #cbd5e1;\n}\n.q-subgroup-header .q-num {\n  font-family: monospace;\n  font-weight: 700;\n  color: #dc2626;\n  margin-right: 0.35rem;\n}\nhtml.dark .q-subgroup-header .q-num {\n  color: #f87171;\n}\n\n/* 3. GARIS PEMBATAS AKHIR GRUP (SIMPEL & KONSISTEN) */\n.q-group-end {\n  display: block;\n  width: 100%;\n  height: 0;\n  border: none;\n  border-bottom: 2px solid #e2e8f0;\n  margin: 0.85rem 0 1rem 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-end {\n  border-bottom-color: #334155;\n}\n\n/* Fallback styling pada pertanyaan penutup grup */\n:has(> [name=\"lokasi_kabupaten\"]),\n:has(> [name=\"tk_tidaktetap_luar_jatim\"]),\n:has(> [name=\"biaya_beli_luar_jatim\"]),\n:has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom: 1.5px solid #e2e8f0;\n  padding-bottom: 0.85rem;\n  margin-bottom: 0.85rem;\n}\nhtml.dark :has(> [name=\"lokasi_kabupaten\"]),\nhtml.dark :has(> [name=\"tk_tidaktetap_luar_jatim\"]),\nhtml.dark :has(> [name=\"biaya_beli_luar_jatim\"]),\nhtml.dark :has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom-color: #334155;\n}\n\n/* GANDRUNG_BANNER_START (ASLI DENGAN WAVE SATIN) */\n#set_nik_kk { display: none; }\n.gandrung-banner {\n  position: relative;\n  overflow: hidden;\n  isolation: isolate;\n  background: linear-gradient(120deg, #751316, #b52227 65%, #d94332);\n  border-radius: 8px;\n  font-family: Arial, Helvetica, sans-serif;\n  color: #ffffff;\n  margin-bottom: 0.75rem;\n}\n.gandrung-banner-header {\n  position: relative;\n  z-index: 2;\n  padding: 10px 14px 4px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.gandrung-banner-badge {\n  flex-shrink: 0;\n  width: 26px;\n  height: 26px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(135deg, #fff0b4, #d9a83c);\n  color: #79171b;\n  border-radius: 5px;\n  font-family: Georgia, serif;\n  font-size: 15px;\n  font-weight: bold;\n  box-shadow: 0 2px 5px rgba(74, 8, 8, 0.4);\n}\n.gandrung-banner-info { min-width: 0; }\n.gandrung-banner-sub {\n  font-size: 8.5px;\n  letter-spacing: 1.2px;\n  color: #ffdfa0;\n  margin-bottom: 2px;\n  text-transform: uppercase;\n}\n.gandrung-banner-title {\n  font-size: clamp(12px, 2.2vw, 15px);\n  font-weight: 700;\n  line-height: 1.25;\n  color: #ffffff;\n}\n.gandrung-banner-satin {\n  display: block;\n  width: 100%;\n  height: 45px;\n  margin-top: -2px;\n}\n.gandrung-banner-gold {\n  height: 2px;\n  background: linear-gradient(90deg, #9b702d, #ffe8a0, #d5a039, #fff0bb, #9b702d);\n}\n.blok-header {\n  font-size: 12px;\n  font-weight: 700;\n  color: #ffffff;\n  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);\n  padding: 6px 12px;\n  border-left: 6px solid #991b1b;\n  border-radius: 5px;\n  line-height: 1.25;\n  text-align: center;\n  box-shadow: 0 2px 5px rgba(185, 28, 28, 0.2);\n  letter-spacing: 0.5px;\n  margin: 0.75rem 0 0.4rem 0;\n}\n/* GANDRUNG_BANNER_END */\n\n\n\n\n\n\n\n/* LABEL & NOMOR PERTANYAAN UTAMA (NON-SUB & GROUPING) - SOFT BOLD 600 */\n.q-main-label,\n.q-group-header .q-group-title {\n  display: flex !important;\n  align-items: flex-start !important;\n  gap: 0.5rem !important;\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n  color: #1e293b !important;\n  line-height: 1.4 !important;\n  flex-wrap: nowrap !important;\n}\nhtml.dark .q-main-label,\nhtml.dark .q-group-header .q-group-title {\n  color: #f1f5f9 !important;\n}\n.q-group-header .q-group-title > span:last-child {\n  flex: 1 !important;\n  min-width: 0 !important;\n}\nlabel:has(.q-main-label),\ndiv:has(> .q-main-label),\n.v-label:has(.q-main-label) {\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n}\n\n.q-num-main,\n.q-group-header .q-num {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  min-width: 25px !important;\n  height: 23px !important;\n  padding: 0 6px !important;\n  background: #fee2e2 !important;\n  color: #991b1b !important;\n  border: 1px solid #fca5a5 !important;\n  border-radius: 4px !important;\n  font-size: 0.825rem !important;\n  font-weight: 600 !important;\n  font-family: monospace !important;\n  box-shadow: 0 1px 2px rgba(153, 27, 27, 0.08) !important;\n  vertical-align: middle !important;\n  margin-right: 0.35rem !important;\n  flex-shrink: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.dark .q-num-main,\nhtml.dark .q-group-header .q-num {\n  background: #7f1d1d !important;\n  color: #fecdd3 !important;\n  border-color: #991b1b !important;\n}\n\n</style>",
+              "type": 3,
+              "dataKey": "css_pengantar",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false
+            }
+          ]
+        ]
+      },
+      {
+        "label": "<span data-id=\"BAGIAN A: PENGENALAN TEMPAT\" data-en=\"SECTION A: PLACE IDENTIFICATION\">BAGIAN A: PENGENALAN TEMPAT</span>",
+        "dataKey": "pengenalan_tempat",
+        "description": "<span data-id=\"Karakteristik Wilayah dan Lokasi Tempat Tinggal Rumah Tangga\" data-en=\"Area Characteristics and Household Residence Location\">Karakteristik Wilayah dan Lokasi Tempat Tinggal Rumah Tangga</span>",
+        "type": 1,
+        "components": [
+          [
+            {
+              "label": "<div class=\"gandrung-banner\">\n  <div class=\"gandrung-banner-header\">\n    <div class=\"gandrung-banner-badge\">A</div>\n    <div class=\"gandrung-banner-info\">\n      <div class=\"gandrung-banner-sub\"><span data-id=\"PENGENALAN TEMPAT\" data-en=\"IDENTIFICATION OF LOCATION\">PENGENALAN TEMPAT</span></div>\n      <div class=\"gandrung-banner-title\"><span data-id=\"BAGIAN A: PENGENALAN TEMPAT\" data-en=\"SECTION A: IDENTIFICATION OF LOCATION\">BAGIAN A: PENGENALAN TEMPAT</span></div>\n    </div>\n  </div>\n  <svg viewBox=\"0 0 800 155\" preserveAspectRatio=\"none\" class=\"gandrung-banner-satin\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"satinMain\" x1=\"0\" y1=\"0\" x2=\"0.2\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb19a\"/>\n        <stop offset=\".12\" stop-color=\"#ff6657\"/>\n        <stop offset=\".25\" stop-color=\"#ef2835\"/>\n        <stop offset=\".43\" stop-color=\"#a90822\"/>\n        <stop offset=\".57\" stop-color=\"#d9162d\"/>\n        <stop offset=\".72\" stop-color=\"#790817\"/>\n        <stop offset=\".87\" stop-color=\"#c91c2c\"/>\n        <stop offset=\"1\" stop-color=\"#ff8170\"/>\n      </linearGradient>\n      <linearGradient id=\"satinFold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n        <stop offset=\"0\" stop-color=\"#680617\"/>\n        <stop offset=\".16\" stop-color=\"#d51a2b\"/>\n        <stop offset=\".25\" stop-color=\"#ff9b82\"/>\n        <stop offset=\".32\" stop-color=\"#ef2936\"/>\n        <stop offset=\".52\" stop-color=\"#a30920\"/>\n        <stop offset=\".7\" stop-color=\"#f63a3c\"/>\n        <stop offset=\".86\" stop-color=\"#b00b22\"/>\n        <stop offset=\"1\" stop-color=\"#ff8872\"/>\n      </linearGradient>\n      <filter id=\"clothShadow\" x=\"-20%\" y=\"-40%\" width=\"140%\" height=\"200%\">\n        <feGaussianBlur stdDeviation=\"4\"/>\n      </filter>\n    </defs>\n    <path d=\"M-40 27 C85 100 166 -7 294 38 S526 121 840 17 L840 65 C570 153 437 95 293 88 S91 141 -40 82 Z\" fill=\"#36030d\" opacity=\".55\" filter=\"url(#clothShadow)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 43 C566 125 432 69 290 70 S91 117 -40 58 Z\" fill=\"url(#satinMain)\"/>\n  </svg>\n  <div class=\"gandrung-banner-gold\"></div>\n</div>",
+              "type": 3,
+              "dataKey": "header_pengenalan_tempat",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">A1</span> <span data-id=\"Kecamatan\" data-en=\"Sub-district / Kecamatan\">Kecamatan</span></span>",
+              "type": 27,
+              "dataKey": "kecamatan",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "sourceSelect": [
+                {
+                  "id": "9249af43-5686-47f1-a1b9-8853dd6d7c65",
+                  "version": "1",
+                  "tableName": "master_wilayah_kec_urut_nama",
+                  "value": "kdprovkabkec",
+                  "desc": "namakec",
+                  "fullDesc": "",
+                  "parentCondition": [
+                    {
+                      "key": "kdprovkab",
+                      "value": "kode_provkab"
+                    }
+                  ]
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 2,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">A2</span> <span data-id=\"Desa/Kelurahan\" data-en=\"Village / Urban Village\">Desa/Kelurahan</span></span>",
+              "type": 27,
+              "dataKey": "desa_kelurahan",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "sourceSelect": [
+                {
+                  "id": "7c8b2869-90a6-4885-a7a4-7d4f943e4fe5",
+                  "version": "1",
+                  "tableName": "master_wilayah_desa_urut_nama",
+                  "value": "kddesafull",
+                  "desc": "namadesa",
+                  "fullDesc": "",
+                  "parentCondition": [
+                    {
+                      "key": "kdprovkabkec",
+                      "value": "kecamatan"
+                    }
+                  ]
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 2,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">A3</span> <span data-id=\"Seberapa dekat rumah dengan titik kegiatan/akses utama event?\" data-en=\"How close is your house to the event venue or main access?\">Seberapa dekat rumah dengan titik kegiatan/akses utama event?</span></span>",
+              "type": 26,
+              "dataKey": "jarak_lokasi_event",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "<span data-id=\"< 500 meter\" data-en=\"< 500 meters\">< 500 meter</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"500 m - 1 km\" data-en=\"500 m - 1 km\">500 m - 1 km</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"> 1 - 3 km\" data-en=\"> 1 - 3 km\">> 1 - 3 km</span>",
+                  "description": "",
+                  "value": "3",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"> 3 km\" data-en=\"> 3 km\">> 3 km</span>",
+                  "description": "",
+                  "value": "4",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-hint { display: block; font-size: 0.8em; font-weight: 500; color: #b45309; margin-top: 0.2rem; line-height: 1.35; }\nhtml.dark .q-hint { color: #fbbf24; }\n\n/* HIGHLIGHT KATA PENTING */\n.q-hl {\n  display: inline-block;\n  background: #fee2e2;\n  color: #991b1b;\n  padding: 0.5px 5px;\n  border-radius: 3px;\n  font-weight: 700;\n  border: 1px solid #fca5a5;\n  letter-spacing: 0.015em;\n  font-size: 0.9em;\n}\nhtml.dark .q-hl {\n  background: #7f1d1d;\n  color: #fecdd3;\n  border-color: #991b1b;\n}\n\n/* 1. GARIS PEMBATAS ATAS GRUP PERTANYAAN BESERTA LABEL */\n.q-group-header {\n  display: block;\n  width: 100%;\n  margin: 1.25rem 0 0.5rem 0;\n  padding-top: 0.75rem;\n  border-top: 2px solid #e2e8f0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-header {\n  border-top-color: #334155;\n}\n\nhtml.dark \n\n\n.q-group-header .q-group-desc {\n  font-size: 0.8rem;\n  font-weight: 500;\n  color: #64748b;\n  margin-top: 0.25rem;\n  line-height: 1.4;\n}\nhtml.dark .q-group-header .q-group-desc {\n  color: #94a3b8;\n}\n\n/* 2. SUB-GRUP HEADER (e.g. 9.a, 9.b, 15.a, 15.b, ...) */\n.q-subgroup-header {\n  display: block;\n  width: 100%;\n  margin: 0.65rem 0 0.35rem 0;\n  padding: 0.4rem 0.65rem;\n  background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);\n  border-left: 3.5px solid #dc2626;\n  border-radius: 0 4px 4px 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-subgroup-header {\n  background: linear-gradient(90deg, #18181b 0%, #111827 100%);\n  border-left-color: #ef4444;\n}\n.q-subgroup-header .q-subgroup-title {\n  font-weight: 600;\n  font-size: 0.85rem;\n  color: #334155;\n  line-height: 1.35;\n}\nhtml.dark .q-subgroup-header .q-subgroup-title {\n  color: #cbd5e1;\n}\n.q-subgroup-header .q-num {\n  font-family: monospace;\n  font-weight: 700;\n  color: #dc2626;\n  margin-right: 0.35rem;\n}\nhtml.dark .q-subgroup-header .q-num {\n  color: #f87171;\n}\n\n/* 3. GARIS PEMBATAS AKHIR GRUP (SIMPEL & KONSISTEN) */\n.q-group-end {\n  display: block;\n  width: 100%;\n  height: 0;\n  border: none;\n  border-bottom: 2px solid #e2e8f0;\n  margin: 0.85rem 0 1rem 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-end {\n  border-bottom-color: #334155;\n}\n\n/* Fallback styling pada pertanyaan penutup grup */\n:has(> [name=\"lokasi_kabupaten\"]),\n:has(> [name=\"tk_tidaktetap_luar_jatim\"]),\n:has(> [name=\"biaya_beli_luar_jatim\"]),\n:has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom: 1.5px solid #e2e8f0;\n  padding-bottom: 0.85rem;\n  margin-bottom: 0.85rem;\n}\nhtml.dark :has(> [name=\"lokasi_kabupaten\"]),\nhtml.dark :has(> [name=\"tk_tidaktetap_luar_jatim\"]),\nhtml.dark :has(> [name=\"biaya_beli_luar_jatim\"]),\nhtml.dark :has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom-color: #334155;\n}\n\n/* GANDRUNG_BANNER_START (ASLI DENGAN WAVE SATIN) */\n#set_nik_kk { display: none; }\n.gandrung-banner {\n  position: relative;\n  overflow: hidden;\n  isolation: isolate;\n  background: linear-gradient(120deg, #751316, #b52227 65%, #d94332);\n  border-radius: 8px;\n  font-family: Arial, Helvetica, sans-serif;\n  color: #ffffff;\n  margin-bottom: 0.75rem;\n}\n.gandrung-banner-header {\n  position: relative;\n  z-index: 2;\n  padding: 10px 14px 4px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.gandrung-banner-badge {\n  flex-shrink: 0;\n  width: 26px;\n  height: 26px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(135deg, #fff0b4, #d9a83c);\n  color: #79171b;\n  border-radius: 5px;\n  font-family: Georgia, serif;\n  font-size: 15px;\n  font-weight: bold;\n  box-shadow: 0 2px 5px rgba(74, 8, 8, 0.4);\n}\n.gandrung-banner-info { min-width: 0; }\n.gandrung-banner-sub {\n  font-size: 8.5px;\n  letter-spacing: 1.2px;\n  color: #ffdfa0;\n  margin-bottom: 2px;\n  text-transform: uppercase;\n}\n.gandrung-banner-title {\n  font-size: clamp(12px, 2.2vw, 15px);\n  font-weight: 700;\n  line-height: 1.25;\n  color: #ffffff;\n}\n.gandrung-banner-satin {\n  display: block;\n  width: 100%;\n  height: 45px;\n  margin-top: -2px;\n}\n.gandrung-banner-gold {\n  height: 2px;\n  background: linear-gradient(90deg, #9b702d, #ffe8a0, #d5a039, #fff0bb, #9b702d);\n}\n.blok-header {\n  font-size: 12px;\n  font-weight: 700;\n  color: #ffffff;\n  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);\n  padding: 6px 12px;\n  border-left: 6px solid #991b1b;\n  border-radius: 5px;\n  line-height: 1.25;\n  text-align: center;\n  box-shadow: 0 2px 5px rgba(185, 28, 28, 0.2);\n  letter-spacing: 0.5px;\n  margin: 0.75rem 0 0.4rem 0;\n}\n/* GANDRUNG_BANNER_END */\n\n\n\n\n\n\n\n/* LABEL & NOMOR PERTANYAAN UTAMA (NON-SUB & GROUPING) - SOFT BOLD 600 */\n.q-main-label,\n.q-group-header .q-group-title {\n  display: flex !important;\n  align-items: flex-start !important;\n  gap: 0.5rem !important;\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n  color: #1e293b !important;\n  line-height: 1.4 !important;\n  flex-wrap: nowrap !important;\n}\nhtml.dark .q-main-label,\nhtml.dark .q-group-header .q-group-title {\n  color: #f1f5f9 !important;\n}\n.q-group-header .q-group-title > span:last-child {\n  flex: 1 !important;\n  min-width: 0 !important;\n}\nlabel:has(.q-main-label),\ndiv:has(> .q-main-label),\n.v-label:has(.q-main-label) {\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n}\n\n.q-num-main,\n.q-group-header .q-num {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  min-width: 25px !important;\n  height: 23px !important;\n  padding: 0 6px !important;\n  background: #fee2e2 !important;\n  color: #991b1b !important;\n  border: 1px solid #fca5a5 !important;\n  border-radius: 4px !important;\n  font-size: 0.825rem !important;\n  font-weight: 600 !important;\n  font-family: monospace !important;\n  box-shadow: 0 1px 2px rgba(153, 27, 27, 0.08) !important;\n  vertical-align: middle !important;\n  margin-right: 0.35rem !important;\n  flex-shrink: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.dark .q-num-main,\nhtml.dark .q-group-header .q-num {\n  background: #7f1d1d !important;\n  color: #fecdd3 !important;\n  border-color: #991b1b !important;\n}\n\n</style>",
+              "type": 3,
+              "dataKey": "css_pengenalan_tempat",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false
+            },
+            {
+              "label": "kode_provkab",
+              "type": 4,
+              "dataKey": "kode_provkab",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "expression": "3510",
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            }
+          ]
+        ]
+      },
+      {
+        "label": "<span data-id=\"BAGIAN B: PROFIL RUMAH TANGGA\" data-en=\"SECTION B: HOUSEHOLD PROFILE\">BAGIAN B: PROFIL RUMAH TANGGA</span>",
+        "dataKey": "profil_rt",
+        "description": "<span data-id=\"Profil Anggota Rumah Tangga dan Keterlibatan dalam Aktivitas Gandrung Sewu\" data-en=\"Profile of Household Members and Involvement in Gandrung Sewu Activities\">Profil Anggota Rumah Tangga dan Keterlibatan dalam Aktivitas Gandrung Sewu</span>",
+        "type": 1,
+        "components": [
+          [
+            {
+              "label": "<div class=\"gandrung-banner\">\n  <div class=\"gandrung-banner-header\">\n    <div class=\"gandrung-banner-badge\">B</div>\n    <div class=\"gandrung-banner-info\">\n      <div class=\"gandrung-banner-sub\"><span data-id=\"PROFIL RUMAH TANGGA\" data-en=\"HOUSEHOLD PROFILE\">PROFIL RUMAH TANGGA</span></div>\n      <div class=\"gandrung-banner-title\"><span data-id=\"BAGIAN B: PROFIL RUMAH TANGGA\" data-en=\"SECTION B: HOUSEHOLD PROFILE\">BAGIAN B: PROFIL RUMAH TANGGA</span></div>\n    </div>\n  </div>\n  <svg viewBox=\"0 0 800 155\" preserveAspectRatio=\"none\" class=\"gandrung-banner-satin\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"satinMain\" x1=\"0\" y1=\"0\" x2=\"0.2\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb19a\"/>\n        <stop offset=\".12\" stop-color=\"#ff6657\"/>\n        <stop offset=\".25\" stop-color=\"#ef2835\"/>\n        <stop offset=\".43\" stop-color=\"#a90822\"/>\n        <stop offset=\".57\" stop-color=\"#d9162d\"/>\n        <stop offset=\".72\" stop-color=\"#790817\"/>\n        <stop offset=\".87\" stop-color=\"#c91c2c\"/>\n        <stop offset=\"1\" stop-color=\"#ff8170\"/>\n      </linearGradient>\n      <linearGradient id=\"satinFold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n        <stop offset=\"0\" stop-color=\"#680617\"/>\n        <stop offset=\".16\" stop-color=\"#d51a2b\"/>\n        <stop offset=\".25\" stop-color=\"#ff9b82\"/>\n        <stop offset=\".32\" stop-color=\"#ef2936\"/>\n        <stop offset=\".52\" stop-color=\"#a30920\"/>\n        <stop offset=\".7\" stop-color=\"#f63a3c\"/>\n        <stop offset=\".86\" stop-color=\"#b00b22\"/>\n        <stop offset=\"1\" stop-color=\"#ff8872\"/>\n      </linearGradient>\n      <filter id=\"clothShadow\" x=\"-20%\" y=\"-40%\" width=\"140%\" height=\"200%\">\n        <feGaussianBlur stdDeviation=\"4\"/>\n      </filter>\n    </defs>\n    <path d=\"M-40 27 C85 100 166 -7 294 38 S526 121 840 17 L840 65 C570 153 437 95 293 88 S91 141 -40 82 Z\" fill=\"#36030d\" opacity=\".55\" filter=\"url(#clothShadow)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 43 C566 125 432 69 290 70 S91 117 -40 58 Z\" fill=\"url(#satinMain)\"/>\n  </svg>\n  <div class=\"gandrung-banner-gold\"></div>\n</div>",
+              "type": 3,
+              "dataKey": "header_profil_rt",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false
+            },
+            {
+              "label": "Apakah ada anggota rumah tangga yang menerima manfaat (terdampak secara ekonomi) event gandrung sewu?",
+              "type": 26,
+              "dataKey": "ada_art_manfaat",
+              "required": true,
+              "options": [
+                {
+                  "label": "<span data-id=\"Ya\" data-en=\"Yes\">Ya</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"Tidak\" data-en=\"No\">Tidak</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                }
+              ],
+              "typeOption": 1
+            },
+            {
+              "label": "<span class=\"q-num\">B1</span> - Berapa jumlah anggota rumah tangga yang menerima manfaat (terdampak secara ekonomi) event gandrung sewu? (orang)",
+              "type": 28,
+              "dataKey": "jumlah_art_manfaat",
+              "required": true,
+              "rangeInput": [
+                {
+                  "min": 1,
+                  "max": 10
+                }
+              ],
+              "enableCondition": "getValue('ada_art_manfaat')?.[0]?.value == '1' || getValue('ada_art_manfaat') == '1'",
+              "componentEnable": [
+                "ada_art_manfaat"
+              ]
+            },
+            {
+              "label": "Jumlah ART Roster (Sanitasi Max 10)",
+              "type": 4,
+              "dataKey": "jumlah_art_roster",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "expression": "(() => { const v = getValue('jumlah_art_manfaat'); const n = Number(Array.isArray(v) ? (v[0]?.value ?? v[0]) : v); if (isNaN(n) || n < 1) return 0; if (n > 10) return 10; return Math.floor(n); })()",
+              "componentVar": [
+                "jumlah_art_manfaat"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "Anggota Rumah Tangga",
+              "type": 2,
+              "dataKey": "tabel_b2",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "components": [
+                [
+                  {
+                    "label": "<span class=\"q-num\">B2.1</span> - No. Urut ART",
+                    "type": 4,
+                    "dataKey": "no_urut_art",
+                    "required": false,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "expression": "getRowIndex()",
+                    "enableRemark": false,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\">B2.2</span> - Nama",
+                    "type": 25,
+                    "dataKey": "nama_art",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableRemark": false,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "lengthInput": [
+                      {
+                        "maxlength": 100
+                      }
+                    ],
+                    "isCapital": true,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\">B2.3</span> - Jenis Kelamin",
+                    "type": 26,
+                    "dataKey": "jenis_kelamin_art",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "options": [
+                      {
+                        "label": "<span data-id=\"Laki-laki\" data-en=\"Male\">Laki-laki</span>",
+                        "value": "1"
+                      },
+                      {
+                        "label": "<span data-id=\"Perempuan\" data-en=\"Female\">Perempuan</span>",
+                        "value": "2"
+                      }
+                    ],
+                    "enableRemark": false,
+                    "typeOption": 1,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\">B2.4</span> - Hubungan dengan Kepala Rumah Tangga",
+                    "type": 26,
+                    "dataKey": "hubungan_krt",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "options": [
+                      {
+                        "label": "<span data-id=\"Kepala Rumah Tangga\" data-en=\"Head of Household\">Kepala Rumah Tangga</span>",
+                        "value": "1"
+                      },
+                      {
+                        "label": "<span data-id=\"Istri/suami\" data-en=\"Spouse (Wife/Husband)\">Istri/suami</span>",
+                        "value": "2"
+                      },
+                      {
+                        "label": "<span data-id=\"Anak\" data-en=\"Child\">Anak</span>",
+                        "value": "3"
+                      },
+                      {
+                        "label": "<span data-id=\"Menantu\" data-en=\"Son/Daughter-in-law\">Menantu</span>",
+                        "value": "4"
+                      },
+                      {
+                        "label": "<span data-id=\"Cucu\" data-en=\"Grandchild\">Cucu</span>",
+                        "value": "5"
+                      },
+                      {
+                        "label": "<span data-id=\"Orang tua/mertua\" data-en=\"Parent/Parent-in-law\">Orang tua/mertua</span>",
+                        "value": "6"
+                      },
+                      {
+                        "label": "<span data-id=\"Pembantu\" data-en=\"Domestic Helper/Housekeeper\">Pembantu</span>",
+                        "value": "7"
+                      },
+                      {
+                        "label": "<span data-id=\"Lainnya\" data-en=\"Other Relative/Non-relative\">Lainnya</span>",
+                        "value": "8"
+                      }
+                    ],
+                    "enableRemark": false,
+                    "typeOption": 1,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\">B2.5</span> - Umur (tahun)",
+                    "type": 28,
+                    "dataKey": "umur_art",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": 0,
+                        "max": 98
+                      }
+                    ],
+                    "enableRemark": false,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "lengthInput": [
+                      {
+                        "maxlength": 3
+                      }
+                    ],
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\">B2.6</span> - Pendidikan Tertinggi yang Ditamatkan",
+                    "type": 26,
+                    "dataKey": "pendidikan_tertinggi",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "options": [
+                      {
+                        "label": "<span data-id=\"Tidak/belum sekolah\" data-en=\"No formal schooling / Not yet in school\">Tidak/belum sekolah</span>",
+                        "value": "1"
+                      },
+                      {
+                        "label": "<span data-id=\"SD/sederajat\" data-en=\"Primary school / Equivalent\">SD/sederajat</span>",
+                        "value": "2"
+                      },
+                      {
+                        "label": "<span data-id=\"SMP/sederajat\" data-en=\"Junior high school / Equivalent\">SMP/sederajat</span>",
+                        "value": "3"
+                      },
+                      {
+                        "label": "<span data-id=\"SMA/SMK/sederajat\" data-en=\"Senior high school / Vocational / Equivalent\">SMA/SMK/sederajat</span>",
+                        "value": "4"
+                      },
+                      {
+                        "label": "<span data-id=\"Diploma/S1\" data-en=\"Diploma (D1-D4) / Bachelor (S1)\">Diploma/S1</span>",
+                        "value": "5"
+                      },
+                      {
+                        "label": "<span data-id=\"S2 atau lebih\" data-en=\"Master (S2) / Doctorate (S3) or higher\">S2 atau lebih</span>",
+                        "value": "6"
+                      }
+                    ],
+                    "enableRemark": false,
+                    "typeOption": 1,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\">B2.7</span> - Kegiatan/Pekerjaan Utama",
+                    "type": 26,
+                    "dataKey": "pekerjaan_utama",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "options": [
+                      {
+                        "label": "<span data-id=\"Tidak bekerja/mengurus rumah tangga\" data-en=\"Not working / Homemaker\">Tidak bekerja/mengurus rumah tangga</span>",
+                        "value": "1"
+                      },
+                      {
+                        "label": "<span data-id=\"Pelajar/mahasiswa\" data-en=\"Student / College student\">Pelajar/mahasiswa</span>",
+                        "value": "2"
+                      },
+                      {
+                        "label": "<span data-id=\"PNS/TNI/Polri\" data-en=\"Civil servant / Military / Police\">PNS/TNI/Polri</span>",
+                        "value": "3"
+                      },
+                      {
+                        "label": "<span data-id=\"Pegawai swasta\" data-en=\"Private company employee\">Pegawai swasta</span>",
+                        "value": "4"
+                      },
+                      {
+                        "label": "<span data-id=\"Usaha sendiri/perdagangan\" data-en=\"Self-employed / Trading / Business owner\">Usaha sendiri/perdagangan</span>",
+                        "value": "5"
+                      },
+                      {
+                        "label": "<span data-id=\"Jasa/pariwisata\" data-en=\"Services / Tourism sector\">Jasa/pariwisata</span>",
+                        "value": "6"
+                      },
+                      {
+                        "label": "<span data-id=\"Pertanian/perikanan\" data-en=\"Agriculture / Fisheries / Farming\">Pertanian/perikanan</span>",
+                        "value": "7"
+                      },
+                      {
+                        "label": "<span data-id=\"Pekerja lepas/harian\" data-en=\"Freelancer / Casual daily worker\">Pekerja lepas/harian</span>",
+                        "value": "8"
+                      },
+                      {
+                        "label": "<span data-id=\"Lainnya, sebutkan\" data-en=\"Other, specify\">Lainnya, sebutkan</span>",
+                        "value": "9"
+                      }
+                    ],
+                    "enableRemark": false,
+                    "typeOption": 1,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\">B2.7.a</span> - Kegiatan/pekerjaan utama lainnya, sebutkan",
+                    "type": 25,
+                    "dataKey": "pekerjaan_utama_lainnya",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableCondition": "getValue('pekerjaan_utama@$ROW$')?.[0]?.value == '9' || getValue('pekerjaan_utama@$ROW$') == '9'",
+                    "componentEnable": [
+                      "pekerjaan_utama@$ROW$"
+                    ],
+                    "enableRemark": false,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\">B2.8</span> - Keterlibatan dalam Aktivitas Gandrung Sewu",
+                    "type": 26,
+                    "dataKey": "keterlibatan_gandrung",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "options": [
+                      {
+                        "label": "1. Pekerja",
+                        "value": "1"
+                      },
+                      {
+                        "label": "2. Pengusaha",
+                        "value": "2"
+                      }
+                    ],
+                    "enableRemark": false,
+                    "typeOption": 1,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\">B2.9.a</span> - Tanggal Mulai Keterlibatan dalam Aktivitas Gandrung Sewu",
+                    "type": 11,
+                    "dataKey": "periode_mulai",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": "2026-10-22",
+                        "max": "2026-10-24"
+                      }
+                    ],
+                    "enableCondition": "['1','2','3'].includes(String(getValue('keterlibatan_gandrung@$ROW$')?.[0]?.value ?? getValue('keterlibatan_gandrung@$ROW$')?.value ?? getValue('keterlibatan_gandrung@$ROW$')))",
+                    "componentEnable": [
+                      "keterlibatan_gandrung@$ROW$"
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\">B2.9.b</span> - Tanggal Selesai Keterlibatan dalam Aktivitas Gandrung Sewu",
+                    "type": 11,
+                    "dataKey": "periode_selesai",
+                    "required": true,
+                    "rangeInput": [
+                      {
+                        "min": "2026-10-22",
+                        "max": "2026-10-24"
+                      }
+                    ],
+                    "enableCondition": "['1','2','3'].includes(String(getValue('keterlibatan_gandrung@$ROW$')?.[0]?.value ?? getValue('keterlibatan_gandrung@$ROW$')?.value ?? getValue('keterlibatan_gandrung@$ROW$')))",
+                    "componentEnable": [
+                      "keterlibatan_gandrung@$ROW$"
+                    ]
+                  }
+                ]
+              ],
+              "sourceQuestion": "jumlah_art_roster",
+              "enableCondition": "Number(getValue('jumlah_art_roster')) > 0",
+              "componentEnable": [
+                "jumlah_art_roster",
+                "jumlah_art_manfaat"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "Filter ART Pekerja",
+              "type": 4,
+              "dataKey": "filter_art_pekerja",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "expression": "(() => {\n  const count = Number(getValue('jumlah_art_roster') || 0);\n  if (count < 1) return [];\n\n  const result = [];\n  for (let i = 1; i <= count; i++) {\n    const raw = getValue('keterlibatan_gandrung#' + i);\n    const val = Array.isArray(raw)\n      ? (raw[0]?.value ?? raw[0])\n      : (raw && typeof raw === 'object' ? (raw.value ?? raw.label) : raw);\n    const kode = String(val ?? '').trim();\n\n    if (kode === '1' ) {\n      const rawNama = getValue('nama_art#' + i);\n      const nama = typeof rawNama === 'string' ? rawNama.trim() : '';\n      result.push({\n        label: nama || ('ART ' + i),\n        value: String(i)\n      });\n    }\n  }\n  return result;\n})()",
+              "componentVar": [
+                "jumlah_art_roster",
+                "keterlibatan_gandrung",
+                "nama_art"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "Filter ART Pengusaha",
+              "type": 4,
+              "dataKey": "filter_art_pengusaha",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "expression": "(() => {\n  const count = Number(getValue('jumlah_art_roster') || 0);\n  if (count < 1) return [];\n\n  const result = [];\n  for (let i = 1; i <= count; i++) {\n    const raw = getValue('keterlibatan_gandrung#' + i);\n    const val = Array.isArray(raw)\n      ? (raw[0]?.value ?? raw[0])\n      : (raw && typeof raw === 'object' ? (raw.value ?? raw.label) : raw);\n    const kode = String(val ?? '').trim();\n\n    if (kode === '2') {\n      const rawNama = getValue('nama_art#' + i);\n      const nama = typeof rawNama === 'string' ? rawNama.trim() : '';\n      result.push({\n        label: nama || ('ART ' + i),\n        value: String(i)\n      });\n    }\n  }\n  return result;\n})()",
+              "componentVar": [
+                "jumlah_art_roster",
+                "keterlibatan_gandrung",
+                "nama_art"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-hint { display: block; font-size: 0.8em; font-weight: 500; color: #b45309; margin-top: 0.2rem; line-height: 1.35; }\nhtml.dark .q-hint { color: #fbbf24; }\n\n/* HIGHLIGHT KATA PENTING */\n.q-hl {\n  display: inline-block;\n  background: #fee2e2;\n  color: #991b1b;\n  padding: 0.5px 5px;\n  border-radius: 3px;\n  font-weight: 700;\n  border: 1px solid #fca5a5;\n  letter-spacing: 0.015em;\n  font-size: 0.9em;\n}\nhtml.dark .q-hl {\n  background: #7f1d1d;\n  color: #fecdd3;\n  border-color: #991b1b;\n}\n\n/* 1. GARIS PEMBATAS ATAS GRUP PERTANYAAN BESERTA LABEL */\n.q-group-header {\n  display: block;\n  width: 100%;\n  margin: 1.25rem 0 0.5rem 0;\n  padding-top: 0.75rem;\n  border-top: 2px solid #e2e8f0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-header {\n  border-top-color: #334155;\n}\n\nhtml.dark \n\n\n.q-group-header .q-group-desc {\n  font-size: 0.8rem;\n  font-weight: 500;\n  color: #64748b;\n  margin-top: 0.25rem;\n  line-height: 1.4;\n}\nhtml.dark .q-group-header .q-group-desc {\n  color: #94a3b8;\n}\n\n/* 2. SUB-GRUP HEADER (e.g. 9.a, 9.b, 15.a, 15.b, ...) */\n.q-subgroup-header {\n  display: block;\n  width: 100%;\n  margin: 0.65rem 0 0.35rem 0;\n  padding: 0.4rem 0.65rem;\n  background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);\n  border-left: 3.5px solid #dc2626;\n  border-radius: 0 4px 4px 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-subgroup-header {\n  background: linear-gradient(90deg, #18181b 0%, #111827 100%);\n  border-left-color: #ef4444;\n}\n.q-subgroup-header .q-subgroup-title {\n  font-weight: 600;\n  font-size: 0.85rem;\n  color: #334155;\n  line-height: 1.35;\n}\nhtml.dark .q-subgroup-header .q-subgroup-title {\n  color: #cbd5e1;\n}\n.q-subgroup-header .q-num {\n  font-family: monospace;\n  font-weight: 700;\n  color: #dc2626;\n  margin-right: 0.35rem;\n}\nhtml.dark .q-subgroup-header .q-num {\n  color: #f87171;\n}\n\n/* 3. GARIS PEMBATAS AKHIR GRUP (SIMPEL & KONSISTEN) */\n.q-group-end {\n  display: block;\n  width: 100%;\n  height: 0;\n  border: none;\n  border-bottom: 2px solid #e2e8f0;\n  margin: 0.85rem 0 1rem 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-end {\n  border-bottom-color: #334155;\n}\n\n/* Fallback styling pada pertanyaan penutup grup */\n:has(> [name=\"lokasi_kabupaten\"]),\n:has(> [name=\"tk_tidaktetap_luar_jatim\"]),\n:has(> [name=\"biaya_beli_luar_jatim\"]),\n:has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom: 1.5px solid #e2e8f0;\n  padding-bottom: 0.85rem;\n  margin-bottom: 0.85rem;\n}\nhtml.dark :has(> [name=\"lokasi_kabupaten\"]),\nhtml.dark :has(> [name=\"tk_tidaktetap_luar_jatim\"]),\nhtml.dark :has(> [name=\"biaya_beli_luar_jatim\"]),\nhtml.dark :has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom-color: #334155;\n}\n\n/* GANDRUNG_BANNER_START (ASLI DENGAN WAVE SATIN) */\n#set_nik_kk { display: none; }\n.gandrung-banner {\n  position: relative;\n  overflow: hidden;\n  isolation: isolate;\n  background: linear-gradient(120deg, #751316, #b52227 65%, #d94332);\n  border-radius: 8px;\n  font-family: Arial, Helvetica, sans-serif;\n  color: #ffffff;\n  margin-bottom: 0.75rem;\n}\n.gandrung-banner-header {\n  position: relative;\n  z-index: 2;\n  padding: 10px 14px 4px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.gandrung-banner-badge {\n  flex-shrink: 0;\n  width: 26px;\n  height: 26px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(135deg, #fff0b4, #d9a83c);\n  color: #79171b;\n  border-radius: 5px;\n  font-family: Georgia, serif;\n  font-size: 15px;\n  font-weight: bold;\n  box-shadow: 0 2px 5px rgba(74, 8, 8, 0.4);\n}\n.gandrung-banner-info { min-width: 0; }\n.gandrung-banner-sub {\n  font-size: 8.5px;\n  letter-spacing: 1.2px;\n  color: #ffdfa0;\n  margin-bottom: 2px;\n  text-transform: uppercase;\n}\n.gandrung-banner-title {\n  font-size: clamp(12px, 2.2vw, 15px);\n  font-weight: 700;\n  line-height: 1.25;\n  color: #ffffff;\n}\n.gandrung-banner-satin {\n  display: block;\n  width: 100%;\n  height: 45px;\n  margin-top: -2px;\n}\n.gandrung-banner-gold {\n  height: 2px;\n  background: linear-gradient(90deg, #9b702d, #ffe8a0, #d5a039, #fff0bb, #9b702d);\n}\n.blok-header {\n  font-size: 12px;\n  font-weight: 700;\n  color: #ffffff;\n  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);\n  padding: 6px 12px;\n  border-left: 6px solid #991b1b;\n  border-radius: 5px;\n  line-height: 1.25;\n  text-align: center;\n  box-shadow: 0 2px 5px rgba(185, 28, 28, 0.2);\n  letter-spacing: 0.5px;\n  margin: 0.75rem 0 0.4rem 0;\n}\n/* GANDRUNG_BANNER_END */\n\n\n\n\n\n\n\n/* LABEL & NOMOR PERTANYAAN UTAMA (NON-SUB & GROUPING) - SOFT BOLD 600 */\n.q-main-label,\n.q-group-header .q-group-title {\n  display: flex !important;\n  align-items: flex-start !important;\n  gap: 0.5rem !important;\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n  color: #1e293b !important;\n  line-height: 1.4 !important;\n  flex-wrap: nowrap !important;\n}\nhtml.dark .q-main-label,\nhtml.dark .q-group-header .q-group-title {\n  color: #f1f5f9 !important;\n}\n.q-group-header .q-group-title > span:last-child {\n  flex: 1 !important;\n  min-width: 0 !important;\n}\nlabel:has(.q-main-label),\ndiv:has(> .q-main-label),\n.v-label:has(.q-main-label) {\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n}\n\n.q-num-main,\n.q-group-header .q-num {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  min-width: 25px !important;\n  height: 23px !important;\n  padding: 0 6px !important;\n  background: #fee2e2 !important;\n  color: #991b1b !important;\n  border: 1px solid #fca5a5 !important;\n  border-radius: 4px !important;\n  font-size: 0.825rem !important;\n  font-weight: 600 !important;\n  font-family: monospace !important;\n  box-shadow: 0 1px 2px rgba(153, 27, 27, 0.08) !important;\n  vertical-align: middle !important;\n  margin-right: 0.35rem !important;\n  flex-shrink: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.dark .q-num-main,\nhtml.dark .q-group-header .q-num {\n  background: #7f1d1d !important;\n  color: #fecdd3 !important;\n  border-color: #991b1b !important;\n}\n\n</style>",
+              "type": 3,
+              "dataKey": "css_profil_rt",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false
+            }
+          ]
+        ]
+      },
+      {
+        "label": "<span data-id=\"BAGIAN C: DAMPAK EKONOMI RUMAH TANGGA\" data-en=\"SECTION C: HOUSEHOLD ECONOMIC IMPACT\">BAGIAN C: DAMPAK EKONOMI RUMAH TANGGA</span>",
+        "dataKey": "dampak_ekonomi",
+        "description": "<span data-id=\"Pengaruh Ekonomi, Pendapatan Pekerja/Tenant, dan Pengeluaran Rumah Tangga\" data-en=\"Economic Impact, Worker/Tenant Income, and Household Expenditure\">Pengaruh Ekonomi, Pendapatan Pekerja/Tenant, dan Pengeluaran Rumah Tangga</span>",
+        "type": 1,
+        "enableCondition": "(Array.isArray(getValue(\"filter_art_pekerja\")) && getValue(\"filter_art_pekerja\").length > 0) || (Array.isArray(getValue(\"filter_art_pengusaha\")) && getValue(\"filter_art_pengusaha\").length > 0)",
+        "componentEnable": [
+          "filter_art_pekerja",
+          "filter_art_pengusaha"
+        ],
+        "components": [
+          [
+            {
+              "label": "<div class=\"gandrung-banner\">\n  <div class=\"gandrung-banner-header\">\n    <div class=\"gandrung-banner-badge\">C</div>\n    <div class=\"gandrung-banner-info\">\n      <div class=\"gandrung-banner-sub\"><span data-id=\"DAMPAK EKONOMI RUMAH TANGGA\" data-en=\"HOUSEHOLD ECONOMIC IMPACT\">DAMPAK EKONOMI RUMAH TANGGA</span></div>\n      <div class=\"gandrung-banner-title\"><span data-id=\"BAGIAN C: DAMPAK EKONOMI RUMAH TANGGA\" data-en=\"SECTION C: HOUSEHOLD ECONOMIC IMPACT\">BAGIAN C: DAMPAK EKONOMI RUMAH TANGGA</span></div>\n    </div>\n  </div>\n  <svg viewBox=\"0 0 800 155\" preserveAspectRatio=\"none\" class=\"gandrung-banner-satin\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"satinMain\" x1=\"0\" y1=\"0\" x2=\"0.2\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb19a\"/>\n        <stop offset=\".12\" stop-color=\"#ff6657\"/>\n        <stop offset=\".25\" stop-color=\"#ef2835\"/>\n        <stop offset=\".43\" stop-color=\"#a90822\"/>\n        <stop offset=\".57\" stop-color=\"#d9162d\"/>\n        <stop offset=\".72\" stop-color=\"#790817\"/>\n        <stop offset=\".87\" stop-color=\"#c91c2c\"/>\n        <stop offset=\"1\" stop-color=\"#ff8170\"/>\n      </linearGradient>\n      <linearGradient id=\"satinFold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n        <stop offset=\"0\" stop-color=\"#680617\"/>\n        <stop offset=\".16\" stop-color=\"#d51a2b\"/>\n        <stop offset=\".25\" stop-color=\"#ff9b82\"/>\n        <stop offset=\".32\" stop-color=\"#ef2936\"/>\n        <stop offset=\".52\" stop-color=\"#a30920\"/>\n        <stop offset=\".7\" stop-color=\"#f63a3c\"/>\n        <stop offset=\".86\" stop-color=\"#b00b22\"/>\n        <stop offset=\"1\" stop-color=\"#ff8872\"/>\n      </linearGradient>\n      <filter id=\"clothShadow\" x=\"-20%\" y=\"-40%\" width=\"140%\" height=\"200%\">\n        <feGaussianBlur stdDeviation=\"4\"/>\n      </filter>\n    </defs>\n    <path d=\"M-40 27 C85 100 166 -7 294 38 S526 121 840 17 L840 65 C570 153 437 95 293 88 S91 141 -40 82 Z\" fill=\"#36030d\" opacity=\".55\" filter=\"url(#clothShadow)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 43 C566 125 432 69 290 70 S91 117 -40 58 Z\" fill=\"url(#satinMain)\"/>\n  </svg>\n  <div class=\"gandrung-banner-gold\"></div>\n</div>",
+              "type": 3,
+              "dataKey": "header_dampak_ekonomi",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">C1</span> <span data-id=\"Keterangan Anggota Rumah Tangga yang Terlibat Sebagai Pekerja Aktivitas Gandrung Sewu\" data-en=\"Details of Household Members Involved as Workers in the Gandrung Sewu Activity\">Keterangan Anggota Rumah Tangga yang Terlibat Sebagai Pekerja Aktivitas Gandrung Sewu</span></span>",
+              "type": 2,
+              "dataKey": "roster_pekerja",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "components": [
+                [
+                  {
+                    "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-hint { display: block; font-size: 0.8em; font-weight: 500; color: #b45309; margin-top: 0.2rem; line-height: 1.35; }\nhtml.dark .q-hint { color: #fbbf24; }\n.q-hl {\n  display: inline-block;\n  background: #fee2e2;\n  color: #991b1b;\n  padding: 0.5px 5px;\n  border-radius: 3px;\n  font-weight: 700;\n  border: 1px solid #fca5a5;\n  letter-spacing: 0.015em;\n  font-size: 0.9em;\n}\nhtml.dark .q-hl {\n  background: #7f1d1d;\n  color: #fecdd3;\n  border-color: #991b1b;\n}\n.q-main-label {\n  display: flex !important;\n  align-items: flex-start !important;\n  gap: 0.5rem !important;\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n  color: #1e293b !important;\n  line-height: 1.4 !important;\n  flex-wrap: nowrap !important;\n}\nhtml.dark .q-main-label {\n  color: #f1f5f9 !important;\n}\n.q-num-main {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  min-width: 25px !important;\n  height: 23px !important;\n  padding: 0 6px !important;\n  background: #fee2e2 !important;\n  color: #991b1b !important;\n  border: 1px solid #fca5a5 !important;\n  border-radius: 4px !important;\n  font-size: 0.825rem !important;\n  font-weight: 600 !important;\n  font-family: monospace !important;\n  box-shadow: 0 1px 2px rgba(153, 27, 27, 0.08) !important;\n  vertical-align: middle !important;\n  margin-right: 0.35rem !important;\n  flex-shrink: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.dark .q-num-main {\n  background: #7f1d1d !important;\n  color: #fecdd3 !important;\n  border-color: #991b1b !important;\n}\n</style>",
+                    "type": 3,
+                    "dataKey": "css_roster_pekerja",
+                    "required": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C1.1</span> - Tempat/lokasi bekerja",
+                    "type": 26,
+                    "dataKey": "lokasi_bekerja",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "options": [
+                      {
+                        "label": "a. Di Lokasi Event",
+                        "description": "",
+                        "value": "1",
+                        "open": false
+                      },
+                      {
+                        "label": "b. Di Rumah",
+                        "description": "",
+                        "value": "2",
+                        "open": false
+                      },
+                      {
+                        "label": "c. Lainnya",
+                        "description": "",
+                        "value": "3",
+                        "open": false
+                      }
+                    ],
+                    "enableRemark": false,
+                    "typeOption": 1,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C1.1.a</span> - Sebutkan lainnya",
+                    "type": 25,
+                    "dataKey": "lokasi_lainnya",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableCondition": "let v = getValue('lokasi_bekerja@$ROW$'); (v?.[0]?.value ?? v?.value ?? v) == '3'",
+                    "componentEnable": [
+                      "lokasi_bekerja@$ROW$"
+                    ],
+                    "enableRemark": false,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\">C1.2</span> - Jenis pekerjaan",
+                    "type": 25,
+                    "dataKey": "jenis_pekerjaan",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\">C1.3</span> - Deskripsi pekerjaan yang dilakukan",
+                    "type": 25,
+                    "dataKey": "deskripsi_pekerjaan",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C1.4</span> - Rata-rata jam kerja per hari (jam)",
+                    "type": 38,
+                    "dataKey": "jam_kerja_harian",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": 0,
+                        "max": 24
+                      }
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\">C1.5</span> - Apakah sebelum melakukan pekerjaan tersebut dilakukan training?",
+                    "type": 26,
+                    "dataKey": "ikut_pelatihan",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "options": [
+                      {
+                        "label": "<span data-id=\"Ya\" data-en=\"Yes\">Ya</span>",
+                        "value": "1"
+                      },
+                      {
+                        "label": "<span data-id=\"Tidak\" data-en=\"No\">Tidak</span>",
+                        "value": "2"
+                      }
+                    ],
+                    "enableRemark": false,
+                    "typeOption": 1,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\">C1.5.a</span> - Jika ya, sebutkan training yang dilakukan",
+                    "type": 25,
+                    "dataKey": "nama_pelatihan",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableCondition": "let v = getValue('ikut_pelatihan@$ROW$'); (v?.[0]?.value ?? v?.value ?? v) == '1'",
+                    "componentEnable": [
+                      "ikut_pelatihan@$ROW$"
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C1.6</span> - Rata-rata upah/gaji per hari dalam Event Gandrung Sewu Rp",
+                    "type": 20,
+                    "dataKey": "upah_pekerja",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": "0"
+                      }
+                    ],
+                    "currency": "IDR",
+                    "separatorFormat": "id-ID",
+                    "enableRemark": false,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C1.7</span> - Jika sebelumnya melakukan pekerjaan rutin, berapa rata-rata upah/gaji dari pekerjaan rutin tersebut? (Rp)",
+                    "type": 20,
+                    "dataKey": "upah_ditinggalkan",
+                    "required": false,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": "0"
+                      }
+                    ],
+                    "currency": "IDR",
+                    "separatorFormat": "id-ID",
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\">C1.8</span> - Jika sebelumnya sudah bekerja, sebutkan alasan bekerja untuk event ini",
+                    "type": 25,
+                    "dataKey": "alasan_beralih_pekerjaan",
+                    "required": false,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableRemark": false
+                  }
+                ]
+              ],
+              "sourceQuestion": "filter_art_pekerja",
+              "enableCondition": "(getValue('filter_art_pekerja') || []).length > 0",
+              "componentEnable": [
+                "filter_art_pekerja"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">C2</span> <span data-id=\"Keterangan Anggota Rumah Tangga yang menjadi Pengusaha dalam Aktivitas Gandrung Sewu\" data-en=\"Details of Household Members Who are Entrepreneurs in the Gandrung Sewu Activity\">Keterangan Anggota Rumah Tangga yang menjadi Pengusaha dalam Aktivitas Gandrung Sewu</span></span>",
+              "type": 2,
+              "dataKey": "roster_pengusaha",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "components": [
+                [
+                  {
+                    "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-hint { display: block; font-size: 0.8em; font-weight: 500; color: #b45309; margin-top: 0.2rem; line-height: 1.35; }\nhtml.dark .q-hint { color: #fbbf24; }\n.q-hl {\n  display: inline-block;\n  background: #fee2e2;\n  color: #991b1b;\n  padding: 0.5px 5px;\n  border-radius: 3px;\n  font-weight: 700;\n  border: 1px solid #fca5a5;\n  letter-spacing: 0.015em;\n  font-size: 0.9em;\n}\nhtml.dark .q-hl {\n  background: #7f1d1d;\n  color: #fecdd3;\n  border-color: #991b1b;\n}\n.q-main-label {\n  display: flex !important;\n  align-items: flex-start !important;\n  gap: 0.5rem !important;\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n  color: #1e293b !important;\n  line-height: 1.4 !important;\n  flex-wrap: nowrap !important;\n}\nhtml.dark .q-main-label {\n  color: #f1f5f9 !important;\n}\n.q-num-main {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  min-width: 25px !important;\n  height: 23px !important;\n  padding: 0 6px !important;\n  background: #fee2e2 !important;\n  color: #991b1b !important;\n  border: 1px solid #fca5a5 !important;\n  border-radius: 4px !important;\n  font-size: 0.825rem !important;\n  font-weight: 600 !important;\n  font-family: monospace !important;\n  box-shadow: 0 1px 2px rgba(153, 27, 27, 0.08) !important;\n  vertical-align: middle !important;\n  margin-right: 0.35rem !important;\n  flex-shrink: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.dark .q-num-main {\n  background: #7f1d1d !important;\n  color: #fecdd3 !important;\n  border-color: #991b1b !important;\n}\n</style>",
+                    "type": 3,
+                    "dataKey": "css_roster_pengusaha",
+                    "required": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.1</span> - Lapangan usaha yang dijalankan selama event",
+                    "type": 29,
+                    "dataKey": "lapangan_usaha",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "options": [
+                      {
+                        "label": "<span data-id=\"Menjual makanan/minuman\" data-en=\"Selling food / beverages\">Menjual makanan/minuman</span>",
+                        "description": "",
+                        "value": "1",
+                        "open": false
+                      },
+                      {
+                        "label": "<span data-id=\"Menjual souvenir/aksesoris/cinderamata\" data-en=\"Selling souvenirs / accessories\">Menjual souvenir/aksesoris/cinderamata</span>",
+                        "description": "",
+                        "value": "2",
+                        "open": false
+                      },
+                      {
+                        "label": "<span data-id=\"Menyewakan tempat parkir kendaraan\" data-en=\"Operating parking rental\">Menyewakan tempat parkir kendaraan</span>",
+                        "description": "",
+                        "value": "3",
+                        "open": false
+                      },
+                      {
+                        "label": "<span data-id=\"Menyewakan kendaraan (mobil/motor/sepeda)\" data-en=\"Renting vehicles\">Menyewakan kendaraan (mobil/motor/sepeda)</span>",
+                        "description": "",
+                        "value": "4",
+                        "open": false
+                      },
+                      {
+                        "label": "<span data-id=\"Menyewakan rumah/kamar/homestay/kost\" data-en=\"Renting house/rooms\">Menyewakan rumah/kamar/homestay/kost</span>",
+                        "description": "",
+                        "value": "5",
+                        "open": false
+                      },
+                      {
+                        "label": "<span data-id=\"Menyewakan perlengkapan/tenda/sound/kursi\" data-en=\"Renting equipment\">Menyewakan perlengkapan/tenda/sound/kursi</span>",
+                        "description": "",
+                        "value": "6",
+                        "open": false
+                      },
+                      {
+                        "label": "<span data-id=\"Jasa pemandu/foto/hiburan\" data-en=\"Tour guide / photo / entertainment services\">Jasa pemandu/foto/hiburan</span>",
+                        "description": "",
+                        "value": "7",
+                        "open": false
+                      },
+                      {
+                        "label": "<span data-id=\"Lainnya, sebutkan\" data-en=\"Other, specify\">Lainnya, sebutkan</span>",
+                        "description": "",
+                        "value": "8",
+                        "open": false
+                      }
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.1.a</span> - Menjual makanan/minuman berupa",
+                    "type": 25,
+                    "dataKey": "usaha_makanan_minuman",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableCondition": "(getValue('lapangan_usaha@$ROW$') || []).some(x => (x.value ?? x) == '1')",
+                    "componentEnable": [
+                      "lapangan_usaha@$ROW$"
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.1.b</span> - Menjual souvenir/aksesoris berupa",
+                    "type": 25,
+                    "dataKey": "usaha_souvenir",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableCondition": "(getValue('lapangan_usaha@$ROW$') || []).some(x => (x.value ?? x) == '2')",
+                    "componentEnable": [
+                      "lapangan_usaha@$ROW$"
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.1.c</span> - Menyewakan tempat parkir dengan luas (m2)",
+                    "type": 28,
+                    "dataKey": "luas_tempat_parkir",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": 0
+                      }
+                    ],
+                    "enableCondition": "(getValue('lapangan_usaha@$ROW$') || []).some(x => (x.value ?? x) == '3')",
+                    "componentEnable": [
+                      "lapangan_usaha@$ROW$"
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.1.d</span> - Menyewakan kendaraan (jumlah unit)",
+                    "type": 28,
+                    "dataKey": "jumlah_sewa_kendaraan",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": 1
+                      }
+                    ],
+                    "enableCondition": "(getValue('lapangan_usaha@$ROW$') || []).some(x => (x.value ?? x) == '4')",
+                    "componentEnable": [
+                      "lapangan_usaha@$ROW$"
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.1.e</span> - Menyewakan rumah/kamar (jumlah)",
+                    "type": 28,
+                    "dataKey": "jumlah_sewa_kamar",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": 1
+                      }
+                    ],
+                    "enableCondition": "(getValue('lapangan_usaha@$ROW$') || []).some(x => (x.value ?? x) == '5')",
+                    "componentEnable": [
+                      "lapangan_usaha@$ROW$"
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.1.e_sat</span> - Satuan jumlah sewa rumah/kamar",
+                    "type": 26,
+                    "dataKey": "satuan_sewa_kamar",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "options": [
+                      {
+                        "label": "<span data-id=\"Unit\" data-en=\"Unit\">Unit</span>",
+                        "description": "",
+                        "value": "1",
+                        "open": false
+                      },
+                      {
+                        "label": "<span data-id=\"Kamar\" data-en=\"Room\">Kamar</span>",
+                        "description": "",
+                        "value": "2",
+                        "open": false
+                      }
+                    ],
+                    "enableCondition": "(getValue('lapangan_usaha@$ROW$') || []).some(x => (x.value ?? x) == '5')",
+                    "componentEnable": [
+                      "lapangan_usaha@$ROW$"
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.1.f</span> - Menyewakan perlengkapan berupa",
+                    "type": 25,
+                    "dataKey": "sewa_perlengkapan",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableCondition": "(getValue('lapangan_usaha@$ROW$') || []).some(x => (x.value ?? x) == '6')",
+                    "componentEnable": [
+                      "lapangan_usaha@$ROW$"
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.1.g</span> - Jasa pemandu/foto/hiburan berupa",
+                    "type": 25,
+                    "dataKey": "jasa_wisata_hiburan",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableCondition": "(getValue('lapangan_usaha@$ROW$') || []).some(x => (x.value ?? x) == '7')",
+                    "componentEnable": [
+                      "lapangan_usaha@$ROW$"
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.1.h</span> - Lapangan usaha lainnya, sebutkan",
+                    "type": 25,
+                    "dataKey": "lapangan_usaha_lainnya",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "enableCondition": "(getValue('lapangan_usaha@$ROW$') || []).some(x => (x.value ?? x) == '8')",
+                    "componentEnable": [
+                      "lapangan_usaha@$ROW$"
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.2</span> - Lokasi/tempat usaha",
+                    "type": 26,
+                    "dataKey": "lokasi_usaha",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "options": [
+                      {
+                        "label": "<span data-id=\"Di Lokasi Event\" data-en=\"At Event Location\">Di Lokasi Event</span>",
+                        "description": "",
+                        "value": "1",
+                        "open": false
+                      },
+                      {
+                        "label": "<span data-id=\"Di Rumah\" data-en=\"At Home\">Di Rumah</span>",
+                        "description": "",
+                        "value": "2",
+                        "open": false
+                      },
+                      {
+                        "label": "<span data-id=\"Lainnya\" data-en=\"Others\">Lainnya</span>",
+                        "description": "",
+                        "value": "3",
+                        "open": false
+                      }
+                    ],
+                    "enableRemark": false,
+                    "typeOption": 1,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.2.a</span> - Sebutkan lainnya",
+                    "type": 25,
+                    "dataKey": "lokasi_usaha_lainnya",
+                    "required": true,
+                    "enableCondition": "let v = getValue('lokasi_usaha@$ROW$'); (v?.[0]?.value ?? v?.value ?? v) == '3'",
+                    "componentEnable": [
+                      "lokasi_usaha@$ROW$"
+                    ]
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.3</span> - Jam beroperasi dalam sehari (jam)",
+                    "type": 38,
+                    "dataKey": "jam_operasional_usaha",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": 0,
+                        "max": 24
+                      }
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.4.a</span> - Tanggal mulai kegiatan usaha",
+                    "type": 11,
+                    "dataKey": "tgl_mulai_usaha",
+                    "required": true,
+                    "rangeInput": [
+                      {
+                        "min": "2026-10-22",
+                        "max": "2026-10-25"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.4.b</span> - Tanggal selesai kegiatan usaha",
+                    "type": 11,
+                    "dataKey": "tgl_selesai_usaha",
+                    "required": true,
+                    "rangeInput": [
+                      {
+                        "min": "2026-10-22",
+                        "max": "2026-10-25"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.5</span> - Berapa rata-rata pendapatan/omzet usaha per hari selama pelaksanaan Gandrung Sewu? ",
+                    "type": 20,
+                    "dataKey": "omzet_usaha_event",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": "0"
+                      }
+                    ],
+                    "currency": "IDR",
+                    "separatorFormat": "id-ID",
+                    "enableRemark": false,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.6</span> - Berapa rata-rata pengeluaran usaha per hari selama pelaksanaan Gandrung Sewu?",
+                    "type": 20,
+                    "dataKey": "pengeluaran_usaha_event",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": "0"
+                      }
+                    ],
+                    "currency": "IDR",
+                    "separatorFormat": "id-ID",
+                    "enableRemark": false,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.7.a</span> - Berapa jumlah pekerja saat ini? (orang)",
+                    "type": 28,
+                    "dataKey": "jumlah_pekerja_saat_ini",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": 0
+                      }
+                    ],
+                    "enableRemark": false
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.7.b</span> - Apakah ada penambahan pekerja selama event Gandrung Sewu?",
+                    "type": 26,
+                    "dataKey": "penambahan_pekerja",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "options": [
+                      {
+                        "label": "<span data-id=\"Ada\" data-en=\"Yes\">Ada</span>",
+                        "description": "",
+                        "value": "1",
+                        "open": false
+                      },
+                      {
+                        "label": "<span data-id=\"Tidak ada\" data-en=\"No\">Tidak ada</span>",
+                        "description": "",
+                        "value": "2",
+                        "open": false
+                      }
+                    ],
+                    "enableRemark": false,
+                    "typeOption": 1,
+                    "presetMaster": false,
+                    "disableInput": false,
+                    "disableInitial": false,
+                    "isCapital": false,
+                    "isEditable": false,
+                    "isEditableList": true
+                  },
+                  {
+                    "label": "<span class=\"q-num\" style=\"font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85;\">C2.7.c</span> - Jika ada, berapa jumlah penambahannya? (orang)",
+                    "type": 28,
+                    "dataKey": "jumlah_pekerja_tambahan",
+                    "required": true,
+                    "disablePaste": false,
+                    "tabular": false,
+                    "encrypted": false,
+                    "rangeInput": [
+                      {
+                        "min": 1
+                      }
+                    ],
+                    "enableCondition": "let v = getValue('penambahan_pekerja@$ROW$'); (v?.[0]?.value ?? v?.value ?? v) == '1'",
+                    "componentEnable": [
+                      "penambahan_pekerja@$ROW$"
+                    ],
+                    "enableRemark": false
+                  }
+                ]
+              ],
+              "sourceQuestion": "filter_art_pengusaha",
+              "enableCondition": "(getValue('filter_art_pengusaha') || []).length > 0",
+              "componentEnable": [
+                "filter_art_pengusaha"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-hint { display: block; font-size: 0.8em; font-weight: 500; color: #b45309; margin-top: 0.2rem; line-height: 1.35; }\nhtml.dark .q-hint { color: #fbbf24; }\n\n/* HIGHLIGHT KATA PENTING */\n.q-hl {\n  display: inline-block;\n  background: #fee2e2;\n  color: #991b1b;\n  padding: 0.5px 5px;\n  border-radius: 3px;\n  font-weight: 700;\n  border: 1px solid #fca5a5;\n  letter-spacing: 0.015em;\n  font-size: 0.9em;\n}\nhtml.dark .q-hl {\n  background: #7f1d1d;\n  color: #fecdd3;\n  border-color: #991b1b;\n}\n\n/* 1. GARIS PEMBATAS ATAS GRUP PERTANYAAN BESERTA LABEL */\n.q-group-header {\n  display: block;\n  width: 100%;\n  margin: 1.25rem 0 0.5rem 0;\n  padding-top: 0.75rem;\n  border-top: 2px solid #e2e8f0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-header {\n  border-top-color: #334155;\n}\n\nhtml.dark \n\n\n.q-group-header .q-group-desc {\n  font-size: 0.8rem;\n  font-weight: 500;\n  color: #64748b;\n  margin-top: 0.25rem;\n  line-height: 1.4;\n}\nhtml.dark .q-group-header .q-group-desc {\n  color: #94a3b8;\n}\n\n/* 2. SUB-GRUP HEADER (e.g. 9.a, 9.b, 15.a, 15.b, ...) */\n.q-subgroup-header {\n  display: block;\n  width: 100%;\n  margin: 0.65rem 0 0.35rem 0;\n  padding: 0.4rem 0.65rem;\n  background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);\n  border-left: 3.5px solid #dc2626;\n  border-radius: 0 4px 4px 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-subgroup-header {\n  background: linear-gradient(90deg, #18181b 0%, #111827 100%);\n  border-left-color: #ef4444;\n}\n.q-subgroup-header .q-subgroup-title {\n  font-weight: 600;\n  font-size: 0.85rem;\n  color: #334155;\n  line-height: 1.35;\n}\nhtml.dark .q-subgroup-header .q-subgroup-title {\n  color: #cbd5e1;\n}\n.q-subgroup-header .q-num {\n  font-family: monospace;\n  font-weight: 700;\n  color: #dc2626;\n  margin-right: 0.35rem;\n}\nhtml.dark .q-subgroup-header .q-num {\n  color: #f87171;\n}\n\n/* 3. GARIS PEMBATAS AKHIR GRUP (SIMPEL & KONSISTEN) */\n.q-group-end {\n  display: block;\n  width: 100%;\n  height: 0;\n  border: none;\n  border-bottom: 2px solid #e2e8f0;\n  margin: 0.85rem 0 1rem 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-end {\n  border-bottom-color: #334155;\n}\n\n/* Fallback styling pada pertanyaan penutup grup */\n:has(> [name=\"lokasi_kabupaten\"]),\n:has(> [name=\"tk_tidaktetap_luar_jatim\"]),\n:has(> [name=\"biaya_beli_luar_jatim\"]),\n:has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom: 1.5px solid #e2e8f0;\n  padding-bottom: 0.85rem;\n  margin-bottom: 0.85rem;\n}\nhtml.dark :has(> [name=\"lokasi_kabupaten\"]),\nhtml.dark :has(> [name=\"tk_tidaktetap_luar_jatim\"]),\nhtml.dark :has(> [name=\"biaya_beli_luar_jatim\"]),\nhtml.dark :has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom-color: #334155;\n}\n\n/* GANDRUNG_BANNER_START (ASLI DENGAN WAVE SATIN) */\n#set_nik_kk { display: none; }\n.gandrung-banner {\n  position: relative;\n  overflow: hidden;\n  isolation: isolate;\n  background: linear-gradient(120deg, #751316, #b52227 65%, #d94332);\n  border-radius: 8px;\n  font-family: Arial, Helvetica, sans-serif;\n  color: #ffffff;\n  margin-bottom: 0.75rem;\n}\n.gandrung-banner-header {\n  position: relative;\n  z-index: 2;\n  padding: 10px 14px 4px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.gandrung-banner-badge {\n  flex-shrink: 0;\n  width: 26px;\n  height: 26px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(135deg, #fff0b4, #d9a83c);\n  color: #79171b;\n  border-radius: 5px;\n  font-family: Georgia, serif;\n  font-size: 15px;\n  font-weight: bold;\n  box-shadow: 0 2px 5px rgba(74, 8, 8, 0.4);\n}\n.gandrung-banner-info { min-width: 0; }\n.gandrung-banner-sub {\n  font-size: 8.5px;\n  letter-spacing: 1.2px;\n  color: #ffdfa0;\n  margin-bottom: 2px;\n  text-transform: uppercase;\n}\n.gandrung-banner-title {\n  font-size: clamp(12px, 2.2vw, 15px);\n  font-weight: 700;\n  line-height: 1.25;\n  color: #ffffff;\n}\n.gandrung-banner-satin {\n  display: block;\n  width: 100%;\n  height: 45px;\n  margin-top: -2px;\n}\n.gandrung-banner-gold {\n  height: 2px;\n  background: linear-gradient(90deg, #9b702d, #ffe8a0, #d5a039, #fff0bb, #9b702d);\n}\n.blok-header {\n  font-size: 12px;\n  font-weight: 700;\n  color: #ffffff;\n  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);\n  padding: 6px 12px;\n  border-left: 6px solid #991b1b;\n  border-radius: 5px;\n  line-height: 1.25;\n  text-align: center;\n  box-shadow: 0 2px 5px rgba(185, 28, 28, 0.2);\n  letter-spacing: 0.5px;\n  margin: 0.75rem 0 0.4rem 0;\n}\n/* GANDRUNG_BANNER_END */\n\n\n\n\n\n\n\n/* LABEL & NOMOR PERTANYAAN UTAMA (NON-SUB & GROUPING) - SOFT BOLD 600 */\n.q-main-label,\n.q-group-header .q-group-title {\n  display: flex !important;\n  align-items: flex-start !important;\n  gap: 0.5rem !important;\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n  color: #1e293b !important;\n  line-height: 1.4 !important;\n  flex-wrap: nowrap !important;\n}\nhtml.dark .q-main-label,\nhtml.dark .q-group-header .q-group-title {\n  color: #f1f5f9 !important;\n}\n.q-group-header .q-group-title > span:last-child {\n  flex: 1 !important;\n  min-width: 0 !important;\n}\nlabel:has(.q-main-label),\ndiv:has(> .q-main-label),\n.v-label:has(.q-main-label) {\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n}\n\n.q-num-main,\n.q-group-header .q-num {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  min-width: 25px !important;\n  height: 23px !important;\n  padding: 0 6px !important;\n  background: #fee2e2 !important;\n  color: #991b1b !important;\n  border: 1px solid #fca5a5 !important;\n  border-radius: 4px !important;\n  font-size: 0.825rem !important;\n  font-weight: 600 !important;\n  font-family: monospace !important;\n  box-shadow: 0 1px 2px rgba(153, 27, 27, 0.08) !important;\n  vertical-align: middle !important;\n  margin-right: 0.35rem !important;\n  flex-shrink: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.dark .q-num-main,\nhtml.dark .q-group-header .q-num {\n  background: #7f1d1d !important;\n  color: #fecdd3 !important;\n  border-color: #991b1b !important;\n}\n\n</style>",
+              "type": 3,
+              "dataKey": "css_dampak_ekonomi",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false
+            }
+          ]
+        ]
+      },
+      {
+        "label": "<span data-id=\"BAGIAN D: PERSEPSI MASYARAKAT TERHADAP EVENT\" data-en=\"SECTION D: COMMUNITY PERCEPTION OF EVENT\">BAGIAN D: PERSEPSI MASYARAKAT TERHADAP EVENT</span>",
+        "dataKey": "keterlibatan_event",
+        "description": "<span data-id=\"Partisipasi dan Persepsi Masyarakat terhadap Event Gandrung Sewu\" data-en=\"Community Participation and Perception towards Gandrung Sewu Event\">Partisipasi dan Persepsi Masyarakat terhadap Event Gandrung Sewu</span>",
+        "type": 1,
+        "enableCondition": "getValue('ada_art_manfaat')?.[0]?.value == '1' || getValue('ada_art_manfaat') == '1'",
+        "componentEnable": [
+          "ada_art_manfaat"
+        ],
+        "components": [
+          [
+            {
+              "label": "<div class=\"gandrung-banner\">\n  <div class=\"gandrung-banner-header\">\n    <div class=\"gandrung-banner-badge\">D</div>\n    <div class=\"gandrung-banner-info\">\n      <div class=\"gandrung-banner-sub\"><span data-id=\"PERSEPSI MASYARAKAT TERHADAP EVENT\" data-en=\"EVENT INVOLVEMENT & PERCEPTION\">PERSEPSI MASYARAKAT TERHADAP EVENT</span></div>\n      <div class=\"gandrung-banner-title\"><span data-id=\"BAGIAN D: PERSEPSI MASYARAKAT TERHADAP EVENT\" data-en=\"SECTION C: INVOLVEMENT AND PERCEPTION TOWARDS EVENT\">BAGIAN D: PERSEPSI MASYARAKAT TERHADAP EVENT</span></div>\n    </div>\n  </div>\n  <svg viewBox=\"0 0 800 155\" preserveAspectRatio=\"none\" class=\"gandrung-banner-satin\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"satinMain\" x1=\"0\" y1=\"0\" x2=\"0.2\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb19a\"/>\n        <stop offset=\".12\" stop-color=\"#ff6657\"/>\n        <stop offset=\".25\" stop-color=\"#ef2835\"/>\n        <stop offset=\".43\" stop-color=\"#a90822\"/>\n        <stop offset=\".57\" stop-color=\"#d9162d\"/>\n        <stop offset=\".72\" stop-color=\"#790817\"/>\n        <stop offset=\".87\" stop-color=\"#c91c2c\"/>\n        <stop offset=\"1\" stop-color=\"#ff8170\"/>\n      </linearGradient>\n      <linearGradient id=\"satinFold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n        <stop offset=\"0\" stop-color=\"#680617\"/>\n        <stop offset=\".16\" stop-color=\"#d51a2b\"/>\n        <stop offset=\".25\" stop-color=\"#ff9b82\"/>\n        <stop offset=\".32\" stop-color=\"#ef2936\"/>\n        <stop offset=\".52\" stop-color=\"#a30920\"/>\n        <stop offset=\".7\" stop-color=\"#f63a3c\"/>\n        <stop offset=\".86\" stop-color=\"#b00b22\"/>\n        <stop offset=\"1\" stop-color=\"#ff8872\"/>\n      </linearGradient>\n      <filter id=\"clothShadow\" x=\"-20%\" y=\"-40%\" width=\"140%\" height=\"200%\">\n        <feGaussianBlur stdDeviation=\"4\"/>\n      </filter>\n    </defs>\n    <path d=\"M-40 27 C85 100 166 -7 294 38 S526 121 840 17 L840 65 C570 153 437 95 293 88 S91 141 -40 82 Z\" fill=\"#36030d\" opacity=\".55\" filter=\"url(#clothShadow)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 43 C566 125 432 69 290 70 S91 117 -40 58 Z\" fill=\"url(#satinMain)\"/>\n  </svg>\n  <div class=\"gandrung-banner-gold\"></div>\n</div>",
+              "type": 3,
+              "dataKey": "header_keterlibatan_event",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">D1</span> Menurut Bapak/Ibu, apa yang perlu diperbaiki/ditingkatkan untuk pelaksanaan event Gandrung Sewu tahun depan:",
+              "type": 29,
+              "dataKey": "usulan_perbaikan",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "<span data-id=\"Promosi / pemberitaan / pemberitahuan jadwal\" data-en=\"Promotion / news coverage / earlier schedule notice\">Promosi / pemberitaan / pemberitahuan jadwal</span>",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"Jumlah akomodasi / fasilitas tempat menginap\" data-en=\"Number of accommodations / lodging facilities\">Jumlah akomodasi / fasilitas tempat menginap</span>",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"Tempat parkir dan rekayasa lalu lintas\" data-en=\"Parking lots and traffic management\">Tempat parkir dan rekayasa lalu lintas</span>",
+                  "description": "",
+                  "value": "3",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"Jumlah petugas dan pos keamanan\" data-en=\"Security personnel count and posts\">Jumlah petugas dan pos keamanan</span>",
+                  "description": "",
+                  "value": "4",
+                  "open": false
+                },
+                {
+                  "label": "<span data-id=\"Jumlah petugas kebersihan dan tempat sampah\" data-en=\"Sanitation personnel count and trash bins\">Jumlah petugas kebersihan dan tempat sampah</span>",
+                  "description": "",
+                  "value": "5",
+                  "open": false
+                },
+                {
+                  "label": "Lainnya",
+                  "description": "",
+                  "value": "6",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">D1.a</span> - Usulan perbaikan lainnya, sebutkan",
+              "type": 25,
+              "dataKey": "usulan_perbaikan_lainnya",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableCondition": "(getValue('usulan_perbaikan') || []).some(x => (x.value ?? x) == '6')",
+              "componentEnable": [
+                "usulan_perbaikan"
+              ],
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">D2</span> Apakah event mendorong rumah tangga mencoba atau mengembangkan usaha baru?",
+              "type": 26,
+              "dataKey": "dorongan_usaha_baru",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "Ya, sudah berjalan",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "Ya, masih rencana",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                },
+                {
+                  "label": "Tidak",
+                  "description": "",
+                  "value": "3",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">D2.a</span> - Dan sebutkan alasannya!",
+              "type": 25,
+              "dataKey": "alasan_usaha_baru",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">D3</span> Apakah harga barang/jasa yang biasa dibeli rumah tangga berubah saat event?",
+              "type": 26,
+              "dataKey": "harga_berubah",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "Tidak berubah",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "Naik",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                },
+                {
+                  "label": "Turun",
+                  "description": "",
+                  "value": "3",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">D4</span> Secara keseluruhan, dampak ekonomi Gandrung Sewu bagi rumah tangga Bapak/Ibu:",
+              "type": 26,
+              "dataKey": "dampak_ekonomi_keseluruhan",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "options": [
+                {
+                  "label": "Negatif",
+                  "description": "",
+                  "value": "1",
+                  "open": false
+                },
+                {
+                  "label": "Tidak ada dampak",
+                  "description": "",
+                  "value": "2",
+                  "open": false
+                },
+                {
+                  "label": "Positif",
+                  "description": "",
+                  "value": "3",
+                  "open": false
+                }
+              ],
+              "enableRemark": false,
+              "typeOption": 1,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-num\">D4.a</span> - Dan sebutkan alasannya!",
+              "type": 25,
+              "dataKey": "alasan_dampak_ekonomi",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">D5</span> Selain manfaat ekonomi, apakah ada kendala atau dampak negatif yang sangat mengganggu aktivitas sehari- hari Bapak/Ibu selama event berlangsung (misalnya: kemacetan parah, penumpukan sampah, kebisingan, atau masalah keamanan)? Mohon ceritakan keluhan utamanya.\n",
+              "type": 30,
+              "dataKey": "dampak_negatif",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">D6</span> Menurut Bapak/Ibu, apakah warga lokal di sekitar area event sudah diberikan prioritas atau kemudahan untuk berjualan/bekerja, atau justru lebih banyak didominasi oleh pelaku usaha dari luar daerah? Mohon jelaskan alasannya.\n\n",
+              "type": 30,
+              "dataKey": "prioritas_kemudahan",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">D7</span> Dukungan, fasilitas, atau kebijakan seperti apa yang paling Bapak/Ibu harapkan dari Pemerintah Kabupaten Banyuwangi agar warga sekitar bisa lebih maksimal mendapatkan keuntungan ekonomi dari event ini di tahun- tahun berikutnya?\n\n",
+              "type": 30,
+              "dataKey": "dukungan_fasilitas",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">D8</span> Apakah keberadaan event Gandrung Sewu yang rutin diadakan setiap tahun ini telah mengubah kondisi perekonomian desa/lingkungan Bapak/Ibu secara permanen (meskipun event sedang tidak berlangsung)? Jika ya, dalam bentuk apa?\n\n",
+              "type": 30,
+              "dataKey": "kondisi_perekonomian",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span class=\"q-num-main\">D9</span> Kesan atau pesan apa yang paling ingin Bapak/Ibu sampaikan kepada pihak penyelenggara terkait pelaksanaan event Gandrung Sewu secara keseluruhan?\n\n",
+              "type": 30,
+              "dataKey": "kesan_pesan",
+              "required": true,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false,
+              "presetMaster": false,
+              "disableInput": false,
+              "disableInitial": false,
+              "isCapital": false,
+              "isEditable": false,
+              "isEditableList": true
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-hint { display: block; font-size: 0.8em; font-weight: 500; color: #b45309; margin-top: 0.2rem; line-height: 1.35; }\nhtml.dark .q-hint { color: #fbbf24; }\n\n/* HIGHLIGHT KATA PENTING */\n.q-hl {\n  display: inline-block;\n  background: #fee2e2;\n  color: #991b1b;\n  padding: 0.5px 5px;\n  border-radius: 3px;\n  font-weight: 700;\n  border: 1px solid #fca5a5;\n  letter-spacing: 0.015em;\n  font-size: 0.9em;\n}\nhtml.dark .q-hl {\n  background: #7f1d1d;\n  color: #fecdd3;\n  border-color: #991b1b;\n}\n\n/* 1. GARIS PEMBATAS ATAS GRUP PERTANYAAN BESERTA LABEL */\n.q-group-header {\n  display: block;\n  width: 100%;\n  margin: 1.25rem 0 0.5rem 0;\n  padding-top: 0.75rem;\n  border-top: 2px solid #e2e8f0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-header {\n  border-top-color: #334155;\n}\n\nhtml.dark \n\n\n.q-group-header .q-group-desc {\n  font-size: 0.8rem;\n  font-weight: 500;\n  color: #64748b;\n  margin-top: 0.25rem;\n  line-height: 1.4;\n}\nhtml.dark .q-group-header .q-group-desc {\n  color: #94a3b8;\n}\n\n/* 2. SUB-GRUP HEADER (e.g. 9.a, 9.b, 15.a, 15.b, ...) */\n.q-subgroup-header {\n  display: block;\n  width: 100%;\n  margin: 0.65rem 0 0.35rem 0;\n  padding: 0.4rem 0.65rem;\n  background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);\n  border-left: 3.5px solid #dc2626;\n  border-radius: 0 4px 4px 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-subgroup-header {\n  background: linear-gradient(90deg, #18181b 0%, #111827 100%);\n  border-left-color: #ef4444;\n}\n.q-subgroup-header .q-subgroup-title {\n  font-weight: 600;\n  font-size: 0.85rem;\n  color: #334155;\n  line-height: 1.35;\n}\nhtml.dark .q-subgroup-header .q-subgroup-title {\n  color: #cbd5e1;\n}\n.q-subgroup-header .q-num {\n  font-family: monospace;\n  font-weight: 700;\n  color: #dc2626;\n  margin-right: 0.35rem;\n}\nhtml.dark .q-subgroup-header .q-num {\n  color: #f87171;\n}\n\n/* 3. GARIS PEMBATAS AKHIR GRUP (SIMPEL & KONSISTEN) */\n.q-group-end {\n  display: block;\n  width: 100%;\n  height: 0;\n  border: none;\n  border-bottom: 2px solid #e2e8f0;\n  margin: 0.85rem 0 1rem 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-end {\n  border-bottom-color: #334155;\n}\n\n/* Fallback styling pada pertanyaan penutup grup */\n:has(> [name=\"lokasi_kabupaten\"]),\n:has(> [name=\"tk_tidaktetap_luar_jatim\"]),\n:has(> [name=\"biaya_beli_luar_jatim\"]),\n:has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom: 1.5px solid #e2e8f0;\n  padding-bottom: 0.85rem;\n  margin-bottom: 0.85rem;\n}\nhtml.dark :has(> [name=\"lokasi_kabupaten\"]),\nhtml.dark :has(> [name=\"tk_tidaktetap_luar_jatim\"]),\nhtml.dark :has(> [name=\"biaya_beli_luar_jatim\"]),\nhtml.dark :has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom-color: #334155;\n}\n\n/* GANDRUNG_BANNER_START (ASLI DENGAN WAVE SATIN) */\n#set_nik_kk { display: none; }\n.gandrung-banner {\n  position: relative;\n  overflow: hidden;\n  isolation: isolate;\n  background: linear-gradient(120deg, #751316, #b52227 65%, #d94332);\n  border-radius: 8px;\n  font-family: Arial, Helvetica, sans-serif;\n  color: #ffffff;\n  margin-bottom: 0.75rem;\n}\n.gandrung-banner-header {\n  position: relative;\n  z-index: 2;\n  padding: 10px 14px 4px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.gandrung-banner-badge {\n  flex-shrink: 0;\n  width: 26px;\n  height: 26px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(135deg, #fff0b4, #d9a83c);\n  color: #79171b;\n  border-radius: 5px;\n  font-family: Georgia, serif;\n  font-size: 15px;\n  font-weight: bold;\n  box-shadow: 0 2px 5px rgba(74, 8, 8, 0.4);\n}\n.gandrung-banner-info { min-width: 0; }\n.gandrung-banner-sub {\n  font-size: 8.5px;\n  letter-spacing: 1.2px;\n  color: #ffdfa0;\n  margin-bottom: 2px;\n  text-transform: uppercase;\n}\n.gandrung-banner-title {\n  font-size: clamp(12px, 2.2vw, 15px);\n  font-weight: 700;\n  line-height: 1.25;\n  color: #ffffff;\n}\n.gandrung-banner-satin {\n  display: block;\n  width: 100%;\n  height: 45px;\n  margin-top: -2px;\n}\n.gandrung-banner-gold {\n  height: 2px;\n  background: linear-gradient(90deg, #9b702d, #ffe8a0, #d5a039, #fff0bb, #9b702d);\n}\n.blok-header {\n  font-size: 12px;\n  font-weight: 700;\n  color: #ffffff;\n  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);\n  padding: 6px 12px;\n  border-left: 6px solid #991b1b;\n  border-radius: 5px;\n  line-height: 1.25;\n  text-align: center;\n  box-shadow: 0 2px 5px rgba(185, 28, 28, 0.2);\n  letter-spacing: 0.5px;\n  margin: 0.75rem 0 0.4rem 0;\n}\n/* GANDRUNG_BANNER_END */\n\n\n\n\n\n\n\n/* LABEL & NOMOR PERTANYAAN UTAMA (NON-SUB & GROUPING) - SOFT BOLD 600 */\n.q-main-label,\n.q-group-header .q-group-title {\n  display: flex !important;\n  align-items: flex-start !important;\n  gap: 0.5rem !important;\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n  color: #1e293b !important;\n  line-height: 1.4 !important;\n  flex-wrap: nowrap !important;\n}\nhtml.dark .q-main-label,\nhtml.dark .q-group-header .q-group-title {\n  color: #f1f5f9 !important;\n}\n.q-group-header .q-group-title > span:last-child {\n  flex: 1 !important;\n  min-width: 0 !important;\n}\nlabel:has(.q-main-label),\ndiv:has(> .q-main-label),\n.v-label:has(.q-main-label) {\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n}\n\n.q-num-main,\n.q-group-header .q-num {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  min-width: 25px !important;\n  height: 23px !important;\n  padding: 0 6px !important;\n  background: #fee2e2 !important;\n  color: #991b1b !important;\n  border: 1px solid #fca5a5 !important;\n  border-radius: 4px !important;\n  font-size: 0.825rem !important;\n  font-weight: 600 !important;\n  font-family: monospace !important;\n  box-shadow: 0 1px 2px rgba(153, 27, 27, 0.08) !important;\n  vertical-align: middle !important;\n  margin-right: 0.35rem !important;\n  flex-shrink: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.dark .q-num-main,\nhtml.dark .q-group-header .q-num {\n  background: #7f1d1d !important;\n  color: #fecdd3 !important;\n  border-color: #991b1b !important;\n}\n\n</style>",
+              "type": 3,
+              "dataKey": "css_keterlibatan_event",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false
+            }
+          ]
+        ]
+      },
+      {
+        "label": "<span data-id=\"CATATAN\" data-en=\"NOTES\">CATATAN</span>",
+        "dataKey": "catatan_seksi",
+        "description": "<span data-id=\"Catatan Petugas Pencacah dan Penjelasan Lapangan\" data-en=\"Enumerator Notes and Field Explanations\">Catatan Petugas Pencacah dan Penjelasan Lapangan</span>",
+        "type": 1,
+        "enableCondition": "getValue('ada_art_manfaat')?.[0]?.value == '1' || getValue('ada_art_manfaat') == '1'",
+        "componentEnable": [
+          "ada_art_manfaat"
+        ],
+        "components": [
+          [
+            {
+              "label": "<div class=\"gandrung-banner\">\n  <div class=\"gandrung-banner-header\">\n    <div class=\"gandrung-banner-badge\">E</div>\n    <div class=\"gandrung-banner-info\">\n      <div class=\"gandrung-banner-sub\"><span data-id=\"CATATAN PETUGAS\" data-en=\"ENUMERATOR NOTES\">CATATAN PETUGAS</span></div>\n      <div class=\"gandrung-banner-title\"><span data-id=\"CATATAN ENUMERATOR / PENGAWAS\" data-en=\"ENUMERATOR / SUPERVISOR NOTES\">CATATAN ENUMERATOR / PENGAWAS</span></div>\n    </div>\n  </div>\n  <svg viewBox=\"0 0 800 155\" preserveAspectRatio=\"none\" class=\"gandrung-banner-satin\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"satinMain\" x1=\"0\" y1=\"0\" x2=\"0.2\" y2=\"1\">\n        <stop offset=\"0\" stop-color=\"#ffb19a\"/>\n        <stop offset=\".12\" stop-color=\"#ff6657\"/>\n        <stop offset=\".25\" stop-color=\"#ef2835\"/>\n        <stop offset=\".43\" stop-color=\"#a90822\"/>\n        <stop offset=\".57\" stop-color=\"#d9162d\"/>\n        <stop offset=\".72\" stop-color=\"#790817\"/>\n        <stop offset=\".87\" stop-color=\"#c91c2c\"/>\n        <stop offset=\"1\" stop-color=\"#ff8170\"/>\n      </linearGradient>\n      <linearGradient id=\"satinFold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n        <stop offset=\"0\" stop-color=\"#680617\"/>\n        <stop offset=\".16\" stop-color=\"#d51a2b\"/>\n        <stop offset=\".25\" stop-color=\"#ff9b82\"/>\n        <stop offset=\".32\" stop-color=\"#ef2936\"/>\n        <stop offset=\".52\" stop-color=\"#a30920\"/>\n        <stop offset=\".7\" stop-color=\"#f63a3c\"/>\n        <stop offset=\".86\" stop-color=\"#b00b22\"/>\n        <stop offset=\"1\" stop-color=\"#ff8872\"/>\n      </linearGradient>\n      <filter id=\"clothShadow\" x=\"-20%\" y=\"-40%\" width=\"140%\" height=\"200%\">\n        <feGaussianBlur stdDeviation=\"4\"/>\n      </filter>\n    </defs>\n    <path d=\"M-40 27 C85 100 166 -7 294 38 S526 121 840 17 L840 65 C570 153 437 95 293 88 S91 141 -40 82 Z\" fill=\"#36030d\" opacity=\".55\" filter=\"url(#clothShadow)\"/>\n    <path d=\"M-40 10 C75 74 156 -14 286 25 S512 102 840 0 L840 43 C566 125 432 69 290 70 S91 117 -40 58 Z\" fill=\"url(#satinMain)\"/>\n  </svg>\n  <div class=\"gandrung-banner-gold\"></div>\n</div>",
+              "type": 3,
+              "dataKey": "header_catatan",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false
+            },
+            {
+              "label": "<span class=\"q-main-label\"><span data-id=\"Catatan Khusus Petugas Pencacah Lapangan / Pemeriksa\" data-en=\"Special Field Enumerator / Supervisor Notes\">Catatan Khusus Petugas Pencacah Lapangan / Pemeriksa</span></span>",
+              "type": 30,
+              "dataKey": "catatan_petugas",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false
+            },
+            {
+              "label": "<style class=\"q-css\">\n.q-num { font-family: monospace; font-size: 0.85em; font-weight: 400; opacity: 0.85; }\ndiv:has(> style.q-css) { display: none !important; }\n.q-hint { display: block; font-size: 0.8em; font-weight: 500; color: #b45309; margin-top: 0.2rem; line-height: 1.35; }\nhtml.dark .q-hint { color: #fbbf24; }\n\n/* HIGHLIGHT KATA PENTING */\n.q-hl {\n  display: inline-block;\n  background: #fee2e2;\n  color: #991b1b;\n  padding: 0.5px 5px;\n  border-radius: 3px;\n  font-weight: 700;\n  border: 1px solid #fca5a5;\n  letter-spacing: 0.015em;\n  font-size: 0.9em;\n}\nhtml.dark .q-hl {\n  background: #7f1d1d;\n  color: #fecdd3;\n  border-color: #991b1b;\n}\n\n/* 1. GARIS PEMBATAS ATAS GRUP PERTANYAAN BESERTA LABEL */\n.q-group-header {\n  display: block;\n  width: 100%;\n  margin: 1.25rem 0 0.5rem 0;\n  padding-top: 0.75rem;\n  border-top: 2px solid #e2e8f0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-header {\n  border-top-color: #334155;\n}\n\nhtml.dark \n\n\n.q-group-header .q-group-desc {\n  font-size: 0.8rem;\n  font-weight: 500;\n  color: #64748b;\n  margin-top: 0.25rem;\n  line-height: 1.4;\n}\nhtml.dark .q-group-header .q-group-desc {\n  color: #94a3b8;\n}\n\n/* 2. SUB-GRUP HEADER (e.g. 9.a, 9.b, 15.a, 15.b, ...) */\n.q-subgroup-header {\n  display: block;\n  width: 100%;\n  margin: 0.65rem 0 0.35rem 0;\n  padding: 0.4rem 0.65rem;\n  background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);\n  border-left: 3.5px solid #dc2626;\n  border-radius: 0 4px 4px 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-subgroup-header {\n  background: linear-gradient(90deg, #18181b 0%, #111827 100%);\n  border-left-color: #ef4444;\n}\n.q-subgroup-header .q-subgroup-title {\n  font-weight: 600;\n  font-size: 0.85rem;\n  color: #334155;\n  line-height: 1.35;\n}\nhtml.dark .q-subgroup-header .q-subgroup-title {\n  color: #cbd5e1;\n}\n.q-subgroup-header .q-num {\n  font-family: monospace;\n  font-weight: 700;\n  color: #dc2626;\n  margin-right: 0.35rem;\n}\nhtml.dark .q-subgroup-header .q-num {\n  color: #f87171;\n}\n\n/* 3. GARIS PEMBATAS AKHIR GRUP (SIMPEL & KONSISTEN) */\n.q-group-end {\n  display: block;\n  width: 100%;\n  height: 0;\n  border: none;\n  border-bottom: 2px solid #e2e8f0;\n  margin: 0.85rem 0 1rem 0;\n  box-sizing: border-box;\n}\nhtml.dark .q-group-end {\n  border-bottom-color: #334155;\n}\n\n/* Fallback styling pada pertanyaan penutup grup */\n:has(> [name=\"lokasi_kabupaten\"]),\n:has(> [name=\"tk_tidaktetap_luar_jatim\"]),\n:has(> [name=\"biaya_beli_luar_jatim\"]),\n:has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom: 1.5px solid #e2e8f0;\n  padding-bottom: 0.85rem;\n  margin-bottom: 0.85rem;\n}\nhtml.dark :has(> [name=\"lokasi_kabupaten\"]),\nhtml.dark :has(> [name=\"tk_tidaktetap_luar_jatim\"]),\nhtml.dark :has(> [name=\"biaya_beli_luar_jatim\"]),\nhtml.dark :has(> [name=\"nilai_output_lainnya\"]) {\n  border-bottom-color: #334155;\n}\n\n/* GANDRUNG_BANNER_START (ASLI DENGAN WAVE SATIN) */\n#set_nik_kk { display: none; }\n.gandrung-banner {\n  position: relative;\n  overflow: hidden;\n  isolation: isolate;\n  background: linear-gradient(120deg, #751316, #b52227 65%, #d94332);\n  border-radius: 8px;\n  font-family: Arial, Helvetica, sans-serif;\n  color: #ffffff;\n  margin-bottom: 0.75rem;\n}\n.gandrung-banner-header {\n  position: relative;\n  z-index: 2;\n  padding: 10px 14px 4px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.gandrung-banner-badge {\n  flex-shrink: 0;\n  width: 26px;\n  height: 26px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(135deg, #fff0b4, #d9a83c);\n  color: #79171b;\n  border-radius: 5px;\n  font-family: Georgia, serif;\n  font-size: 15px;\n  font-weight: bold;\n  box-shadow: 0 2px 5px rgba(74, 8, 8, 0.4);\n}\n.gandrung-banner-info { min-width: 0; }\n.gandrung-banner-sub {\n  font-size: 8.5px;\n  letter-spacing: 1.2px;\n  color: #ffdfa0;\n  margin-bottom: 2px;\n  text-transform: uppercase;\n}\n.gandrung-banner-title {\n  font-size: clamp(12px, 2.2vw, 15px);\n  font-weight: 700;\n  line-height: 1.25;\n  color: #ffffff;\n}\n.gandrung-banner-satin {\n  display: block;\n  width: 100%;\n  height: 45px;\n  margin-top: -2px;\n}\n.gandrung-banner-gold {\n  height: 2px;\n  background: linear-gradient(90deg, #9b702d, #ffe8a0, #d5a039, #fff0bb, #9b702d);\n}\n.blok-header {\n  font-size: 12px;\n  font-weight: 700;\n  color: #ffffff;\n  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);\n  padding: 6px 12px;\n  border-left: 6px solid #991b1b;\n  border-radius: 5px;\n  line-height: 1.25;\n  text-align: center;\n  box-shadow: 0 2px 5px rgba(185, 28, 28, 0.2);\n  letter-spacing: 0.5px;\n  margin: 0.75rem 0 0.4rem 0;\n}\n/* GANDRUNG_BANNER_END */\n\n\n\n\n\n\n\n/* LABEL & NOMOR PERTANYAAN UTAMA (NON-SUB & GROUPING) - SOFT BOLD 600 */\n.q-main-label,\n.q-group-header .q-group-title {\n  display: flex !important;\n  align-items: flex-start !important;\n  gap: 0.5rem !important;\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n  color: #1e293b !important;\n  line-height: 1.4 !important;\n  flex-wrap: nowrap !important;\n}\nhtml.dark .q-main-label,\nhtml.dark .q-group-header .q-group-title {\n  color: #f1f5f9 !important;\n}\n.q-group-header .q-group-title > span:last-child {\n  flex: 1 !important;\n  min-width: 0 !important;\n}\nlabel:has(.q-main-label),\ndiv:has(> .q-main-label),\n.v-label:has(.q-main-label) {\n  font-size: 0.96rem !important;\n  font-weight: 600 !important;\n}\n\n.q-num-main,\n.q-group-header .q-num {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  min-width: 25px !important;\n  height: 23px !important;\n  padding: 0 6px !important;\n  background: #fee2e2 !important;\n  color: #991b1b !important;\n  border: 1px solid #fca5a5 !important;\n  border-radius: 4px !important;\n  font-size: 0.825rem !important;\n  font-weight: 600 !important;\n  font-family: monospace !important;\n  box-shadow: 0 1px 2px rgba(153, 27, 27, 0.08) !important;\n  vertical-align: middle !important;\n  margin-right: 0.35rem !important;\n  flex-shrink: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.dark .q-num-main,\nhtml.dark .q-group-header .q-num {\n  background: #7f1d1d !important;\n  color: #fecdd3 !important;\n  border-color: #991b1b !important;\n}\n\n</style>",
+              "type": 3,
+              "dataKey": "css_catatan_seksi",
+              "required": false,
+              "disablePaste": false,
+              "tabular": false,
+              "encrypted": false,
+              "enableRemark": false
+            }
+          ]
+        ]
+      }
+    ]
+  ],
+  "themeColor": "#DC2626"
+}

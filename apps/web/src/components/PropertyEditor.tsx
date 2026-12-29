@@ -43,6 +43,7 @@ export const PropertyEditor: React.FC<PropertyEditorProps> = ({
   const selectedDataKey = useStore(s => s.selectedDataKey)
   const sidebarMode = useStore(s => s.sidebarMode)
   const setSidebarMode = useStore(s => s.setSidebarMode)
+  const appTheme = useStore(s => s.theme)
   const updateComponent = useStore(s => s.updateComponent)
   const updateValidation = useStore(s => s.updateValidation)
   const setPreset = useStore(s => s.setPreset)
@@ -430,7 +431,7 @@ export const PropertyEditor: React.FC<PropertyEditorProps> = ({
             <div className="flex-1 min-h-0">
               <Editor
                 height="100%"
-                theme="vs-dark"
+                theme={appTheme === 'light' ? 'light' : 'vs-dark'}
                 language="json"
                 value={localJSON}
                 onChange={handleJSONChange}
@@ -598,7 +599,7 @@ export const PropertyEditor: React.FC<PropertyEditorProps> = ({
                         <textarea
                           id={inputId}
                           rows={2}
-                          className="w-full p-2 text-xs font-mono bg-canvas text-foreground placeholder:text-[#8E9DAE] border border-border-control rounded resize-y"
+                          className="w-full p-2 text-xs font-mono bg-canvas text-foreground placeholder:text-muted-foreground/70 border border-border-control rounded resize-y"
                           value={strVal}
                           placeholder={`Enter ${label.toLowerCase()}...`}
                           onChange={(e) => handleLocalComponentChange(key, e.target.value)}
@@ -609,7 +610,7 @@ export const PropertyEditor: React.FC<PropertyEditorProps> = ({
                         <input
                           id={inputId}
                           type="text"
-                          className="w-full px-2.5 py-1.5 text-xs font-mono bg-canvas text-foreground placeholder:text-[#8E9DAE] border border-border-control rounded"
+                          className="w-full px-2.5 py-1.5 text-xs font-mono bg-canvas text-foreground placeholder:text-muted-foreground/70 border border-border-control rounded"
                           value={strVal}
                           placeholder="true / false"
                           onChange={(e) => handleLocalComponentChange(key, e.target.value)}

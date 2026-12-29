@@ -1,0 +1,94 @@
+{
+  "version": "0.1.18",
+  "testFunctions": [
+    {
+      "dataKey": "no_hp",
+      "componentValidation": [
+        "no_hp"
+      ],
+      "validations": [
+        {
+          "test": "(() => { const v = String(getValue('no_hp') || '').trim(); return v !== '' && !/^[0-9]+$/.test(v); })()",
+          "message": "Nomor HP hanya boleh diisi angka.",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "tgl_kunjungan_bl",
+      "componentValidation": [
+        "tgl_kunjungan_bl@$ROW1$",
+        "tgl_kunjungan_bl@$ROW$#1",
+        "tgl_kunjungan_bl@$ROW$#2"
+      ],
+      "validations": [
+        {
+          "test": "(() => {\nconst norm = (x) => {\n  if (!x) return '';\n  if (x instanceof Date) return x.toISOString().slice(0, 10);\n  const s = String(x).trim();\n  let m = s.match(/^(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})/);\n  if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');\n  m = s.match(/^(\\d{1,2})[-/](\\d{1,2})[-/](\\d{4})/);\n  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');\n  return '';\n};\n  const r1 = typeof getRowIndex === 'function' ? String(getRowIndex(1) ?? '').replace(/^#/, '').trim() : '';\n  if (r1 !== '2') return false;\n  const tPrev = norm(getValue('tgl_kunjungan_bl@$ROW$#1'));\n  const tCurr = norm(getValue('tgl_kunjungan_bl@$ROW1$'));\n  if (!tPrev || !tCurr) return false;\n  return tCurr < tPrev;\n})()",
+          "message": "Tanggal Pemeriksaan harus lebih besar atau sama dengan Tanggal Penyerahan.",
+          "type": 2
+        },
+        {
+          "test": "(() => {\nconst norm = (x) => {\n  if (!x) return '';\n  if (x instanceof Date) return x.toISOString().slice(0, 10);\n  const s = String(x).trim();\n  let m = s.match(/^(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})/);\n  if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');\n  m = s.match(/^(\\d{1,2})[-/](\\d{1,2})[-/](\\d{4})/);\n  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');\n  return '';\n};\n  const r1 = typeof getRowIndex === 'function' ? String(getRowIndex(1) ?? '').replace(/^#/, '').trim() : '';\n  if (r1 !== '3') return false;\n  const tPrev = norm(getValue('tgl_kunjungan_bl@$ROW$#2'));\n  const tCurr = norm(getValue('tgl_kunjungan_bl@$ROW1$'));\n  if (!tPrev || !tCurr) return false;\n  return tCurr < tPrev;\n})()",
+          "message": "Tanggal Pengambilan harus lebih besar atau sama dengan Tanggal Pemeriksaan.",
+          "type": 2
+        },
+        {
+          "test": "(() => {\nconst norm = (x) => {\n  if (!x) return '';\n  if (x instanceof Date) return x.toISOString().slice(0, 10);\n  const s = String(x).trim();\n  let m = s.match(/^(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})/);\n  if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');\n  m = s.match(/^(\\d{1,2})[-/](\\d{1,2})[-/](\\d{4})/);\n  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');\n  return '';\n};\n  const d = norm(getValue('tgl_kunjungan_bl@$ROW1$'));\n  if (!d) return false;\n  return Number(d.slice(0, 4)) !== new Date().getFullYear();\n})()",
+          "message": "Tanggal kunjungan tidak boleh di luar tahun berjalan.",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "jumlah_barang",
+      "componentValidation": [
+        "jumlah_barang@$ROW$"
+      ],
+      "validations": [
+        {
+          "test": "(() => { const v = getValue('jumlah_barang@$ROW$'); return v !== undefined && v !== '' && Number(v) <= 0; })()",
+          "message": "Jumlah harus terisi minimal 1.",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "harga_satuan",
+      "componentValidation": [
+        "harga_satuan@$ROW$"
+      ],
+      "validations": [
+        {
+          "test": "(() => { const v = getValue('harga_satuan@$ROW$'); return v !== undefined && v !== '' && Number(v) <= 0; })()",
+          "message": "Harga per Satuan harus terisi minimal 1.",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "tgl_kunjungan_hr",
+      "componentValidation": [
+        "tgl_kunjungan_hr@$ROW$",
+        "tgl_kunjungan_hr#1",
+        "tgl_kunjungan_hr#2"
+      ],
+      "validations": [
+        {
+          "test": "(() => {\nconst norm = (x) => {\n  if (!x) return '';\n  if (x instanceof Date) return x.toISOString().slice(0, 10);\n  const s = String(x).trim();\n  let m = s.match(/^(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})/);\n  if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');\n  m = s.match(/^(\\d{1,2})[-/](\\d{1,2})[-/](\\d{4})/);\n  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');\n  return '';\n};\n  const d = norm(getValue('tgl_kunjungan_hr@$ROW$'));\n  if (!d) return false;\n  const year = Number(d.slice(0, 4));\n  return year !== new Date().getFullYear();\n})()",
+          "message": "Tanggal kunjungan tidak boleh di luar tahun berjalan.",
+          "type": 2
+        },
+        {
+          "test": "(() => {\nconst norm = (x) => {\n  if (!x) return '';\n  if (x instanceof Date) return x.toISOString().slice(0, 10);\n  const s = String(x).trim();\n  let m = s.match(/^(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})/);\n  if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');\n  m = s.match(/^(\\d{1,2})[-/](\\d{1,2})[-/](\\d{4})/);\n  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');\n  return '';\n};\n  const r0 = typeof getRowIndex === 'function' ? String(getRowIndex(0) ?? '').replace(/^#/, '').trim() : '';\n  if (r0 !== '3') return false;\n  const tPrev = norm(getValue('tgl_kunjungan_hr#2'));\n  const tCurr = norm(getValue('tgl_kunjungan_hr@$ROW$'));\n  if (!tPrev || !tCurr) return false;\n  return tCurr < tPrev;\n})()",
+          "message": "Tanggal Pengambilan harus lebih besar atau sama dengan Tanggal Pemeriksaan.",
+          "type": 2
+        },
+        {
+          "test": "(() => {\nconst norm = (x) => {\n  if (!x) return '';\n  if (x instanceof Date) return x.toISOString().slice(0, 10);\n  const s = String(x).trim();\n  let m = s.match(/^(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})/);\n  if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');\n  m = s.match(/^(\\d{1,2})[-/](\\d{1,2})[-/](\\d{4})/);\n  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');\n  return '';\n};\n  const r0 = typeof getRowIndex === 'function' ? String(getRowIndex(0) ?? '').replace(/^#/, '').trim() : '';\n  if (r0 !== '2') return false;\n  const tPrev = norm(getValue('tgl_kunjungan_hr#1'));\n  const tCurr = norm(getValue('tgl_kunjungan_hr@$ROW$'));\n  if (!tPrev || !tCurr) return false;\n  return tCurr < tPrev;\n})()",
+          "message": "Tanggal Pemeriksaan harus lebih besar atau sama dengan Tanggal Penyerahan.",
+          "type": 2
+        }
+      ]
+    }
+  ]
+}

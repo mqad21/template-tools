@@ -7,29 +7,84 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies & build outputs
 node_modules
 dist
 dist-ssr
 *.local
+/form-engine.zip
+/form-engine-dist/
 
-# Editor directories and files
+# Editor & OS files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+/nul
 
 # History directory (removed feature)
 history/
-apps/web/.env
 
 # Template backups and temp caches
 **/backup/
+templates/**/*_backup_*.json
+
+# Environment & secrets
+.env
 *.env
 *.env.*
 !.env.example
+apps/web/.env
+
+# Session, captcha, and raw server dumps
+tools/*session*.json
+tools/captcha_page.html
+tools/*captcha*.js
+tools/open_headed_solver.js
+tools/*.png
+tools/server_*.json
+tools/live_cawi_val_*.json
+tools/val_develop_raw.json
+tools/archive/
+tools/templates/
+tools/debug_*.js
+tools/temp_*.js
+tools/test_*.js
+
+# Debug screenshots & temporary dumps in root
+/*.png
+/*_dump.txt
+/all_rules_detailed.txt
+/all_questions.json
+/all_vars_extracted.json
+/extracted_rules.json
+/metaByVar_extracted.json
+/rulesByVar_extracted.json
+/debug_*.js
+/temp_*
+/inspect_*.js
+/test_*.js
+/analyze_diff.js
+/detailed_diff.js
+/check_sync_progress.mjs
+/finalize_sync.cjs
+
+# Large reference documents & duplicate binaries
+/UC_SE2026*.pdf
+/Metadata_Elaborasi_SE2026.xlsx
+templates/6397ceef-efc2-462a-9007-6998e341c308/kuesioner_gbset.xlsx
+templates/6397ceef-efc2-462a-9007-6998e341c308/*.pdf
+
+# One-off tool scripts & audit artifacts
+/anti-slop/
+/apps/extension/public/web/assets/*
+!apps/extension/public/web/assets/index-CAwPp-tx.js
+!apps/extension/public/web/assets/index-Deqv3pJL.css
+
 

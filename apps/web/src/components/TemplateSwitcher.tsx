@@ -209,7 +209,7 @@ export const TemplateSwitcher: React.FC = () => {
                   autoFocus
                   type="text"
                   placeholder="Paste template UUID..."
-                  className="w-full px-2.5 py-2 bg-canvas border border-border-control rounded text-xs font-mono text-foreground placeholder:text-[#8E9DAE]"
+                  className="w-full px-2.5 py-2 bg-canvas border border-border-control rounded text-xs font-mono text-foreground placeholder:text-muted-foreground/70"
                   value={newId}
                   onChange={(e) => setNewId(e.target.value)}
                 />

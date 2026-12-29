@@ -1,0 +1,150 @@
+{
+  "description": "sensus_ekonomi_2026",
+  "dataKey": "sensus_ekonomi_2026",
+  "predata": [
+    {
+      "dataKey": "responden",
+      "answer": "-"
+    },
+    {
+      "dataKey": "phone_number",
+      "answer": ""
+    },
+    {
+      "dataKey": "landline_number",
+      "answer": "6281275981387"
+    },
+    {
+      "dataKey": "cawi_identifier",
+      "answer": "1408031103220005"
+    },
+    {
+      "dataKey": "lat",
+      "answer": ""
+    },
+    {
+      "dataKey": "long",
+      "answer": ""
+    },
+    {
+      "dataKey": "status_sample",
+      "answer": "PRIMARY"
+    },
+    {
+      "dataKey": "strata",
+      "answer": ""
+    },
+    {
+      "dataKey": "email",
+      "answer": "melasari048@gmail.com"
+    },
+    {
+      "dataKey": "email_prelist",
+      "answer": "melasari048@gmail.com"
+    },
+    {
+      "dataKey": "ref_source",
+      "answer": "-"
+    },
+    {
+      "dataKey": "need_verify",
+      "answer": "true"
+    },
+    {
+      "dataKey": "gl_cawi_keluarga",
+      "answer": "true"
+    },
+    {
+      "dataKey": "is_cawi",
+      "answer": 1
+    },
+    {
+      "dataKey": "is_keluarga",
+      "answer": 1
+    },
+    {
+      "dataKey": "is_prelist",
+      "answer": 1
+    },
+    {
+      "dataKey": "no_kk",
+      "answer": "1408031103220005"
+    },
+    {
+      "dataKey": "register_nik",
+      "answer": "1306105205870001"
+    },
+    {
+      "dataKey": "nama_kk",
+      "answer": "FEBRI ARIANTO"
+    },
+    {
+      "dataKey": "nama_principal",
+      "answer": "FEBRI ARIANTO"
+    },
+    {
+      "dataKey": "ada_keluarga",
+      "answer": [
+        {
+          "value": "1",
+          "label": "1. Ditemukan",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kode_bang",
+      "answer": [
+        {
+          "value": "2",
+          "label": "2. Bangunan Campuran",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "list_individu_dtsen_prelist",
+      "answer": [
+        {
+          "value": 1,
+          "label": "FEBRI ARIANTO",
+          "nama_ak": "FEBRI ARIANTO",
+          "is_prelist": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "hubungan#1",
+      "answer": [
+        {
+          "value": "1",
+          "label": "Kepala Keluarga"
+        }
+      ]
+    },
+    {
+      "dataKey": "prov",
+      "answer": "[14] RIAU"
+    },
+    {
+      "dataKey": "kab",
+      "answer": "[02] INDRAGIRI HULU"
+    },
+    {
+      "dataKey": "kec",
+      "answer": "[050] RENGAT BARAT"
+    },
+    {
+      "dataKey": "desa",
+      "answer": "[011] PEMATANG REBA"
+    },
+    {
+      "dataKey": "kodesls",
+      "answer": "000000"
+    },
+    {
+      "dataKey": "nama_sls",
+      "answer": "[0000] -"
+    }
+  ]
+}

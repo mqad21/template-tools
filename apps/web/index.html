@@ -6,6 +6,18 @@
     <link rel="icon" href="./favicon.ico" sizes="any" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fasih Form Studio</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('fasih_theme');
+          if (t === 'light') {
+            document.documentElement.classList.add('light');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

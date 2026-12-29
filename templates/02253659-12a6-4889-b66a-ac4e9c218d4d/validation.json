@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "errorCode": 500,
+  "message": "Internal Server Error",
+  "data": null
+}

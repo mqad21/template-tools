@@ -164,7 +164,7 @@ function attachTemplateFsMiddleware(middlewares: any) {
       if (fs.existsSync(filePath)) {
         return JSON.parse(fs.readFileSync(filePath, 'utf8'))
       }
-    } catch {}
+    } catch { }
     return null
   }
 
@@ -272,7 +272,7 @@ function attachTemplateFsMiddleware(middlewares: any) {
                 path.join(tplDir, 'template.json'),
                 path.join(backupDir, `template_${ts}.json`)
               )
-            } catch {}
+            } catch { }
           }
 
           if (body.template !== undefined) {
@@ -346,7 +346,7 @@ function localEnvTokenPlugin(): Plugin {
           const out = execFileSync('node', [scriptPath], { encoding: 'utf8', timeout: 15000, stdio: ['pipe', 'pipe', 'ignore'] })
           const lastLine = out.trim().split('\n').pop()
           if (lastLine) console.log(lastLine)
-        } catch {}
+        } catch { }
       }, 1500)
     },
     configurePreviewServer(server) {
@@ -360,7 +360,7 @@ function localEnvTokenPlugin(): Plugin {
 // https://vitejs.dev/config/
 export default defineConfig({
   base: './',
-  envPrefix: ['VITE_'],
+  envPrefix: ['VITE_', 'SSO_'],
   plugins: [react(), localEnvTokenPlugin()],
   resolve: {
     alias: {
@@ -388,6 +388,21 @@ export default defineConfig({
     allowedHosts: true,
     port: 5175,
     proxy: {
+      '/api/sso': {
+        target: 'https://sso.bps.go.id',
+        changeOrigin: true,
+        cookiePathRewrite: '/',
+        timeout: 20000,
+        proxyTimeout: 20000,
+        rewrite: (path) => path.replace(/^\/api\/sso/, ''),
+        configure: (proxy) => {
+          proxy.on('proxyRes', (proxyRes) => {
+            if (proxyRes.headers.location && proxyRes.headers.location.startsWith('/')) {
+              proxyRes.headers.location = '/api/sso' + proxyRes.headers.location
+            }
+          })
+        }
+      },
       '/api/proxy-sm': {
         target: 'https://fasih-sm.bps.go.id',
         changeOrigin: true,

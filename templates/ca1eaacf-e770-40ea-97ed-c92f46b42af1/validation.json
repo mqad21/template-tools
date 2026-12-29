@@ -1,0 +1,1915 @@
+{
+  "description": "Aturan Validasi Kuesioner Survei Kunjungan Gandrung Sewu 2026 (Blok I s.d. Blok V)",
+  "dataKey": "survei_kunjungan_gandrung_sewu_2026",
+  "version": "0.0.1",
+  "testFunctions": [
+    {
+      "dataKey": "nama",
+      "componentValidation": [
+        "nama"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('nama'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan nama\" data-en=\"Please enter your name\">Harap isikan nama</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan nama\" data-en=\"Please enter your name\">Harap isikan nama</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "jk",
+      "componentValidation": [
+        "jk"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('jk'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan jenis kelamin\" data-en=\"Please select your sex\">Harap isikan jenis kelamin</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan jenis kelamin\" data-en=\"Please select your sex\">Harap isikan jenis kelamin</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "usia",
+      "componentValidation": [
+        "usia"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('usia'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan usia\" data-en=\"Please enter your age\">Harap isikan usia</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan usia\" data-en=\"Please enter your age\">Harap isikan usia</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('usia'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) < 10; })()",
+          "message": "<span data-id=\"Cek kembali isian. Apakah benar usia anda kurang dari 10 tahun?\" data-en=\"Please check your entry. Is it correct that your age is under 10 years?\">Cek kembali isian. Apakah benar usia anda kurang dari 10 tahun?</span>",
+          "type": 1,
+          "errorMessage": "<span data-id=\"Cek kembali isian. Apakah benar usia anda kurang dari 10 tahun?\" data-en=\"Please check your entry. Is it correct that your age is under 10 years?\">Cek kembali isian. Apakah benar usia anda kurang dari 10 tahun?</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('usia'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) > 98; })()",
+          "message": "<span data-id=\"Usia maksimal 98 tahun\" data-en=\"Maximum age is 98 years\">Usia maksimal 98 tahun</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Usia maksimal 98 tahun\" data-en=\"Maximum age is 98 years\">Usia maksimal 98 tahun</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "pendidikan",
+      "componentValidation": [
+        "pendidikan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('pendidikan'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan jenjang pendidikan tertinggi yang ditamatkan\" data-en=\"Please select your highest level of education completed\">Harap isikan jenjang pendidikan tertinggi yang ditamatkan</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan jenjang pendidikan tertinggi yang ditamatkan\" data-en=\"Please select your highest level of education completed\">Harap isikan jenjang pendidikan tertinggi yang ditamatkan</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "aktivitas_utama",
+      "componentValidation": [
+        "aktivitas_utama"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('aktivitas_utama'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan aktivitas utama\" data-en=\"Please select your main activity\">Harap isikan aktivitas utama</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan aktivitas utama\" data-en=\"Please select your main activity\">Harap isikan aktivitas utama</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "pekerjaan_utama",
+      "componentValidation": [
+        "pekerjaan_utama"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('pekerjaan_utama'); let r5 = (function(){ let x = getValue('aktivitas_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r5 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan pekerjaan utama/jabatan Anda\" data-en=\"Please enter your main occupation/job position\">Harap isikan pekerjaan utama/jabatan Anda</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan pekerjaan utama/jabatan Anda\" data-en=\"Please enter your main occupation/job position\">Harap isikan pekerjaan utama/jabatan Anda</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('pekerjaan_utama'); let r5 = (function(){ let x = getValue('aktivitas_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r5 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R6 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R6 must be left blank (question skipped)\">R6 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R6 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R6 must be left blank (question skipped)\">R6 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "kategori_pekerjaan",
+      "componentValidation": [
+        "kategori_pekerjaan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('kategori_pekerjaan'); let r5 = (function(){ let x = getValue('aktivitas_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r5 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Kategori pekerjaan utama belum terisi. Periksa isian R6\" data-en=\"The main occupation category has not been filled in. Please check your answer to R6\">Kategori pekerjaan utama belum terisi. Periksa isian R6</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Kategori pekerjaan utama belum terisi. Periksa isian R6\" data-en=\"The main occupation category has not been filled in. Please check your answer to R6\">Kategori pekerjaan utama belum terisi. Periksa isian R6</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kategori_pekerjaan'); let r5 = (function(){ let x = getValue('aktivitas_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r5 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R6_kategori tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R6_kategori must be left blank (question skipped)\">R6_kategori tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R6_kategori tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R6_kategori must be left blank (question skipped)\">R6_kategori tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "peran_utama",
+      "componentValidation": [
+        "peran_utama"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('peran_utama'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan peran utama dalam Gandrung Sewu\" data-en=\"Please select your main role at Gandrung Sewu\">Harap isikan peran utama dalam Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan peran utama dalam Gandrung Sewu\" data-en=\"Please select your main role at Gandrung Sewu\">Harap isikan peran utama dalam Gandrung Sewu</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "peran_utama_lainnya",
+      "componentValidation": [
+        "peran_utama_lainnya"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('peran_utama_lainnya'); let r7 = (function(){ let x = getValue('peran_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r7 == 8 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi peran utama lainnya\" data-en=\"Please specify your other main role\">Harap isi peran utama lainnya</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi peran utama lainnya\" data-en=\"Please specify your other main role\">Harap isi peran utama lainnya</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('peran_utama_lainnya'); let r7 = (function(){ let x = getValue('peran_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r7 != 8 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R7_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R7_lainnya must be left blank (question skipped)\">R7_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R7_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R7_lainnya must be left blank (question skipped)\">R7_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "asal_negara",
+      "componentValidation": [
+        "asal_negara"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('asal_negara'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan asal negara\" data-en=\"Please select your country of origin\">Harap isikan asal negara</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan asal negara\" data-en=\"Please select your country of origin\">Harap isikan asal negara</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "provinsi",
+      "componentValidation": [
+        "provinsi"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('provinsi'); return (function(){ let x = getValue('asal_negara'); let v = Array.isArray(x) ? (x[0]?.value || x[0]?.label || '') : (x || ''); return String(v).toUpperCase() === 'ID' || String(v).toLowerCase().includes('indonesia'); })() && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan provinsi tempat tinggal Anda\" data-en=\"Please select your province of residence\">Harap isikan provinsi tempat tinggal Anda</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan provinsi tempat tinggal Anda\" data-en=\"Please select your province of residence\">Harap isikan provinsi tempat tinggal Anda</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('provinsi'); return !(function(){ let x = getValue('asal_negara'); let v = Array.isArray(x) ? (x[0]?.value || x[0]?.label || '') : (x || ''); return String(v).toUpperCase() === 'ID' || String(v).toLowerCase().includes('indonesia'); })() && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R9 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R9 must be left blank (question skipped)\">R9 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R9 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R9 must be left blank (question skipped)\">R9 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "kabupaten",
+      "componentValidation": [
+        "kabupaten"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('kabupaten'); return (function(){ let x = getValue('asal_negara'); let v = Array.isArray(x) ? (x[0]?.value || x[0]?.label || '') : (x || ''); return String(v).toUpperCase() === 'ID' || String(v).toLowerCase().includes('indonesia'); })() && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan kabupaten/kota tempat tinggal Anda\" data-en=\"Please select your regency/city of residence\">Harap isikan kabupaten/kota tempat tinggal Anda</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan kabupaten/kota tempat tinggal Anda\" data-en=\"Please select your regency/city of residence\">Harap isikan kabupaten/kota tempat tinggal Anda</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kabupaten'); return !(function(){ let x = getValue('asal_negara'); let v = Array.isArray(x) ? (x[0]?.value || x[0]?.label || '') : (x || ''); return String(v).toUpperCase() === 'ID' || String(v).toLowerCase().includes('indonesia'); })() && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R10 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R10 must be left blank (question skipped)\">R10 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R10 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R10 must be left blank (question skipped)\">R10 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "pintu_masuk",
+      "componentValidation": [
+        "pintu_masuk"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('pintu_masuk'); return !(function(){ let x = getValue('asal_negara'); let v = Array.isArray(x) ? (x[0]?.value || x[0]?.label || '') : (x || ''); return String(v).toUpperCase() === 'ID' || String(v).toLowerCase().includes('indonesia'); })() && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan pintu masuk kedatangan di Indonesia\" data-en=\"Please select your port of entry to Indonesia\">Harap isikan pintu masuk kedatangan di Indonesia</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan pintu masuk kedatangan di Indonesia\" data-en=\"Please select your port of entry to Indonesia\">Harap isikan pintu masuk kedatangan di Indonesia</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('pintu_masuk'); return (function(){ let x = getValue('asal_negara'); let v = Array.isArray(x) ? (x[0]?.value || x[0]?.label || '') : (x || ''); return String(v).toUpperCase() === 'ID' || String(v).toLowerCase().includes('indonesia'); })() && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R11 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R11 must be left blank (question skipped)\">R11 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R11 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R11 must be left blank (question skipped)\">R11 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "tujuan_perjalanan",
+      "componentValidation": [
+        "tujuan_perjalanan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('tujuan_perjalanan'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan tujuan utama perjalanan Anda\" data-en=\"Please select the main purpose of your trip\">Harap isikan tujuan utama perjalanan Anda</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan tujuan utama perjalanan Anda\" data-en=\"Please select the main purpose of your trip\">Harap isikan tujuan utama perjalanan Anda</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "tujuan_perjalanan_lainnya",
+      "componentValidation": [
+        "tujuan_perjalanan_lainnya"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('tujuan_perjalanan_lainnya'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 5 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi tujuan utama perjalanan lainnya\" data-en=\"Please specify the other main purpose of your trip\">Harap isi tujuan utama perjalanan lainnya</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi tujuan utama perjalanan lainnya\" data-en=\"Please specify the other main purpose of your trip\">Harap isi tujuan utama perjalanan lainnya</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('tujuan_perjalanan_lainnya'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 5 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R12_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R12_lainnya must be left blank (question skipped)\">R12_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R12_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R12_lainnya must be left blank (question skipped)\">R12_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "total_kelompok",
+      "componentValidation": [
+        "total_kelompok"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('total_kelompok'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan jumlah orang dalam kelompok perjalanan\" data-en=\"Please enter the number of people in your travel party\">Harap isikan jumlah orang dalam kelompok perjalanan</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan jumlah orang dalam kelompok perjalanan\" data-en=\"Please enter the number of people in your travel party\">Harap isikan jumlah orang dalam kelompok perjalanan</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('total_kelompok'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) < 1; })()",
+          "message": "<span data-id=\"Jumlah orang dalam kelompok minimal 1 (Anda sendiri)\" data-en=\"The travel party must have at least 1 person (yourself)\">Jumlah orang dalam kelompok minimal 1 (Anda sendiri)</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Jumlah orang dalam kelompok minimal 1 (Anda sendiri)\" data-en=\"The travel party must have at least 1 person (yourself)\">Jumlah orang dalam kelompok minimal 1 (Anda sendiri)</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('total_kelompok'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) > 20; })()",
+          "message": "<span data-id=\"Cek kembali isian. Apakah benar jumlah orang dalam kelompok perjalanan lebih dari 20?\" data-en=\"Please check your entry. Is it correct that your travel party has more than 20 people?\">Cek kembali isian. Apakah benar jumlah orang dalam kelompok perjalanan lebih dari 20?</span>",
+          "type": 1,
+          "errorMessage": "<span data-id=\"Cek kembali isian. Apakah benar jumlah orang dalam kelompok perjalanan lebih dari 20?\" data-en=\"Please check your entry. Is it correct that your travel party has more than 20 people?\">Cek kembali isian. Apakah benar jumlah orang dalam kelompok perjalanan lebih dari 20?</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('total_kelompok'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) > 100; })()",
+          "message": "<span data-id=\"Jumlah orang dalam kelompok perjalanan maksimal 100\" data-en=\"The maximum travel party size is 100 people\">Jumlah orang dalam kelompok perjalanan maksimal 100</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Jumlah orang dalam kelompok perjalanan maksimal 100\" data-en=\"The maximum travel party size is 100 people\">Jumlah orang dalam kelompok perjalanan maksimal 100</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "total_hadir",
+      "componentValidation": [
+        "total_hadir"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('total_hadir'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan jumlah orang yang menghadiri event Gandrung Sewu\" data-en=\"Please enter the number of people attending the Gandrung Sewu event\">Harap isikan jumlah orang yang menghadiri event Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan jumlah orang yang menghadiri event Gandrung Sewu\" data-en=\"Please enter the number of people attending the Gandrung Sewu event\">Harap isikan jumlah orang yang menghadiri event Gandrung Sewu</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('total_hadir'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) < 1; })()",
+          "message": "<span data-id=\"Jumlah yang menghadiri event minimal 1 (Anda sendiri)\" data-en=\"The number attending the event must be at least 1 (yourself)\">Jumlah yang menghadiri event minimal 1 (Anda sendiri)</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Jumlah yang menghadiri event minimal 1 (Anda sendiri)\" data-en=\"The number attending the event must be at least 1 (yourself)\">Jumlah yang menghadiri event minimal 1 (Anda sendiri)</span>"
+        },
+        {
+          "test": "(function(){ let h = getValue('total_hadir'); let t = getValue('total_kelompok'); if (!h || !t) return false; return Number(h) > Number(t); })()",
+          "message": "<span data-id=\"Jumlah yang menghadiri event tidak boleh lebih dari total orang dalam kelompok\" data-en=\"The number attending the event cannot exceed the total number of people in the travel party\">Jumlah yang menghadiri event tidak boleh lebih dari total orang dalam kelompok</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Jumlah yang menghadiri event tidak boleh lebih dari total orang dalam kelompok\" data-en=\"The number attending the event cannot exceed the total number of people in the travel party\">Jumlah yang menghadiri event tidak boleh lebih dari total orang dalam kelompok</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "rencana_pp",
+      "componentValidation": [
+        "rencana_pp"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('rencana_pp'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Periksa kembali apakah Anda melakukan perjalanan pulang-pergi pada hari yang sama\" data-en=\"Please check whether you are making a same-day round trip\">Periksa kembali apakah Anda melakukan perjalanan pulang-pergi pada hari yang sama</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Periksa kembali apakah Anda melakukan perjalanan pulang-pergi pada hari yang sama\" data-en=\"Please check whether you are making a same-day round trip\">Periksa kembali apakah Anda melakukan perjalanan pulang-pergi pada hari yang sama</span>"
+        },
+        {
+          "test": "(function(){ let r14 = (function(){ let x = getValue('rencana_pp'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r14 == 1 && !(function(){ let x = getValue('asal_negara'); let v = Array.isArray(x) ? (x[0]?.value || x[0]?.label || '') : (x || ''); return String(v).toUpperCase() === 'ID' || String(v).toLowerCase().includes('indonesia'); })(); })()",
+          "message": "<span data-id=\"Cek kembali isian. Apakah benar Anda melakukan perjalanan pulang-pergi pada hari yang sama?\" data-en=\"Please check your entry. Is it correct that you are making a same-day round trip?\">Cek kembali isian. Apakah benar Anda melakukan perjalanan pulang-pergi pada hari yang sama?</span>",
+          "type": 1,
+          "errorMessage": "<span data-id=\"Cek kembali isian. Apakah benar Anda melakukan perjalanan pulang-pergi pada hari yang sama?\" data-en=\"Please check your entry. Is it correct that you are making a same-day round trip?\">Cek kembali isian. Apakah benar Anda melakukan perjalanan pulang-pergi pada hari yang sama?</span>"
+        },
+        {
+          "test": "(function(){ let r14 = (function(){ let x = getValue('rencana_pp'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r14 == 1 && (function(){ let x = getValue('asal_negara'); let v = Array.isArray(x) ? (x[0]?.value || x[0]?.label || '') : (x || ''); return String(v).toUpperCase() === 'ID' || String(v).toLowerCase().includes('indonesia'); })() && !(function(){ let x = getValue('provinsi'); let v = Array.isArray(x) ? (x[0]?.label || x[0]?.value || '') : (x || ''); return String(v).toLowerCase().includes('jawa timur') || String(v) === '35'; })(); })()",
+          "message": "<span data-id=\"Cek kembali isian. Apakah benar Anda melakukan perjalanan pulang-pergi pada hari yang sama?\" data-en=\"Please check your entry. Is it correct that you are making a same-day round trip?\">Cek kembali isian. Apakah benar Anda melakukan perjalanan pulang-pergi pada hari yang sama?</span>",
+          "type": 1,
+          "errorMessage": "<span data-id=\"Cek kembali isian. Apakah benar Anda melakukan perjalanan pulang-pergi pada hari yang sama?\" data-en=\"Please check your entry. Is it correct that you are making a same-day round trip?\">Cek kembali isian. Apakah benar Anda melakukan perjalanan pulang-pergi pada hari yang sama?</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "malam_perjalanan",
+      "componentValidation": [
+        "malam_perjalanan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('malam_perjalanan'); let r14 = (function(){ let x = getValue('rencana_pp'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r14 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Isikan lama perjalanan Anda\" data-en=\"Please enter the length of your trip\">Isikan lama perjalanan Anda</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Isikan lama perjalanan Anda\" data-en=\"Please enter the length of your trip\">Isikan lama perjalanan Anda</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('malam_perjalanan'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) < 1; })()",
+          "message": "<span data-id=\"Perjalanan kurang dari 1 malam\" data-en=\"The trip is less than 1 night\">Perjalanan kurang dari 1 malam</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Perjalanan kurang dari 1 malam\" data-en=\"The trip is less than 1 night\">Perjalanan kurang dari 1 malam</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('malam_perjalanan'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) > 364; })()",
+          "message": "<span data-id=\"Perjalanan lebih dari 364 malam\" data-en=\"The trip is more than 364 nights\">Perjalanan lebih dari 364 malam</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Perjalanan lebih dari 364 malam\" data-en=\"The trip is more than 364 nights\">Perjalanan lebih dari 364 malam</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('malam_perjalanan'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) > 7; })()",
+          "message": "<span data-id=\"Cek kembali isian. Apakah benar lama perjalanan lebih dari 7 malam?\" data-en=\"Please check your entry. Is it correct that your trip is longer than 7 nights?\">Cek kembali isian. Apakah benar lama perjalanan lebih dari 7 malam?</span>",
+          "type": 1,
+          "errorMessage": "<span data-id=\"Cek kembali isian. Apakah benar lama perjalanan lebih dari 7 malam?\" data-en=\"Please check your entry. Is it correct that your trip is longer than 7 nights?\">Cek kembali isian. Apakah benar lama perjalanan lebih dari 7 malam?</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('malam_perjalanan'); let r14 = (function(){ let x = getValue('rencana_pp'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r14 == 2 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R15 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R15 must be left blank (question skipped)\">R15 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R15 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R15 must be left blank (question skipped)\">R15 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "tambah_tinggal",
+      "componentValidation": [
+        "tambah_tinggal"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('tambah_tinggal'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 == 1) return false; let condLoc = (!(function(){ let x = getValue('asal_negara'); let v = Array.isArray(x) ? (x[0]?.value || x[0]?.label || '') : (x || ''); return String(v).toUpperCase() === 'ID' || String(v).toLowerCase().includes('indonesia'); })()) || (!(function(){ let x = getValue('kabupaten'); let v = Array.isArray(x) ? (x[0]?.label || x[0]?.value || '') : (x || ''); return String(v).toLowerCase().includes('banyuwangi') || String(v) === '3510'; })()); return condLoc && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan apakah Anda menambah lama tinggal di Banyuwangi khusus karena Gandrung Sewu\" data-en=\"Please indicate whether you extended your stay in Banyuwangi specifically because of Gandrung Sewu\">Harap isikan apakah Anda menambah lama tinggal di Banyuwangi khusus karena Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan apakah Anda menambah lama tinggal di Banyuwangi khusus karena Gandrung Sewu\" data-en=\"Please indicate whether you extended your stay in Banyuwangi specifically because of Gandrung Sewu\">Harap isikan apakah Anda menambah lama tinggal di Banyuwangi khusus karena Gandrung Sewu</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('tambah_tinggal'); let condLoc = (function(){ let x = getValue('asal_negara'); let v = Array.isArray(x) ? (x[0]?.value || x[0]?.label || '') : (x || ''); return String(v).toUpperCase() === 'ID' || String(v).toLowerCase().includes('indonesia'); })() && (function(){ let x = getValue('kabupaten'); let v = Array.isArray(x) ? (x[0]?.label || x[0]?.value || '') : (x || ''); return String(v).toLowerCase().includes('banyuwangi') || String(v) === '3510'; })(); return condLoc && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R16 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R16 must be left blank (question skipped)\">R16 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R16 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R16 must be left blank (question skipped)\">R16 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('tambah_tinggal'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R16 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R16 must be left blank (question skipped)\">R16 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R16 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R16 must be left blank (question skipped)\">R16 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "tambah_tinggal_hari",
+      "componentValidation": [
+        "tambah_tinggal_hari"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('tambah_tinggal_hari'); let r16 = (function(){ let x = getValue('tambah_tinggal'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r16 == 2 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan jumlah hari tambahan\" data-en=\"Please enter the number of additional days\">Harap isikan jumlah hari tambahan</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan jumlah hari tambahan\" data-en=\"Please enter the number of additional days\">Harap isikan jumlah hari tambahan</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('tambah_tinggal_hari'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) < 1; })()",
+          "message": "<span data-id=\"Tambahan hari minimal 1 hari\" data-en=\"The extension must be at least 1 day\">Tambahan hari minimal 1 hari</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Tambahan hari minimal 1 hari\" data-en=\"The extension must be at least 1 day\">Tambahan hari minimal 1 hari</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('tambah_tinggal_hari'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) > 30; })()",
+          "message": "<span data-id=\"Tambahan hari maksimal 30 hari\" data-en=\"The extension may be at most 30 days\">Tambahan hari maksimal 30 hari</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Tambahan hari maksimal 30 hari\" data-en=\"The extension may be at most 30 days\">Tambahan hari maksimal 30 hari</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('tambah_tinggal_hari'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) > 7; })()",
+          "message": "<span data-id=\"Cek kembali isian. Apakah benar tambahan hari lebih dari 7 hari?\" data-en=\"Please check your entry. Is it correct that you extended your stay by more than 7 days?\">Cek kembali isian. Apakah benar tambahan hari lebih dari 7 hari?</span>",
+          "type": 1,
+          "errorMessage": "<span data-id=\"Cek kembali isian. Apakah benar tambahan hari lebih dari 7 hari?\" data-en=\"Please check your entry. Is it correct that you extended your stay by more than 7 days?\">Cek kembali isian. Apakah benar tambahan hari lebih dari 7 hari?</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('tambah_tinggal_hari'); let r16 = (function(){ let x = getValue('tambah_tinggal'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r16 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R16_hari tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R16_hari must be left blank (question skipped)\">R16_hari tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R16_hari tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R16_hari must be left blank (question skipped)\">R16_hari tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "akomodasi_utama",
+      "componentValidation": [
+        "akomodasi_utama"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('akomodasi_utama'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi akomodasi utama saat kunjungan\" data-en=\"Please select your main accommodation during the visit\">Harap isi akomodasi utama saat kunjungan</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi akomodasi utama saat kunjungan\" data-en=\"Please select your main accommodation during the visit\">Harap isi akomodasi utama saat kunjungan</span>"
+        },
+        {
+          "test": "(function(){ let r17 = (function(){ let x = getValue('akomodasi_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has2 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '2'); })(); return r19 == 1 && has2 && r17 == 8; })()",
+          "message": "<span data-id=\"Pada R20 Anda menggunakan paket akomodasi. Harap periksa kembali akomodasi utama saat kunjungan\" data-en=\"In R20 you indicated that the package included accommodation. Please check your main accommodation during the visit\">Pada R20 Anda menggunakan paket akomodasi. Harap periksa kembali akomodasi utama saat kunjungan</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Pada R20 Anda menggunakan paket akomodasi. Harap periksa kembali akomodasi utama saat kunjungan\" data-en=\"In R20 you indicated that the package included accommodation. Please check your main accommodation during the visit\">Pada R20 Anda menggunakan paket akomodasi. Harap periksa kembali akomodasi utama saat kunjungan</span>"
+        },
+        {
+          "test": "(function(){ let r14 = (function(){ let x = getValue('rencana_pp'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let r17 = (function(){ let x = getValue('akomodasi_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r14 == 1 && r17 && r17 != 8; })()",
+          "message": "<span data-id=\"Cek kembali isian. Anda melakukan perjalanan pulang-pergi pada hari yang sama, apakah benar menggunakan akomodasi?\" data-en=\"Please check your entry. You are making a same-day round trip; is it correct that you used accommodation?\">Cek kembali isian. Anda melakukan perjalanan pulang-pergi pada hari yang sama, apakah benar menggunakan akomodasi?</span>",
+          "type": 1,
+          "errorMessage": "<span data-id=\"Cek kembali isian. Anda melakukan perjalanan pulang-pergi pada hari yang sama, apakah benar menggunakan akomodasi?\" data-en=\"Please check your entry. You are making a same-day round trip; is it correct that you used accommodation?\">Cek kembali isian. Anda melakukan perjalanan pulang-pergi pada hari yang sama, apakah benar menggunakan akomodasi?</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "angkutan",
+      "componentValidation": [
+        "angkutan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('angkutan'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi angkutan yang digunakan menuju Event Gandrung Sewu\" data-en=\"Please select the modes of transport used to get to the Gandrung Sewu Event\">Harap isi angkutan yang digunakan menuju Event Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi angkutan yang digunakan menuju Event Gandrung Sewu\" data-en=\"Please select the modes of transport used to get to the Gandrung Sewu Event\">Harap isi angkutan yang digunakan menuju Event Gandrung Sewu</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "beli_paket_perjalanan",
+      "componentValidation": [
+        "beli_paket_perjalanan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('beli_paket_perjalanan'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi menggunakan paket perjalanan/liburan/tour atau tidak\" data-en=\"Please indicate whether you purchased a travel/holiday/tour package\">Harap isi menggunakan paket perjalanan/liburan/tour atau tidak</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi menggunakan paket perjalanan/liburan/tour atau tidak\" data-en=\"Please indicate whether you purchased a travel/holiday/tour package\">Harap isi menggunakan paket perjalanan/liburan/tour atau tidak</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "jenis_paket",
+      "componentValidation": [
+        "jenis_paket"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('jenis_paket'); let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r19 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi jenis paket perjalanan/liburan/tour\" data-en=\"Please select what was included in the travel/holiday/tour package\">Harap isi jenis paket perjalanan/liburan/tour</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi jenis paket perjalanan/liburan/tour\" data-en=\"Please select what was included in the travel/holiday/tour package\">Harap isi jenis paket perjalanan/liburan/tour</span>"
+        },
+        {
+          "test": "(function(){ let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r19 != 1) return false; let cnt = (function(){ let x = getValue('jenis_paket'); return Array.isArray(x) ? x.filter(it => it.value !== undefined ? it.value : it).length : 0; })(); return cnt === 1; })()",
+          "message": "<span data-id=\"Harap pilih minimal 2 jenis paket perjalanan/liburan/tour\" data-en=\"Please select at least 2 items included in the travel/holiday/tour package\">Harap pilih minimal 2 jenis paket perjalanan/liburan/tour</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap pilih minimal 2 jenis paket perjalanan/liburan/tour\" data-en=\"Please select at least 2 items included in the travel/holiday/tour package\">Harap pilih minimal 2 jenis paket perjalanan/liburan/tour</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('jenis_paket'); let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r19 == 2 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R20 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R20 must be left blank (question skipped)\">R20 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R20 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R20 must be left blank (question skipped)\">R20 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "jenis_paket_lainnya",
+      "componentValidation": [
+        "jenis_paket_lainnya"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('jenis_paket_lainnya'); let has6 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '6'); })(); return has6 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi jenis paket perjalanan/liburan/tour lainnya\" data-en=\"Please specify the other item included in the travel/holiday/tour package\">Harap isi jenis paket perjalanan/liburan/tour lainnya</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi jenis paket perjalanan/liburan/tour lainnya\" data-en=\"Please specify the other item included in the travel/holiday/tour package\">Harap isi jenis paket perjalanan/liburan/tour lainnya</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('jenis_paket_lainnya'); let has6 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '6'); })(); return (!has6) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R20_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R20_lainnya must be left blank (question skipped)\">R20_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R20_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R20_lainnya must be left blank (question skipped)\">R20_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "harga_paket",
+      "componentValidation": [
+        "harga_paket"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('harga_paket'); let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r19 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi harga paket perjalanan/liburan/tour per orang\" data-en=\"Please enter the price of the travel/holiday/tour package per person\">Harap isi harga paket perjalanan/liburan/tour per orang</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi harga paket perjalanan/liburan/tour per orang\" data-en=\"Please enter the price of the travel/holiday/tour package per person\">Harap isi harga paket perjalanan/liburan/tour per orang</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('harga_paket'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n < 100000 || n > 100000000; })()",
+          "message": "<span data-id=\"Periksa kembali harga paket perjalanan/liburan/tour per orang\" data-en=\"Please check the price of the travel/holiday/tour package per person\">Periksa kembali harga paket perjalanan/liburan/tour per orang</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Periksa kembali harga paket perjalanan/liburan/tour per orang\" data-en=\"Please check the price of the travel/holiday/tour package per person\">Periksa kembali harga paket perjalanan/liburan/tour per orang</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('harga_paket'); let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r19 == 2 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R21 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R21 must be left blank (question skipped)\">R21 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R21 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R21 must be left blank (question skipped)\">R21 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "motivasi_utama",
+      "componentValidation": [
+        "motivasi_utama"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('motivasi_utama'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi alasan/motivasi utama menghadiri Event Gandrung Sewu\" data-en=\"Please select your main reason/motivation for attending the Gandrung Sewu Event\">Harap isi alasan/motivasi utama menghadiri Event Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi alasan/motivasi utama menghadiri Event Gandrung Sewu\" data-en=\"Please select your main reason/motivation for attending the Gandrung Sewu Event\">Harap isi alasan/motivasi utama menghadiri Event Gandrung Sewu</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "motivasi_utama_lainnya",
+      "componentValidation": [
+        "motivasi_utama_lainnya"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('motivasi_utama_lainnya'); let r22 = (function(){ let x = getValue('motivasi_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r22 == 6 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi alasan/motivasi lainnya\" data-en=\"Please specify your other reason/motivation\">Harap isi alasan/motivasi lainnya</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi alasan/motivasi lainnya\" data-en=\"Please specify your other reason/motivation\">Harap isi alasan/motivasi lainnya</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('motivasi_utama_lainnya'); let r22 = (function(){ let x = getValue('motivasi_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r22 != 6 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R22_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R22_lainnya must be left blank (question skipped)\">R22_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R22_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R22_lainnya must be left blank (question skipped)\">R22_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "sumber_informasi",
+      "componentValidation": [
+        "sumber_informasi"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('sumber_informasi'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi sumber informasi mengenai Event Gandrung Sewu\" data-en=\"Please select where you heard about the Gandrung Sewu Event\">Harap isi sumber informasi mengenai Event Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi sumber informasi mengenai Event Gandrung Sewu\" data-en=\"Please select where you heard about the Gandrung Sewu Event\">Harap isi sumber informasi mengenai Event Gandrung Sewu</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "sumber_informasi_lainnya",
+      "componentValidation": [
+        "sumber_informasi_lainnya"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('sumber_informasi_lainnya'); let r23 = (function(){ let x = getValue('sumber_informasi'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r23 == 8 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi sumber informasi lainnya\" data-en=\"Please specify the other source of information\">Harap isi sumber informasi lainnya</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi sumber informasi lainnya\" data-en=\"Please specify the other source of information\">Harap isi sumber informasi lainnya</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('sumber_informasi_lainnya'); let r23 = (function(){ let x = getValue('sumber_informasi'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r23 != 8 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R23_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R23_lainnya must be left blank (question skipped)\">R23_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R23_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R23_lainnya must be left blank (question skipped)\">R23_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "kegiatan_selama_perjalanan",
+      "componentValidation": [
+        "kegiatan_selama_perjalanan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('kegiatan_perjalanan'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi kegiatan yang dilakukan pada perjalanan ini\" data-en=\"Please select the activities you engaged in during this trip\">Harap isi kegiatan yang dilakukan pada perjalanan ini</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi kegiatan yang dilakukan pada perjalanan ini\" data-en=\"Please select the activities you engaged in during this trip\">Harap isi kegiatan yang dilakukan pada perjalanan ini</span>"
+        },
+        {
+          "test": "(function(){ let kegiatan = getValue('kegiatan_selama_perjalanan'); if (!Array.isArray(kegiatan) || kegiatan.length === 0) return false; let hasKesenian = kegiatan.some(function(a){ let v = String(a?.value !== undefined ? a.value : a).trim(); return v === '1' || v === '01'; }); return !hasKesenian; })()",
+          "message": "<span data-id=\"Wisata kesenian wajib dipilih\" data-en=\"Arts & cultural tourism must be selected\">Wisata kesenian wajib dipilih</span>",
+          "errorMessage": "<span data-id=\"Wisata kesenian wajib dipilih\" data-en=\"Arts & cultural tourism must be selected\">Wisata kesenian wajib dipilih</span>",
+          "type": 2
+        },
+        {
+          "test": "(function(){ let has14 = (function(){ let x = getValue('kegiatan_perjalanan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '14'); })(); let cnt = (function(){ let x = getValue('kegiatan_perjalanan'); return Array.isArray(x) ? x.filter(it => it.value !== undefined ? it.value : it).length : 0; })(); return has14 && cnt > 1; })()",
+          "message": "<span data-id=\"Jika memilih \"Tidak melakukan satu pun kegiatan di atas\", pilihan lainnya tidak dapat dipilih\" data-en=\"If you select \"None of the activities listed above\", no other option can be selected\">Jika memilih \"Tidak melakukan satu pun kegiatan di atas\", pilihan lainnya tidak dapat dipilih</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Jika memilih \"Tidak melakukan satu pun kegiatan di atas\", pilihan lainnya tidak dapat dipilih\" data-en=\"If you select \"None of the activities listed above\", no other option can be selected\">Jika memilih \"Tidak melakukan satu pun kegiatan di atas\", pilihan lainnya tidak dapat dipilih</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "kesan_kunjungan",
+      "componentValidation": [
+        "kesan_kunjungan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('kesan_kunjungan'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi kesan terhadap kunjungan\" data-en=\"Please select your overall impression of the visit\">Harap isi kesan terhadap kunjungan</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi kesan terhadap kunjungan\" data-en=\"Please select your overall impression of the visit\">Harap isi kesan terhadap kunjungan</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "alasan_kesan",
+      "componentValidation": [
+        "alasan_kesan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('alasan_kesan'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi alasan Anda memiliki kesan tersebut\" data-en=\"Please enter the reason for your impression\">Harap isi alasan Anda memiliki kesan tersebut</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi alasan Anda memiliki kesan tersebut\" data-en=\"Please enter the reason for your impression\">Harap isi alasan Anda memiliki kesan tersebut</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('alasan_kesan'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return String(val).trim().length < 5; })()",
+          "message": "<span data-id=\"Mohon jelaskan alasan Anda dengan lebih lengkap\" data-en=\"Please explain your reason in more detail\">Mohon jelaskan alasan Anda dengan lebih lengkap</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Mohon jelaskan alasan Anda dengan lebih lengkap\" data-en=\"Please explain your reason in more detail\">Mohon jelaskan alasan Anda dengan lebih lengkap</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "ikut_kembali",
+      "componentValidation": [
+        "ikut_kembali"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('ikut_kembali'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap pilih niat Anda untuk kembali mengikuti event Gandrung Sewu\" data-en=\"Please select whether you intend to attend the Gandrung Sewu event again\">Harap pilih niat Anda untuk kembali mengikuti event Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap pilih niat Anda untuk kembali mengikuti event Gandrung Sewu\" data-en=\"Please select whether you intend to attend the Gandrung Sewu event again\">Harap pilih niat Anda untuk kembali mengikuti event Gandrung Sewu</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "niat_mengajak",
+      "componentValidation": [
+        "niat_mengajak"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('niat_mengajak'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap pilih niat Anda mengajak saudara, rekan, atau kolega\" data-en=\"Please select whether you intend to invite relatives, friends, or colleagues\">Harap pilih niat Anda mengajak saudara, rekan, atau kolega</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap pilih niat Anda mengajak saudara, rekan, atau kolega\" data-en=\"Please select whether you intend to invite relatives, friends, or colleagues\">Harap pilih niat Anda mengajak saudara, rekan, atau kolega</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "berbagi_pengalaman",
+      "componentValidation": [
+        "berbagi_pengalaman"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('berbagi_pengalaman'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap pilih rencana membagikan pengalaman melalui media sosial\" data-en=\"Please select whether you plan to share your experience on social media\">Harap pilih rencana membagikan pengalaman melalui media sosial</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap pilih rencana membagikan pengalaman melalui media sosial\" data-en=\"Please select whether you plan to share your experience on social media\">Harap pilih rencana membagikan pengalaman melalui media sosial</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_akomodasi",
+      "componentValidation": [
+        "p_akomodasi"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_akomodasi'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran akomodasi/penginapan\" data-en=\"Please enter the expenditure on accommodation/lodging\">Harap isi pengeluaran akomodasi/penginapan</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran akomodasi/penginapan\" data-en=\"Please enter the expenditure on accommodation/lodging\">Harap isi pengeluaran akomodasi/penginapan</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_akomodasi'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 25000 || n > 50000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let r17 = (function(){ let x = getValue('akomodasi_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let r30 = getValue('p_akomodasi'); let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasPaketAkom = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '2'); })(); if (['1','2','3','4','5'].includes(String(r17)) && (r30 === 0 || r30 === '0')) { return r19 == 2 || !hasPaketAkom; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar. Anda menggunakan akomodasi berbayar\" data-en=\"The expenditure amount is not reasonable. You used paid accommodation\">Nominal pengeluaran tidak wajar. Anda menggunakan akomodasi berbayar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar. Anda menggunakan akomodasi berbayar\" data-en=\"The expenditure amount is not reasonable. You used paid accommodation\">Nominal pengeluaran tidak wajar. Anda menggunakan akomodasi berbayar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_akomodasi'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R30 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R30 must be left blank (question skipped)\">R30 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R30 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R30 must be left blank (question skipped)\">R30 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_mamin",
+      "componentValidation": [
+        "p_mamin"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_mamin'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran makanan/minuman\" data-en=\"Please enter the expenditure on food and beverages\">Harap isi pengeluaran makanan/minuman</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran makanan/minuman\" data-en=\"Please enter the expenditure on food and beverages\">Harap isi pengeluaran makanan/minuman</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_mamin'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 5000 || n > 50000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let r31 = getValue('p_mamin'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 != 1) return false; if (r31 === 0 || r31 === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has3 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '3'); })(); return r19 == 2 || !has3; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_mamin'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R31 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R31 must be left blank (question skipped)\">R31 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R31 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R31 must be left blank (question skipped)\">R31 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "angkutan_udara",
+      "componentValidation": [
+        "angkutan_udara"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('angkutan_udara'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r12 == 1 && hasCode && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran angkutan udara\" data-en=\"Please enter the expenditure on air transport\">Harap isi pengeluaran angkutan udara</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran angkutan udara\" data-en=\"Please enter the expenditure on air transport\">Harap isi pengeluaran angkutan udara</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_udara'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 250000 || n > 25000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_udara'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 != 1) return false; if (val === 0 || val === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has1 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r19 == 2 || !has1; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_udara'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32a must be left blank (question skipped)\">R32a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32a must be left blank (question skipped)\">R32a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_udara'); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return (!hasCode) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32a must be left blank (question skipped)\">R32a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32a must be left blank (question skipped)\">R32a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "angkutan_laut",
+      "componentValidation": [
+        "angkutan_laut"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('angkutan_laut'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '2'); })(); return r12 == 1 && hasCode && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran angkutan laut\" data-en=\"Please enter the expenditure on sea transport\">Harap isi pengeluaran angkutan laut</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran angkutan laut\" data-en=\"Please enter the expenditure on sea transport\">Harap isi pengeluaran angkutan laut</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_laut'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 20000 || n > 15000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_laut'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 != 1) return false; if (val === 0 || val === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has1 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r19 == 2 || !has1; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_laut'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32b must be left blank (question skipped)\">R32b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32b must be left blank (question skipped)\">R32b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_laut'); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '2'); })(); return (!hasCode) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32b must be left blank (question skipped)\">R32b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32b must be left blank (question skipped)\">R32b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "angkutan_air",
+      "componentValidation": [
+        "angkutan_air"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('angkutan_air'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '3'); })(); return r12 == 1 && hasCode && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran angkutan sungai, danau, dan penyeberangan\" data-en=\"Please enter the expenditure on river, lake, and ferry transport\">Harap isi pengeluaran angkutan sungai, danau, dan penyeberangan</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran angkutan sungai, danau, dan penyeberangan\" data-en=\"Please enter the expenditure on river, lake, and ferry transport\">Harap isi pengeluaran angkutan sungai, danau, dan penyeberangan</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_air'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 10000 || n > 10000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_air'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 != 1) return false; if (val === 0 || val === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has1 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r19 == 2 || !has1; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_air'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32c must be left blank (question skipped)\">R32c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32c must be left blank (question skipped)\">R32c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_air'); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '3'); })(); return (!hasCode) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32c must be left blank (question skipped)\">R32c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32c must be left blank (question skipped)\">R32c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "angkutan_kereta",
+      "componentValidation": [
+        "angkutan_kereta"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('angkutan_kereta'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '4'); })(); return r12 == 1 && hasCode && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran angkutan darat – kereta api/listrik\" data-en=\"Please enter the expenditure on land transport – rail/electric rail\">Harap isi pengeluaran angkutan darat – kereta api/listrik</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran angkutan darat – kereta api/listrik\" data-en=\"Please enter the expenditure on land transport – rail/electric rail\">Harap isi pengeluaran angkutan darat – kereta api/listrik</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_kereta'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 2000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_kereta'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 != 1) return false; if (val === 0 || val === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has1 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r19 == 2 || !has1; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_kereta'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32d must be left blank (question skipped)\">R32d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32d must be left blank (question skipped)\">R32d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_kereta'); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '4'); })(); return (!hasCode) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32d must be left blank (question skipped)\">R32d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32d must be left blank (question skipped)\">R32d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "angkutan_umum",
+      "componentValidation": [
+        "angkutan_umum"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('angkutan_umum'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '5'); })(); return r12 == 1 && hasCode && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran angkutan darat – umum/online\" data-en=\"Please enter the expenditure on land transport – public/online services\">Harap isi pengeluaran angkutan darat – umum/online</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran angkutan darat – umum/online\" data-en=\"Please enter the expenditure on land transport – public/online services\">Harap isi pengeluaran angkutan darat – umum/online</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_umum'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 2000 || n > 4000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_umum'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 != 1) return false; if (val === 0 || val === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has1 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r19 == 2 || !has1; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_umum'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32e must be left blank (question skipped)\">R32e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32e must be left blank (question skipped)\">R32e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_umum'); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '5'); })(); return (!hasCode) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32e must be left blank (question skipped)\">R32e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32e must be left blank (question skipped)\">R32e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "angkutan_pribadi",
+      "componentValidation": [
+        "angkutan_pribadi"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('angkutan_pribadi'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '6'); })(); return r12 == 1 && hasCode && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran angkutan darat – pribadi\" data-en=\"Please enter the expenditure on land transport – private vehicle\">Harap isi pengeluaran angkutan darat – pribadi</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran angkutan darat – pribadi\" data-en=\"Please enter the expenditure on land transport – private vehicle\">Harap isi pengeluaran angkutan darat – pribadi</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_pribadi'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 20000 || n > 10000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_pribadi'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 != 1) return false; if (val === 0 || val === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has1 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r19 == 2 || !has1; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_pribadi'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32f tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32f must be left blank (question skipped)\">R32f tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32f tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32f must be left blank (question skipped)\">R32f tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_pribadi'); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '6'); })(); return (!hasCode) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32f tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32f must be left blank (question skipped)\">R32f tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32f tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32f must be left blank (question skipped)\">R32f tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "angkutan_sewa",
+      "componentValidation": [
+        "angkutan_sewa"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('angkutan_sewa'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '7'); })(); return r12 == 1 && hasCode && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran angkutan darat – sewa tanpa sopir\" data-en=\"Please enter the expenditure on land transport – rental vehicle without a driver\">Harap isi pengeluaran angkutan darat – sewa tanpa sopir</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran angkutan darat – sewa tanpa sopir\" data-en=\"Please enter the expenditure on land transport – rental vehicle without a driver\">Harap isi pengeluaran angkutan darat – sewa tanpa sopir</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_sewa'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 50000 || n > 10000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_sewa'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 != 1) return false; if (val === 0 || val === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has1 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r19 == 2 || !has1; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_sewa'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32g tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32g must be left blank (question skipped)\">R32g tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32g tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32g must be left blank (question skipped)\">R32g tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('angkutan_sewa'); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '7'); })(); return (!hasCode) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R32g tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32g must be left blank (question skipped)\">R32g tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R32g tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R32g must be left blank (question skipped)\">R32g tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "cenderamata_head",
+      "componentValidation": [
+        "cenderamata_head"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('cenderamata_head'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R33 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33 must be left blank (question skipped)\">R33 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R33 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33 must be left blank (question skipped)\">R33 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "kerajinan",
+      "componentValidation": [
+        "kerajinan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('kerajinan'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran kerajinan dan produk seni\" data-en=\"Please enter the expenditure on handicrafts and art products\">Harap isi pengeluaran kerajinan dan produk seni</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran kerajinan dan produk seni\" data-en=\"Please enter the expenditure on handicrafts and art products\">Harap isi pengeluaran kerajinan dan produk seni</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kerajinan'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kerajinan'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R33a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33a must be left blank (question skipped)\">R33a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R33a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33a must be left blank (question skipped)\">R33a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "mamin_khas",
+      "componentValidation": [
+        "mamin_khas"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('mamin_khas'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran makanan dan minuman khas\" data-en=\"Please enter the expenditure on local specialty foods and beverages\">Harap isi pengeluaran makanan dan minuman khas</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran makanan dan minuman khas\" data-en=\"Please enter the expenditure on local specialty foods and beverages\">Harap isi pengeluaran makanan dan minuman khas</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('mamin_khas'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('mamin_khas'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R33b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33b must be left blank (question skipped)\">R33b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R33b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33b must be left blank (question skipped)\">R33b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "pakaian",
+      "componentValidation": [
+        "pakaian"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('pakaian'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran pakaian, fesyen, dan tekstil\" data-en=\"Please enter the expenditure on clothing, fashion, and textiles\">Harap isi pengeluaran pakaian, fesyen, dan tekstil</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran pakaian, fesyen, dan tekstil\" data-en=\"Please enter the expenditure on clothing, fashion, and textiles\">Harap isi pengeluaran pakaian, fesyen, dan tekstil</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('pakaian'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('pakaian'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R33c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33c must be left blank (question skipped)\">R33c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R33c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33c must be left blank (question skipped)\">R33c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "kecantikan",
+      "componentValidation": [
+        "kecantikan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('kecantikan'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran produk kecantikan dan perawatan berbahan lokal\" data-en=\"Please enter the expenditure on beauty and personal-care products made from local ingredients\">Harap isi pengeluaran produk kecantikan dan perawatan berbahan lokal</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran produk kecantikan dan perawatan berbahan lokal\" data-en=\"Please enter the expenditure on beauty and personal-care products made from local ingredients\">Harap isi pengeluaran produk kecantikan dan perawatan berbahan lokal</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kecantikan'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kecantikan'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R33d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33d must be left blank (question skipped)\">R33d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R33d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33d must be left blank (question skipped)\">R33d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "produk_khas",
+      "componentValidation": [
+        "produk_khas"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('produk_khas'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran produk khas lainnya\" data-en=\"Please enter the expenditure on other local specialty products\">Harap isi pengeluaran produk khas lainnya</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran produk khas lainnya\" data-en=\"Please enter the expenditure on other local specialty products\">Harap isi pengeluaran produk khas lainnya</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('produk_khas'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('produk_khas'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R33e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33e must be left blank (question skipped)\">R33e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R33e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R33e must be left blank (question skipped)\">R33e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_belanja",
+      "componentValidation": [
+        "p_belanja"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_belanja'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran belanja\" data-en=\"Please enter the expenditure on shopping\">Harap isi pengeluaran belanja</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran belanja\" data-en=\"Please enter the expenditure on shopping\">Harap isi pengeluaran belanja</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_belanja'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 4000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_belanja'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R34 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R34 must be left blank (question skipped)\">R34 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R34 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R34 must be left blank (question skipped)\">R34 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_hiburan",
+      "componentValidation": [
+        "p_hiburan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_hiburan'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran hiburan/rekreasi\" data-en=\"Please enter the expenditure on entertainment/recreation\">Harap isi pengeluaran hiburan/rekreasi</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran hiburan/rekreasi\" data-en=\"Please enter the expenditure on entertainment/recreation\">Harap isi pengeluaran hiburan/rekreasi</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_hiburan'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 10000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_hiburan'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R35 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R35 must be left blank (question skipped)\">R35 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R35 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R35 must be left blank (question skipped)\">R35 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_olahraga",
+      "componentValidation": [
+        "p_olahraga"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_olahraga'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran olahraga\" data-en=\"Please enter the expenditure on sports\">Harap isi pengeluaran olahraga</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran olahraga\" data-en=\"Please enter the expenditure on sports\">Harap isi pengeluaran olahraga</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_olahraga'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 5000 || n > 100000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_olahraga'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R36 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R36 must be left blank (question skipped)\">R36 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R36 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R36 must be left blank (question skipped)\">R36 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_kesehatan",
+      "componentValidation": [
+        "p_kesehatan"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_kesehatan'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran kesehatan/kecantikan\" data-en=\"Please enter the expenditure on health/beauty\">Harap isi pengeluaran kesehatan/kecantikan</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran kesehatan/kecantikan\" data-en=\"Please enter the expenditure on health/beauty\">Harap isi pengeluaran kesehatan/kecantikan</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_kesehatan'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 5000 || n > 100000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_kesehatan'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R37 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R37 must be left blank (question skipped)\">R37 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R37 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R37 must be left blank (question skipped)\">R37 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_pemandu",
+      "componentValidation": [
+        "p_pemandu"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_pemandu'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran pemandu wisata/tour guide\" data-en=\"Please enter the expenditure on tour guide\">Harap isi pengeluaran pemandu wisata/tour guide</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran pemandu wisata/tour guide\" data-en=\"Please enter the expenditure on tour guide\">Harap isi pengeluaran pemandu wisata/tour guide</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_pemandu'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 25000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_pemandu'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R38 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R38 must be left blank (question skipped)\">R38 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R38 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R38 must be left blank (question skipped)\">R38 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_lainnya",
+      "componentValidation": [
+        "p_lainnya"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_lainnya'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran lainnya\" data-en=\"Please enter other expenditure\">Harap isi pengeluaran lainnya</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran lainnya\" data-en=\"Please enter other expenditure\">Harap isi pengeluaran lainnya</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_lainnya'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) > 50000000; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_lainnya'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R39 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R39 must be left blank (question skipped)\">R39 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R39 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R39 must be left blank (question skipped)\">R39 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "total_pengeluaran",
+      "componentValidation": [
+        "total_pengeluaran"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('total_pengeluaran'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 != 1) return false; return val === 0 || val === '0'; })()",
+          "message": "<span data-id=\"Cek kembali isian. Apakah benar total pengeluaran selama perjalanan Rp 0?\" data-en=\"Please check your entry. Is it correct that total trip expenditure is IDR 0?\">Cek kembali isian. Apakah benar total pengeluaran selama perjalanan Rp 0?</span>",
+          "type": 1,
+          "errorMessage": "<span data-id=\"Cek kembali isian. Apakah benar total pengeluaran selama perjalanan Rp 0?\" data-en=\"Please check your entry. Is it correct that total trip expenditure is IDR 0?\">Cek kembali isian. Apakah benar total pengeluaran selama perjalanan Rp 0?</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "akomodasi_khusus",
+      "componentValidation": [
+        "akomodasi_khusus"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('akomodasi_khusus'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let r16 = (function(){ let x = getValue('tambah_tinggal'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && r16 == 2 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran akomodasi/penginapan tambahan khusus untuk event Gandrung Sewu\" data-en=\"Please enter the expenditure on additional accommodation/lodging specifically for the Gandrung Sewu event\">Harap isi pengeluaran akomodasi/penginapan tambahan khusus untuk event Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran akomodasi/penginapan tambahan khusus untuk event Gandrung Sewu\" data-en=\"Please enter the expenditure on additional accommodation/lodging specifically for the Gandrung Sewu event\">Harap isi pengeluaran akomodasi/penginapan tambahan khusus untuk event Gandrung Sewu</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('akomodasi_khusus'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 25000 || n > 50000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let r17 = (function(){ let x = getValue('akomodasi_utama'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let r40 = getValue('akomodasi_khusus'); let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasPaketAkom = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '2'); })(); if (['1','2','3','4','5'].includes(String(r17)) && (r40 === 0 || r40 === '0')) { return r19 == 2 || !hasPaketAkom; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar. Anda menggunakan akomodasi berbayar\" data-en=\"The expenditure amount is not reasonable. You used paid accommodation\">Nominal pengeluaran tidak wajar. Anda menggunakan akomodasi berbayar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar. Anda menggunakan akomodasi berbayar\" data-en=\"The expenditure amount is not reasonable. You used paid accommodation\">Nominal pengeluaran tidak wajar. Anda menggunakan akomodasi berbayar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('akomodasi_khusus'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let r16 = (function(){ let x = getValue('tambah_tinggal'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return (r12 == 1 || r16 != 2) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R40 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R40 must be left blank (question skipped)\">R40 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R40 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R40 must be left blank (question skipped)\">R40 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "mamin_khusus",
+      "componentValidation": [
+        "mamin_khusus"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('mamin_khusus'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran makanan/minuman selama event Gandrung Sewu\" data-en=\"Please enter the expenditure on food and beverages during the Gandrung Sewu event\">Harap isi pengeluaran makanan/minuman selama event Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran makanan/minuman selama event Gandrung Sewu\" data-en=\"Please enter the expenditure on food and beverages during the Gandrung Sewu event\">Harap isi pengeluaran makanan/minuman selama event Gandrung Sewu</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('mamin_khusus'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 5000 || n > 50000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let r41 = getValue('mamin_khusus'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 == 1) return false; if (r41 === 0 || r41 === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has3 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '3'); })(); return r19 == 2 || !has3; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('mamin_khusus'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R41 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R41 must be left blank (question skipped)\">R41 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R41 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R41 must be left blank (question skipped)\">R41 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "kereta_event",
+      "componentValidation": [
+        "kereta_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('kereta_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '4'); })(); return r12 != 1 && hasCode && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran angkutan darat – kereta api/listrik\" data-en=\"Please enter the expenditure on land transport – rail/electric rail\">Harap isi pengeluaran angkutan darat – kereta api/listrik</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran angkutan darat – kereta api/listrik\" data-en=\"Please enter the expenditure on land transport – rail/electric rail\">Harap isi pengeluaran angkutan darat – kereta api/listrik</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kereta_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 2000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kereta_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 == 1) return false; if (val === 0 || val === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has1 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r19 == 2 || !has1; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kereta_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R42a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42a must be left blank (question skipped)\">R42a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R42a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42a must be left blank (question skipped)\">R42a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kereta_event'); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '4'); })(); return (!hasCode) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R42a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42a must be left blank (question skipped)\">R42a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R42a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42a must be left blank (question skipped)\">R42a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "umum_event",
+      "componentValidation": [
+        "umum_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('umum_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '5'); })(); return r12 != 1 && hasCode && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran angkutan darat – umum/online\" data-en=\"Please enter the expenditure on land transport – public/online services\">Harap isi pengeluaran angkutan darat – umum/online</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran angkutan darat – umum/online\" data-en=\"Please enter the expenditure on land transport – public/online services\">Harap isi pengeluaran angkutan darat – umum/online</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('umum_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 2000 || n > 4000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('umum_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 == 1) return false; if (val === 0 || val === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has1 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r19 == 2 || !has1; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('umum_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R42b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42b must be left blank (question skipped)\">R42b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R42b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42b must be left blank (question skipped)\">R42b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('umum_event'); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '5'); })(); return (!hasCode) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R42b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42b must be left blank (question skipped)\">R42b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R42b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42b must be left blank (question skipped)\">R42b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "pribadi_event",
+      "componentValidation": [
+        "pribadi_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('pribadi_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '6'); })(); return r12 != 1 && hasCode && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran angkutan darat – pribadi\" data-en=\"Please enter the expenditure on land transport – private vehicle\">Harap isi pengeluaran angkutan darat – pribadi</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran angkutan darat – pribadi\" data-en=\"Please enter the expenditure on land transport – private vehicle\">Harap isi pengeluaran angkutan darat – pribadi</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('pribadi_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 20000 || n > 10000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('pribadi_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 == 1) return false; if (val === 0 || val === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has1 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r19 == 2 || !has1; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('pribadi_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R42c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42c must be left blank (question skipped)\">R42c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R42c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42c must be left blank (question skipped)\">R42c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('pribadi_event'); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '6'); })(); return (!hasCode) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R42c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42c must be left blank (question skipped)\">R42c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R42c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42c must be left blank (question skipped)\">R42c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "sewa_event",
+      "componentValidation": [
+        "sewa_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('sewa_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '7'); })(); return r12 != 1 && hasCode && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran angkutan darat – sewa tanpa sopir\" data-en=\"Please enter the expenditure on land transport – rental vehicle without a driver\">Harap isi pengeluaran angkutan darat – sewa tanpa sopir</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran angkutan darat – sewa tanpa sopir\" data-en=\"Please enter the expenditure on land transport – rental vehicle without a driver\">Harap isi pengeluaran angkutan darat – sewa tanpa sopir</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('sewa_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 50000 || n > 10000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('sewa_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 == 1) return false; if (val === 0 || val === '0') { let r19 = (function(){ let x = getValue('beli_paket_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); let has1 = (function(){ let x = getValue('jenis_paket'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '1'); })(); return r19 == 2 || !has1; } return false; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('sewa_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R42d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42d must be left blank (question skipped)\">R42d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R42d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42d must be left blank (question skipped)\">R42d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('sewa_event'); let hasCode = (function(){ let x = getValue('angkutan'); if (!Array.isArray(x)) return false; return x.some(it => String(it.value || it) === '7'); })(); return (!hasCode) && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R42d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42d must be left blank (question skipped)\">R42d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R42d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R42d must be left blank (question skipped)\">R42d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "kerajinan_event",
+      "componentValidation": [
+        "kerajinan_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('kerajinan_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran kerajinan dan produk seni\" data-en=\"Please enter the expenditure on handicrafts and art products\">Harap isi pengeluaran kerajinan dan produk seni</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran kerajinan dan produk seni\" data-en=\"Please enter the expenditure on handicrafts and art products\">Harap isi pengeluaran kerajinan dan produk seni</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kerajinan_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kerajinan_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R43a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R43a must be left blank (question skipped)\">R43a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R43a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R43a must be left blank (question skipped)\">R43a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "mamin_event",
+      "componentValidation": [
+        "mamin_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('mamin_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran makanan dan minuman khas\" data-en=\"Please enter the expenditure on local specialty foods and beverages\">Harap isi pengeluaran makanan dan minuman khas</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran makanan dan minuman khas\" data-en=\"Please enter the expenditure on local specialty foods and beverages\">Harap isi pengeluaran makanan dan minuman khas</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('mamin_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('mamin_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R43b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R43b must be left blank (question skipped)\">R43b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R43b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R43b must be left blank (question skipped)\">R43b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "pakaian_event",
+      "componentValidation": [
+        "pakaian_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('pakaian_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran pakaian, fesyen, dan tekstil\" data-en=\"Please enter the expenditure on clothing, fashion, and textiles\">Harap isi pengeluaran pakaian, fesyen, dan tekstil</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran pakaian, fesyen, dan tekstil\" data-en=\"Please enter the expenditure on clothing, fashion, and textiles\">Harap isi pengeluaran pakaian, fesyen, dan tekstil</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('pakaian_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('pakaian_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R43c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R43c must be left blank (question skipped)\">R43c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R43c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R43c must be left blank (question skipped)\">R43c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "kecantikan_event",
+      "componentValidation": [
+        "kecantikan_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('kecantikan_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran produk kecantikan dan perawatan berbahan lokal\" data-en=\"Please enter the expenditure on beauty and personal-care products made from local ingredients\">Harap isi pengeluaran produk kecantikan dan perawatan berbahan lokal</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran produk kecantikan dan perawatan berbahan lokal\" data-en=\"Please enter the expenditure on beauty and personal-care products made from local ingredients\">Harap isi pengeluaran produk kecantikan dan perawatan berbahan lokal</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kecantikan_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('kecantikan_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R43d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R43d must be left blank (question skipped)\">R43d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R43d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R43d must be left blank (question skipped)\">R43d tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "khas_event",
+      "componentValidation": [
+        "khas_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('khas_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran produk khas lainnya\" data-en=\"Please enter the expenditure on other local specialty products\">Harap isi pengeluaran produk khas lainnya</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran produk khas lainnya\" data-en=\"Please enter the expenditure on other local specialty products\">Harap isi pengeluaran produk khas lainnya</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('khas_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('khas_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R43e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R43e must be left blank (question skipped)\">R43e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R43e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R43e must be left blank (question skipped)\">R43e tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_belanja_event",
+      "componentValidation": [
+        "p_belanja_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_belanja_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran belanja di event Gandrung Sewu\" data-en=\"Please enter the expenditure on shopping at the Gandrung Sewu event\">Harap isi pengeluaran belanja di event Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran belanja di event Gandrung Sewu\" data-en=\"Please enter the expenditure on shopping at the Gandrung Sewu event\">Harap isi pengeluaran belanja di event Gandrung Sewu</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_belanja_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 1000 || n > 4000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_belanja_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R44 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R44 must be left blank (question skipped)\">R44 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R44 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R44 must be left blank (question skipped)\">R44 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_tiket_event",
+      "componentValidation": [
+        "p_tiket_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_tiket_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran tiket masuk event Gandrung Sewu\" data-en=\"Please enter the expenditure on admission ticket to the Gandrung Sewu event\">Harap isi pengeluaran tiket masuk event Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran tiket masuk event Gandrung Sewu\" data-en=\"Please enter the expenditure on admission ticket to the Gandrung Sewu event\">Harap isi pengeluaran tiket masuk event Gandrung Sewu</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_tiket_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 5000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_tiket_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R45 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R45 must be left blank (question skipped)\">R45 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R45 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R45 must be left blank (question skipped)\">R45 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_pemandu_event",
+      "componentValidation": [
+        "p_pemandu_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_pemandu_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran pemandu wisata untuk event Gandrung Sewu\" data-en=\"Please enter the expenditure on tour guide for the Gandrung Sewu event\">Harap isi pengeluaran pemandu wisata untuk event Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran pemandu wisata untuk event Gandrung Sewu\" data-en=\"Please enter the expenditure on tour guide for the Gandrung Sewu event\">Harap isi pengeluaran pemandu wisata untuk event Gandrung Sewu</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_pemandu_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; let n = Number(val); return n !== 0 && (n < 25000 || n > 5000000); })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_pemandu_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R46 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R46 must be left blank (question skipped)\">R46 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R46 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R46 must be left blank (question skipped)\">R46 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "p_lainnya_event",
+      "componentValidation": [
+        "p_lainnya_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('p_lainnya_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 != 1 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi pengeluaran lainnya terkait event Gandrung Sewu\" data-en=\"Please enter other expenses related to the Gandrung Sewu event\">Harap isi pengeluaran lainnya terkait event Gandrung Sewu</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi pengeluaran lainnya terkait event Gandrung Sewu\" data-en=\"Please enter other expenses related to the Gandrung Sewu event\">Harap isi pengeluaran lainnya terkait event Gandrung Sewu</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_lainnya_event'); if ((val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))) return false; return Number(val) > 50000000; })()",
+          "message": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nominal pengeluaran tidak wajar\" data-en=\"The expenditure amount is not reasonable\">Nominal pengeluaran tidak wajar</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('p_lainnya_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r12 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R47 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R47 must be left blank (question skipped)\">R47 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R47 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R47 must be left blank (question skipped)\">R47 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "total_event",
+      "componentValidation": [
+        "total_event"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('total_event'); let r12 = (function(){ let x = getValue('tujuan_perjalanan'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); if (r12 == 1) return false; return val === 0 || val === '0'; })()",
+          "message": "<span data-id=\"Cek kembali isian. Apakah benar total pengeluaran khusus event Gandrung Sewu Rp 0?\" data-en=\"Please check your entry. Is it correct that total expenditure specific to the Gandrung Sewu event is IDR 0?\">Cek kembali isian. Apakah benar total pengeluaran khusus event Gandrung Sewu Rp 0?</span>",
+          "type": 1,
+          "errorMessage": "<span data-id=\"Cek kembali isian. Apakah benar total pengeluaran khusus event Gandrung Sewu Rp 0?\" data-en=\"Please check your entry. Is it correct that total expenditure specific to the Gandrung Sewu event is IDR 0?\">Cek kembali isian. Apakah benar total pengeluaran khusus event Gandrung Sewu Rp 0?</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "saran",
+      "componentValidation": [
+        "saran"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('saran'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi apakah Anda memiliki saran\" data-en=\"Please indicate whether you have any suggestions\">Harap isi apakah Anda memiliki saran</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi apakah Anda memiliki saran\" data-en=\"Please indicate whether you have any suggestions\">Harap isi apakah Anda memiliki saran</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "saran_isi",
+      "componentValidation": [
+        "saran_isi"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let val = getValue('saran_isi'); let r48 = (function(){ let x = getValue('saran'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r48 == 2 && (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isi saran Anda\" data-en=\"Please enter your suggestion\">Harap isi saran Anda</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isi saran Anda\" data-en=\"Please enter your suggestion\">Harap isi saran Anda</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('saran_isi'); let r48 = (function(){ let x = getValue('saran'); return Array.isArray(x) ? (x[0]?.value || '') : (x || ''); })(); return r48 == 1 && (!(val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value)))); })()",
+          "message": "<span data-id=\"R48_ya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R48_ya must be left blank (question skipped)\">R48_ya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"R48_ya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian\" data-en=\"R48_ya must be left blank (question skipped)\">R48_ya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian</span>"
+        }
+      ]
+    },
+    {
+      "dataKey": "nama_responden",
+      "componentValidation": [
+        "nama_responden"
+      ],
+      "validations": [
+        {
+          "test": "let a = getValue('nama_responden');\nlet b = a ? a.split('') : [];\nlet ua = b.filter(art => !isNaN(art) && art != ' ') ?? [];\nua.length > 0;",
+          "message": "<span data-id=\"Nama tidak boleh mengandung angka\" data-en=\"Name must not contain numbers\">Nama tidak boleh mengandung angka</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Nama tidak boleh mengandung angka\" data-en=\"Name must not contain numbers\">Nama tidak boleh mengandung angka</span>"
+        },
+        {
+          "test": "(function(){ let val = getValue('nama_responden'); return (val === null || val === undefined || (typeof val === 'string' && val.trim() === '') || (Array.isArray(val) && (val.length === 0 || !val[0]?.value))); })()",
+          "message": "<span data-id=\"Harap isikan nama\" data-en=\"Please enter your name\">Harap isikan nama</span>",
+          "type": 2,
+          "errorMessage": "<span data-id=\"Harap isikan nama\" data-en=\"Please enter your name\">Harap isikan nama</span>"
+        }
+      ]
+    }
+  ]
+}

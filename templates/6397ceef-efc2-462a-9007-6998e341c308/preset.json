@@ -4,23 +4,23 @@
   "predata": [
     {
       "dataKey": "nama_usaha",
-      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+      "answer": "BENGKEL RONNI"
     },
     {
       "dataKey": "alamat_usaha",
-      "answer": "JALAN KH ACHMAD DAHLAN NO 76"
+      "answer": "JL. BERINGIN DUSUN VIII -"
     },
     {
       "dataKey": "kategori_se2026",
-      "answer": "Q"
+      "answer": "G"
     },
     {
       "dataKey": "skala_usaha",
-      "answer": "UMB"
+      "answer": "UMK"
     },
     {
       "dataKey": "jenis_kuesioner_prelist",
-      "answer": "GB.VET27-UMB.N"
+      "answer": null
     },
     {
       "dataKey": "jumlah_kunjungan",
@@ -28,31 +28,27 @@
     },
     {
       "dataKey": "nama_usaha_prelist",
-      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+      "answer": "BENGKEL RONNI"
     },
     {
       "dataKey": "alamat_prelist",
-      "answer": "JALAN KH ACHMAD DAHLAN NO 76"
+      "answer": "JL. BERINGIN DUSUN VIII -"
     },
     {
       "dataKey": "kategori_prelist",
-      "answer": "Q"
+      "answer": "G"
     },
     {
       "dataKey": "kegiatan_utama_prelist",
-      "answer": "JASA PENDIDIKAN PERGURUAN TINGGI SWASTA"
+      "answer": "Memperbaiki sepeda motor"
     },
     {
       "dataKey": "kbli_prelist",
-      "answer": "85402"
+      "answer": "47833"
     },
     {
       "dataKey": "gps_prelist",
-      "answer": "-7.80021095275879 , 112.002380371094"
-    },
-    {
-      "dataKey": "idsbr",
-      "answer": "96952071"
+      "answer": "3.5910027 , 98.7519917"
     },
     {
       "dataKey": "jaringan_usaha_prelist",
@@ -60,43 +56,39 @@
     },
     {
       "dataKey": "ekonomi_lingk_prelist",
-      "answer": "1"
+      "answer": "2"
     },
     {
       "dataKey": "nama_komersial",
-      "answer": "UNIVERSITAS NUSANTARA PGRI KEDIRI"
+      "answer": "BENGKEL MOTOR<RONNI>"
     },
     {
       "dataKey": "provinsi",
-      "answer": "[35] JAWA TIMUR"
+      "answer": "[12] SUMATERA UTARA"
     },
     {
       "dataKey": "kabupaten_kota",
-      "answer": "[71] KEDIRI"
+      "answer": "[12] DELI SERDANG"
     },
     {
       "dataKey": "kecamatan",
-      "answer": "[010] MOJOROTO"
+      "answer": "[260] PERCUT SEI TUAN"
     },
     {
       "dataKey": "kelurahan_desa",
-      "answer": "[008] MOJOROTO"
+      "answer": "[003] TEMBUNG"
     },
     {
       "dataKey": "nama_sls",
-      "answer": "RT 026 RW 008"
+      "answer": "DUSUN VIII"
     },
     {
       "dataKey": "file_sumber",
-      "answer": "35_71_KEDIRI_Prelist_UMB.xlsx"
+      "answer": "12_12_DELI_SERDANG_Prelist_UMK.xlsx"
     },
     {
       "dataKey": "no",
-      "answer": 35
-    },
-    {
-      "dataKey": "potensi_arus",
-      "answer": "2"
+      "answer": 741
     }
   ]
 }

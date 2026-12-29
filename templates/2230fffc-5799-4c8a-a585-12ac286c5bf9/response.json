@@ -1,0 +1,3707 @@
+{
+  "dataKey": "",
+  "description": "",
+  "answers": [
+    {
+      "dataKey": "mulai",
+      "answer": "2026-07-07T09:14:18.320Z"
+    },
+    {
+      "dataKey": "is_assignment_tambahan",
+      "answer": "1"
+    },
+    {
+      "dataKey": "is_from_cawi",
+      "answer": false
+    },
+    {
+      "dataKey": "is_cawi_keluarga",
+      "answer": false
+    },
+    {
+      "dataKey": "kunjungan_1",
+      "answer": "2026-07-07T09:14:20.969Z"
+    },
+    {
+      "dataKey": "ec_mulai",
+      "answer": false
+    },
+    {
+      "dataKey": "mode",
+      "answer": "CAPI"
+    },
+    {
+      "dataKey": "nama_principal",
+      "answer": "NUR ALDIATMA / NASHIRAH RAFIANI",
+      "updatedAt": 1797319823156,
+      "createdAt": 1797319822658
+    },
+    {
+      "dataKey": "prov",
+      "answer": "[32] JAWA BARAT"
+    },
+    {
+      "dataKey": "kab",
+      "answer": "[16] BEKASI"
+    },
+    {
+      "dataKey": "kec",
+      "answer": "[071] CIKARANG BARAT"
+    },
+    {
+      "dataKey": "desa",
+      "answer": "[010] TELAGAMURNI"
+    },
+    {
+      "dataKey": "ubah_wilayah",
+      "answer": [
+        {
+          "label": "Tidak",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "dataKey": "kode_prov",
+      "answer": "32"
+    },
+    {
+      "dataKey": "prov_kab",
+      "answer": "3216"
+    },
+    {
+      "dataKey": "klas_desa",
+      "answer": "Perkotaan"
+    },
+    {
+      "dataKey": "kode_sls",
+      "answer": "0092"
+    },
+    {
+      "dataKey": "tahun_lalu",
+      "answer": 2025
+    },
+    {
+      "dataKey": "nama_sls",
+      "answer": "RT 003 RW 017 DUSUN 3"
+    },
+    {
+      "dataKey": "sudah",
+      "answer": true
+    },
+    {
+      "dataKey": "tahun_survei",
+      "answer": 2026
+    },
+    {
+      "dataKey": "var_desa",
+      "answer": "3216071010"
+    },
+    {
+      "dataKey": "has_kodepos",
+      "answer": true
+    },
+    {
+      "dataKey": "has_ubah_sls",
+      "answer": true
+    },
+    {
+      "dataKey": "ec_non_keluarga",
+      "answer": false
+    },
+    {
+      "dataKey": "ket_editable",
+      "answer": ""
+    },
+    {
+      "dataKey": "ub",
+      "answer": ""
+    },
+    {
+      "dataKey": "is_new",
+      "answer": [
+        {
+          "description": "",
+          "label": "Keluarga",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "no_kk",
+      "answer": "3216082609190015"
+    },
+    {
+      "dataKey": "nik",
+      "answer": "3216151901950002"
+    },
+    {
+      "dataKey": "nama_kk",
+      "answer": "NUR ALDIATMA"
+    },
+    {
+      "dataKey": "nama_ak_lain",
+      "answer": "NASHIRAH RAFIANI"
+    },
+    {
+      "dataKey": "kode_keberedaan_keluarga",
+      "answer": [
+        {
+          "label": "2. Baru",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "dataKey": "kode_keluarga_new",
+      "answer": [
+        {
+          "label": "2. Baru",
+          "value": "2"
+        },
+        {
+          "label": "4. Tidak Eligible",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "dataKey": "kode_bangunan_new",
+      "answer": [
+        {
+          "label": "2. Baru",
+          "value": "2"
+        },
+        {
+          "label": "7. Data diperoleh dari Kantor Pusat (KP)",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "dataKey": "ada_keluarga",
+      "answer": [
+        {
+          "label": "2. Baru",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jalan_domisili",
+      "answer": "JALAN CEMARA"
+    },
+    {
+      "dataKey": "nomor_domisili",
+      "answer": "Blok L 37 no 5"
+    },
+    {
+      "dataKey": "domisili",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ya Sesuai KK",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "ec_keluarga",
+      "answer": true
+    },
+    {
+      "dataKey": "ec_keluarga_respons",
+      "answer": true
+    },
+    {
+      "dataKey": "no_keluarga_terbesar",
+      "answer": null,
+      "updatedAt": 1797319822667,
+      "createdAt": 1797319822667
+    },
+    {
+      "dataKey": "no_keluarga",
+      "answer": 63
+    },
+    {
+      "dataKey": "no_bangunan_terbesar",
+      "answer": 0
+    },
+    {
+      "dataKey": "no_bang",
+      "answer": 65
+    },
+    {
+      "dataKey": "pilihan_kode_bang",
+      "answer": [
+        {
+          "label": "2. Bangunan Campuran",
+          "value": "2"
+        },
+        {
+          "label": "3. Bangunan Tempat Tinggal",
+          "value": "3"
+        },
+        {
+          "label": "9. Non Respon",
+          "value": "9"
+        }
+      ]
+    },
+    {
+      "dataKey": "kode_bang",
+      "answer": [
+        {
+          "label": "3. Bangunan Tempat Tinggal",
+          "value": "3",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "geotag",
+      "answer": [
+        {
+          "label": "https://maps.google.com/maps?q=-6.258771666666666,107.11617",
+          "value": {
+            "latitude": -6.258771666666666,
+            "accuracy": 1.899999976158142,
+            "longitude": 107.11617
+          }
+        },
+        {
+          "label": "map",
+          "value": "https://maps.google.com/maps?q=-6.258771666666666,107.11617"
+        },
+        {
+          "label": "latitude",
+          "value": -6.258771666666666
+        },
+        {
+          "label": "longitude",
+          "value": 107.11617
+        },
+        {
+          "label": "accuracy",
+          "value": 1.899999976158142
+        }
+      ]
+    },
+    {
+      "dataKey": "jumlah_ak",
+      "answer": "4"
+    },
+    {
+      "dataKey": "usaha_kos",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "usaha_keliling",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "usaha_online",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "usaha_bongkar",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "usaha_konstruksi",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "usaha_lain",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "tanaman_pangan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "hortikultura",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "perkebunan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "peternakan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kehutanan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "perikanan",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jasa_pertanian",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jumlah_usaha_ditemukan",
+      "answer": "0"
+    },
+    {
+      "dataKey": "ec_ada_usaha",
+      "answer": true
+    },
+    {
+      "dataKey": "usaha_gabung",
+      "answer": []
+    },
+    {
+      "dataKey": "idsbr_all",
+      "answer": "65 / "
+    },
+    {
+      "dataKey": "nib_all",
+      "answer": "-"
+    },
+    {
+      "dataKey": "email_all",
+      "answer": ""
+    },
+    {
+      "dataKey": "skala_usaha_all",
+      "answer": ""
+    },
+    {
+      "dataKey": "jumlah_usaha",
+      "answer": 0
+    },
+    {
+      "dataKey": "ya_pertanian",
+      "answer": 0
+    },
+    {
+      "dataKey": "ya_nonpertanian",
+      "answer": 0
+    },
+    {
+      "dataKey": "ya_gabung",
+      "answer": 0
+    },
+    {
+      "dataKey": "label_usaha",
+      "answer": ""
+    },
+    {
+      "dataKey": "tambah_dtsen",
+      "answer": [
+        {
+          "label": "lastId#3",
+          "value": "0"
+        },
+        {
+          "label": "Nashirah rafiani",
+          "value": 1
+        },
+        {
+          "label": "Nael alfarazky kaivan",
+          "value": 2
+        },
+        {
+          "label": "Nadia valeska ayleen",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "dataKey": "gabung_dtsen",
+      "answer": [
+        {
+          "no_urut": 1,
+          "label": "NUR ALDIATMA",
+          "value": 1,
+          "is_prelist": "0"
+        },
+        {
+          "no_urut": 2,
+          "label": "Nashirah rafiani",
+          "value": 101,
+          "is_prelist": "0"
+        },
+        {
+          "no_urut": 3,
+          "label": "Nael alfarazky kaivan",
+          "value": 102,
+          "is_prelist": "0"
+        },
+        {
+          "no_urut": 4,
+          "label": "Nadia valeska ayleen",
+          "value": 103,
+          "is_prelist": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "art_keberadaan15",
+      "answer": [
+        {
+          "label": "NUR ALDIATMA",
+          "value": "1"
+        },
+        {
+          "label": "Nashirah rafiani",
+          "value": "101"
+        },
+        {
+          "label": "Nael alfarazky kaivan",
+          "value": "102"
+        },
+        {
+          "label": "Nadia valeska ayleen",
+          "value": "103"
+        }
+      ]
+    },
+    {
+      "dataKey": "cek1",
+      "answer": 4
+    },
+    {
+      "dataKey": "jum_krt",
+      "answer": "1",
+      "updatedAt": 1797319823106,
+      "createdAt": 1797319822913
+    },
+    {
+      "dataKey": "jk_krt",
+      "answer": [
+        {
+          "value": "1",
+          "label": "NUR ALDIATMA",
+          "gender": "1"
+        }
+      ],
+      "updatedAt": 1797319823111,
+      "createdAt": 1797319822913
+    },
+    {
+      "dataKey": "umur_krt",
+      "answer": "31",
+      "updatedAt": 1797319823111,
+      "createdAt": 1797319822913
+    },
+    {
+      "dataKey": "umur_ak_dr_keltunggal",
+      "answer": "0"
+    },
+    {
+      "dataKey": "jum_anakmantucucu",
+      "answer": "2",
+      "updatedAt": 1797319823046,
+      "createdAt": 1797319822914
+    },
+    {
+      "dataKey": "jum_pasangan",
+      "answer": "1",
+      "updatedAt": 1797319823065,
+      "createdAt": 1797319822914
+    },
+    {
+      "dataKey": "jum_istri",
+      "answer": "1",
+      "updatedAt": 1797319823069,
+      "createdAt": 1797319822914
+    },
+    {
+      "dataKey": "jum_art_semua",
+      "answer": 4
+    },
+    {
+      "dataKey": "jum_art_1345",
+      "answer": "4"
+    },
+    {
+      "dataKey": "jum_ak_disabilitas",
+      "answer": "0"
+    },
+    {
+      "dataKey": "jum_art_1345_umurkur10",
+      "answer": "2"
+    },
+    {
+      "dataKey": "jum_ak_15",
+      "answer": "4"
+    },
+    {
+      "dataKey": "jum_kk_lebihdr10th",
+      "answer": "1",
+      "updatedAt": 1797319823116,
+      "createdAt": 1797319822914
+    },
+    {
+      "dataKey": "jum_kk",
+      "answer": "1",
+      "updatedAt": 1797319823116,
+      "createdAt": 1797319822915
+    },
+    {
+      "dataKey": "isprelistart#1",
+      "answer": "0"
+    },
+    {
+      "dataKey": "no_urut_kk#1",
+      "answer": 1
+    },
+    {
+      "dataKey": "nama_dtsen#1",
+      "answer": "NUR ALDIATMA"
+    },
+    {
+      "dataKey": "nik_dtsen#1",
+      "answer": "3216151901950002"
+    },
+    {
+      "dataKey": "nik_dtsen_prelist#1",
+      "answer": "3216151901950002"
+    },
+    {
+      "dataKey": "ec_anggota_keluarga#1",
+      "answer": true
+    },
+    {
+      "dataKey": "hubungan#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Kepala Keluarga",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "keberadaan_dtsen#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "5. Anggota keluarga baru",
+          "value": "5",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "alamat_dn#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Sesuai KK dan KTP",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "status_kawin#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Kawin/nikah",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jk_dtsen#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Laki-laki",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "tgl_lahir#1",
+      "answer": "19"
+    },
+    {
+      "dataKey": "bln_lahir#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "01 - JANUARI",
+          "value": "01",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "thn_lahir#1",
+      "answer": "1995"
+    },
+    {
+      "dataKey": "umur_ak#1",
+      "answer": 31
+    },
+    {
+      "dataKey": "ec_ada_usaha_art#1",
+      "answer": false
+    },
+    {
+      "dataKey": "isprelistart#101",
+      "answer": "0"
+    },
+    {
+      "dataKey": "no_urut_kk#101",
+      "answer": 2
+    },
+    {
+      "dataKey": "nama_dtsen#101",
+      "answer": "Nashirah rafiani"
+    },
+    {
+      "dataKey": "nik_dtsen#101",
+      "answer": "3216086206950004"
+    },
+    {
+      "dataKey": "nik_dtsen_prelist#101",
+      "answer": "3216086206950004"
+    },
+    {
+      "dataKey": "ec_anggota_keluarga#101",
+      "answer": true
+    },
+    {
+      "dataKey": "hubungan#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Istri/Suami",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "keberadaan_dtsen#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "5. Anggota keluarga baru",
+          "value": "5",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "alamat_dn#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Sesuai KK dan KTP",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "status_kawin#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Kawin/nikah",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jk_dtsen#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Perempuan",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "tgl_lahir#101",
+      "answer": "22"
+    },
+    {
+      "dataKey": "bln_lahir#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "06 - JUNI",
+          "value": "06",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "thn_lahir#101",
+      "answer": "1995"
+    },
+    {
+      "dataKey": "umur_ak#101",
+      "answer": 31
+    },
+    {
+      "dataKey": "ec_ada_usaha_art#101",
+      "answer": false
+    },
+    {
+      "dataKey": "isprelistart#102",
+      "answer": "0"
+    },
+    {
+      "dataKey": "no_urut_kk#102",
+      "answer": 3
+    },
+    {
+      "dataKey": "nama_dtsen#102",
+      "answer": "Nael alfarazky kaivan"
+    },
+    {
+      "dataKey": "nik_dtsen#102",
+      "answer": "3216080810240001"
+    },
+    {
+      "dataKey": "nik_dtsen_prelist#102",
+      "answer": "3216080810240001"
+    },
+    {
+      "dataKey": "ec_anggota_keluarga#102",
+      "answer": true
+    },
+    {
+      "dataKey": "hubungan#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "3. Anak",
+          "value": "3",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "keberadaan_dtsen#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "5. Anggota keluarga baru",
+          "value": "5",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "alamat_dn#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Sesuai KK dan KTP",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "status_kawin#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Belum kawin",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jk_dtsen#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Laki-laki",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "tgl_lahir#102",
+      "answer": "8"
+    },
+    {
+      "dataKey": "bln_lahir#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "10 - OKTOBER",
+          "value": "10",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "thn_lahir#102",
+      "answer": "2024"
+    },
+    {
+      "dataKey": "umur_ak#102",
+      "answer": 1
+    },
+    {
+      "dataKey": "ec_ada_usaha_art#102",
+      "answer": false
+    },
+    {
+      "dataKey": "isprelistart#103",
+      "answer": "0"
+    },
+    {
+      "dataKey": "no_urut_kk#103",
+      "answer": 4
+    },
+    {
+      "dataKey": "nama_dtsen#103",
+      "answer": "Nadia valeska ayleen"
+    },
+    {
+      "dataKey": "nik_dtsen#103",
+      "answer": "3216086605260002"
+    },
+    {
+      "dataKey": "nik_dtsen_prelist#103",
+      "answer": "3216086605260002"
+    },
+    {
+      "dataKey": "ec_anggota_keluarga#103",
+      "answer": true
+    },
+    {
+      "dataKey": "hubungan#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "3. Anak",
+          "value": "3",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "keberadaan_dtsen#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "5. Anggota keluarga baru",
+          "value": "5",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "alamat_dn#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Sesuai KK dan KTP",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "status_kawin#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Belum kawin",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jk_dtsen#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Perempuan",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "tgl_lahir#103",
+      "answer": "26"
+    },
+    {
+      "dataKey": "bln_lahir#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "05 - MEI",
+          "value": "05",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "thn_lahir#103",
+      "answer": "2026"
+    },
+    {
+      "dataKey": "umur_ak#103",
+      "answer": 0
+    },
+    {
+      "dataKey": "ec_ada_usaha_art#103",
+      "answer": false
+    },
+    {
+      "dataKey": "art_pengusaha",
+      "answer": [],
+      "updatedAt": 1797319823014,
+      "createdAt": 1797319822920
+    },
+    {
+      "dataKey": "nama_usaha_tambahan",
+      "answer": [
+        {
+          "label": "lastId#0",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "dtsen_nama_kk",
+      "answer": "NUR ALDIATMA"
+    },
+    {
+      "dataKey": "nik_kk",
+      "answer": "3216151901950002"
+    },
+    {
+      "dataKey": "dtsen_no_kk",
+      "answer": "3216082609190015"
+    },
+    {
+      "dataKey": "jml_kk_asgbaru",
+      "answer": "1"
+    },
+    {
+      "dataKey": "jml_kk_update",
+      "answer": 4
+    },
+    {
+      "dataKey": "gabung_dtsen_var",
+      "answer": [
+        {
+          "label": "Nashirah rafiani",
+          "value": 101,
+          "is_prelist": "0"
+        },
+        {
+          "label": "Nael alfarazky kaivan",
+          "value": 102,
+          "is_prelist": "0"
+        },
+        {
+          "label": "Nadia valeska ayleen",
+          "value": 103,
+          "is_prelist": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "gabung_dtsen_2",
+      "answer": [
+        {
+          "no_urut": 1,
+          "label": "NUR ALDIATMA",
+          "value": 1,
+          "is_prelist": "0"
+        },
+        {
+          "no_urut": 2,
+          "label": "Nashirah rafiani",
+          "value": 101,
+          "is_prelist": "0"
+        },
+        {
+          "no_urut": 3,
+          "label": "Nael alfarazky kaivan",
+          "value": 102,
+          "is_prelist": "0"
+        },
+        {
+          "no_urut": 4,
+          "label": "Nadia valeska ayleen",
+          "value": 103,
+          "is_prelist": "0"
+        }
+      ]
+    },
+    {
+      "dataKey": "no_urut_kk_var#1",
+      "answer": 1,
+      "updatedAt": 1797319822909,
+      "createdAt": 1797319822752
+    },
+    {
+      "dataKey": "nama_dtsen_var#1",
+      "answer": "NUR ALDIATMA",
+      "updatedAt": 1797319822909,
+      "createdAt": 1797319822753
+    },
+    {
+      "dataKey": "index_ak#1",
+      "answer": 1,
+      "updatedAt": 1797319822909,
+      "createdAt": 1797319822754
+    },
+    {
+      "dataKey": "ec_art_dtsen#1",
+      "answer": true,
+      "updatedAt": 1797319823074,
+      "createdAt": 1797319822756
+    },
+    {
+      "dataKey": "ec_art_pendapatan#1",
+      "answer": true,
+      "updatedAt": 1797319823074,
+      "createdAt": 1797319822764
+    },
+    {
+      "dataKey": "sekolah_prelist#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak bersekolah lagi",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sekolah#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak bersekolah lagi",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "ijazah_prelist#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "5. D4/S1/Profesi",
+          "value": "05",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "ijazah#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "5. D4/S1/Profesi",
+          "value": "05",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "profesi#1",
+      "answer": [
+        {
+          "label": "128. Perawat",
+          "value": "128"
+        }
+      ]
+    },
+    {
+      "dataKey": "status_kerja#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "3. Buruh/karyawan/pegawai swasta",
+          "value": "3",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pendapatan_pekerjaan#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ya",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pend_gaji#1",
+      "answer": 5900000
+    },
+    {
+      "dataKey": "pend_tunjangan#1",
+      "answer": 0
+    },
+    {
+      "dataKey": "pend_uangmkn#1",
+      "answer": 0
+    },
+    {
+      "dataKey": "pend_honor#1",
+      "answer": 0
+    },
+    {
+      "dataKey": "pend_lembur#1",
+      "answer": 0
+    },
+    {
+      "dataKey": "pend_lainnya#1",
+      "answer": 0
+    },
+    {
+      "dataKey": "nilai_pend_pekerjaan#1",
+      "answer": "Rp 5.900.000",
+      "updatedAt": 1797319823233,
+      "createdAt": 1797319822769
+    },
+    {
+      "dataKey": "pendapatan_usaha#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pend_usaha_lain#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "rekening#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Ya untuk pribadi",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_fisik#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_mental#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_intelek#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_netra#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_rungu#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_wicara#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hipertensi#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_rematik#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_asma#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_jantung#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_diabetes#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_tbc#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_stroke#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_kanker#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_ginjal#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hemofilia#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hiv#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_kolestrol#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_sirosis#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_talasemia#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_leukemia#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_alzheimer#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_lainnya#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "no_urut_kk_var#101",
+      "answer": 2,
+      "updatedAt": 1797319822941,
+      "createdAt": 1797319822796
+    },
+    {
+      "dataKey": "nama_dtsen_var#101",
+      "answer": "Nashirah rafiani",
+      "updatedAt": 1797319822941,
+      "createdAt": 1797319822796
+    },
+    {
+      "dataKey": "index_ak#101",
+      "answer": 101,
+      "updatedAt": 1797319822941,
+      "createdAt": 1797319822797
+    },
+    {
+      "dataKey": "ec_art_dtsen#101",
+      "answer": true,
+      "updatedAt": 1797319823050,
+      "createdAt": 1797319822799
+    },
+    {
+      "dataKey": "ec_art_pendapatan#101",
+      "answer": true,
+      "updatedAt": 1797319823050,
+      "createdAt": 1797319822806
+    },
+    {
+      "dataKey": "sekolah_prelist#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak bersekolah lagi",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sekolah#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak bersekolah lagi",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "ijazah_prelist#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "4. D1/D2/D3",
+          "value": "04",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "ijazah#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "4. D1/D2/D3",
+          "value": "04",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "profesi#101",
+      "answer": [
+        {
+          "label": "018. Bidan",
+          "value": "018"
+        }
+      ]
+    },
+    {
+      "dataKey": "status_kerja#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "3. Buruh/karyawan/pegawai swasta",
+          "value": "3",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pendapatan_pekerjaan#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ya",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pend_gaji#101",
+      "answer": 5900000
+    },
+    {
+      "dataKey": "pend_tunjangan#101",
+      "answer": 0
+    },
+    {
+      "dataKey": "pend_uangmkn#101",
+      "answer": 0
+    },
+    {
+      "dataKey": "pend_honor#101",
+      "answer": 0
+    },
+    {
+      "dataKey": "pend_lembur#101",
+      "answer": 0
+    },
+    {
+      "dataKey": "pend_lainnya#101",
+      "answer": 0
+    },
+    {
+      "dataKey": "nilai_pend_pekerjaan#101",
+      "answer": "Rp 5.900.000",
+      "updatedAt": 1797319823194,
+      "createdAt": 1797319822809
+    },
+    {
+      "dataKey": "pendapatan_usaha#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "pend_usaha_lain#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "rekening#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Ya untuk pribadi",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_fisik#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_mental#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_intelek#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_netra#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_rungu#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_wicara#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hipertensi#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_rematik#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_asma#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_jantung#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_diabetes#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_tbc#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_stroke#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_kanker#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_ginjal#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hemofilia#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hiv#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_kolestrol#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_sirosis#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_talasemia#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_leukemia#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_alzheimer#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_lainnya#101",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "no_urut_kk_var#102",
+      "answer": 3,
+      "updatedAt": 1797319822973,
+      "createdAt": 1797319822835
+    },
+    {
+      "dataKey": "nama_dtsen_var#102",
+      "answer": "Nael alfarazky kaivan",
+      "updatedAt": 1797319822973,
+      "createdAt": 1797319822835
+    },
+    {
+      "dataKey": "index_ak#102",
+      "answer": 102,
+      "updatedAt": 1797319822973,
+      "createdAt": 1797319822837
+    },
+    {
+      "dataKey": "ec_art_dtsen#102",
+      "answer": true,
+      "updatedAt": 1797319823039,
+      "createdAt": 1797319822838
+    },
+    {
+      "dataKey": "ec_art_pendapatan#102",
+      "answer": true,
+      "updatedAt": 1797319823038,
+      "createdAt": 1797319822846
+    },
+    {
+      "dataKey": "dis_fisik#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_mental#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_intelek#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_netra#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_rungu#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_wicara#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hipertensi#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_rematik#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_asma#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_jantung#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_diabetes#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_tbc#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_stroke#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_kanker#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_ginjal#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hemofilia#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hiv#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_kolestrol#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_sirosis#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_talasemia#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_leukemia#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_alzheimer#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_lainnya#102",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "no_urut_kk_var#103",
+      "answer": 4,
+      "updatedAt": 1797319823003,
+      "createdAt": 1797319822872
+    },
+    {
+      "dataKey": "nama_dtsen_var#103",
+      "answer": "Nadia valeska ayleen",
+      "updatedAt": 1797319823003,
+      "createdAt": 1797319822872
+    },
+    {
+      "dataKey": "index_ak#103",
+      "answer": 103,
+      "updatedAt": 1797319823003,
+      "createdAt": 1797319822874
+    },
+    {
+      "dataKey": "ec_art_dtsen#103",
+      "answer": true,
+      "updatedAt": 1797319823029,
+      "createdAt": 1797319822876
+    },
+    {
+      "dataKey": "ec_art_pendapatan#103",
+      "answer": true,
+      "updatedAt": 1797319823029,
+      "createdAt": 1797319822884
+    },
+    {
+      "dataKey": "dis_fisik#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_mental#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_intelek#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_netra#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_rungu#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "dis_wicara#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hipertensi#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_rematik#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_asma#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_jantung#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_diabetes#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_tbc#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_stroke#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_kanker#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_ginjal#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hemofilia#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_hiv#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_kolestrol#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_sirosis#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_talasemia#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_leukemia#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_alzheimer#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sakit_lainnya#103",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Tidak",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jns_bangunan",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Rumah tunggal",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jml_ak_tinggal",
+      "answer": 2
+    },
+    {
+      "dataKey": "list_ak_tinggal",
+      "answer": [
+        {
+          "label": "lastId#1",
+          "value": "0"
+        },
+        {
+          "label": "3216080904073371",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "status_kepemilikan",
+      "answer": [
+        {
+          "description": "",
+          "label": "3. Bebas sewa",
+          "value": "3",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sewa_sendiri",
+      "answer": 800000
+    },
+    {
+      "dataKey": "luas_lantai",
+      "answer": 30
+    },
+    {
+      "dataKey": "jns_lantai",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Keramik",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kondisi_lantai",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Baik",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jns_dinding",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Tembok",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kondisi_dinding",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Baik",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jns_atap",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Genteng",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "kondisi_atap",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Baik",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "tempat_bab",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Ada, digunakan oleh anggota keluarga dalam satu rumah",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jns_closet",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Leher angsa",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "buang_tinja",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Tangki septik",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "air_minum",
+      "answer": [
+        {
+          "description": "",
+          "label": "2. Air isi ulang",
+          "value": "02",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "sumber_penerangan",
+      "answer": [
+        {
+          "description": "",
+          "label": "1. Listrik PLN dengan meteran",
+          "value": "1",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "jml_meteran",
+      "answer": 1
+    },
+    {
+      "dataKey": "urutan_meteran_lain#1",
+      "answer": 1
+    },
+    {
+      "dataKey": "daya_terpasang#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "3. 1.300 watt",
+          "value": "3",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "id_pln_pilih#1",
+      "answer": [
+        {
+          "description": "",
+          "label": "Nomor Meteran",
+          "value": "2",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "hasilCekIdPel#1",
+      "answer": "[3] ID Pelanggan tidak ditemukan"
+    },
+    {
+      "dataKey": "htmlHasilCekIdPel#1",
+      "answer": "\n    <div style=\"\n      background:#FEF2F2;\n      border:1px solid #FCA5A5;\n      border-radius:6px;\n      padding:10px 12px;\n      text-align:center;\n      line-height:1.4;\n    \">\n      <div style=\"\n        font-size:13px;\n        font-weight:700;\n        color:#B91C1C;\n        margin-bottom:4px;\n      \">\n        ID PELANGGAN TIDAK DITEMUKAN\n      </div>\n\n      \n          <div style=\"\n            font-size:12px;\n            color:#4b5563;\n          \">\n            56213429881\n          </div>\n          \n    </div>\n  "
+    },
+    {
+      "dataKey": "no_meteran#1",
+      "answer": "56213429881"
+    },
+    {
+      "dataKey": "result_cekidpel#1",
+      "answer": {
+        "data": {
+          "prelist_source": null,
+          "nama": null,
+          "success": true,
+          "exists": false,
+          "fasih_source": null,
+          "fasih_exists": false,
+          "fasih_is_prelist": null
+        },
+        "success": true,
+        "httpStatus": "OK",
+        "message": "Successfully hit an API."
+      }
+    },
+    {
+      "dataKey": "htmlHasilCekMeteran#1",
+      "answer": "\n    <div style=\"\n      background:#EFF6FF;\n      border:1px solid #93C5FD;\n      border-radius:6px;\n      padding:10px 12px;\n      text-align:center;\n      line-height:1.4;\n    \">\n      <div style=\"\n        font-size:13px;\n        font-weight:700;\n        color:#1D4ED8;\n        margin-bottom:4px;\n      \">\n        NOMOR METERAN DITEMUKAN DAN TERCATAT DI FASIH\n      </div>\n\n      \n          <div style=\"\n            font-size:12px;\n            color:#4b5563;\n          \">\n            \n            <div>56213429881</div>\n            <div>Q********N</div>\n          \n          </div>\n          \n    </div>\n  "
+    },
+    {
+      "dataKey": "hasilCekMeteran#1",
+      "answer": "[1] Nomor Meteran ditemukan dan tercatat pada Sistem FASIH"
+    },
+    {
+      "dataKey": "result_cekmeteran#1",
+      "answer": {
+        "data": {
+          "kode_kab": "3216",
+          "kode_desa": "3216082001",
+          "fasih_exists": true,
+          "id_pelanggan": "537612110549",
+          "alamat": "TELAGA PESONA L37                       ",
+          "nama_kec": "CIKARANG BARAT",
+          "nama": "Q********N",
+          "nama_kab": "KAB. BEKASI",
+          "unitap": "53CKG",
+          "success": true,
+          "kode_prov": "32",
+          "nama_desa": "TELAGAMURNI",
+          "nama_prov": "JAWA BARAT",
+          "exists": true,
+          "kode_kec": "321608"
+        },
+        "success": true,
+        "httpStatus": "OK",
+        "message": "Successfully hit an API."
+      }
+    },
+    {
+      "dataKey": "listrik_sebulan",
+      "answer": 1
+    },
+    {
+      "dataKey": "pulsa_sebulan",
+      "answer": 0
+    },
+    {
+      "dataKey": "pengeluaran_makanan_mingguan",
+      "answer": 0
+    },
+    {
+      "dataKey": "jml_meteran_var",
+      "answer": 1
+    },
+    {
+      "dataKey": "pengeluaran_non_makan_bulanan",
+      "answer": 0
+    },
+    {
+      "dataKey": "pengeluaran_non_makan_tahunan",
+      "answer": 1
+    },
+    {
+      "dataKey": "total_pendapatan_keluarga_sebulan",
+      "answer": 11800000,
+      "updatedAt": 1797319823228,
+      "createdAt": 1797319822765
+    },
+    {
+      "dataKey": "total_pengeluaran_keluarga_sebulan",
+      "answer": 0.08333333333333333
+    },
+    {
+      "dataKey": "selisih_pendapatan_pengeluaran",
+      "answer": 11799999.916666666,
+      "updatedAt": 1797319823229,
+      "createdAt": 1797319822766
+    },
+    {
+      "dataKey": "total_pendapatan_keluarga_sebulan_tampil",
+      "answer": 11800000,
+      "updatedAt": 1797319823229,
+      "createdAt": 1797319822766
+    },
+    {
+      "dataKey": "total_pengeluaran_keluarga_sebulan_tampil",
+      "answer": 0.08333333333333333
+    },
+    {
+      "dataKey": "selisih_pendapatan_pengeluaran_tampil",
+      "answer": 11799999.916666666,
+      "updatedAt": 1797319823229,
+      "createdAt": 1797319822766
+    },
+    {
+      "dataKey": "jumlah_tabung3kg_new",
+      "answer": 0
+    },
+    {
+      "dataKey": "jumlah_tabung5kg_new",
+      "answer": 0
+    },
+    {
+      "dataKey": "jumlah_kulkas_new",
+      "answer": 0
+    },
+    {
+      "dataKey": "jumlah_ac_new",
+      "answer": 1
+    },
+    {
+      "dataKey": "jumlah_emas_new",
+      "answer": 0
+    },
+    {
+      "dataKey": "jumlah_laptop_new",
+      "answer": 2
+    },
+    {
+      "dataKey": "jumlah_motor_new",
+      "answer": 1
+    },
+    {
+      "dataKey": "nilai_motor",
+      "answer": 10000000
+    },
+    {
+      "dataKey": "jumlah_mobil_new",
+      "answer": 0
+    },
+    {
+      "dataKey": "jumlah_lahan_new",
+      "answer": 0
+    },
+    {
+      "dataKey": "jumlah_rumah_new",
+      "answer": 0
+    },
+    {
+      "dataKey": "foto_depan",
+      "answer": [
+        {
+          "filename": "7c5a30cb-5c26-4740-8d60-34d66ed80d53__foto_depan__g.jpg",
+          "uri": "file:///storage/emulated/0/Android/data/id.go.bpsfasih/files/BPS/73fe2dfc-e71a-4db8-9dff-74e35b4bf303/answers/a0429e96-51a5-477b-a415-485f9c153004/fd68e454-ba45-4b85-8205-f3bf777ded24/7c5a30cb-5c26-4740-8d60-34d66ed80d53/media/7c5a30cb-5c26-4740-8d60-34d66ed80d53__foto_depan__g.jpg",
+          "url": "https://sisnas-fasih-assignment.obj.bps.go.id/fd68e454-ba45-4b85-8205-f3bf777ded24/7c5a30cb-5c26-4740-8d60-34d66ed80d53__foto_depan__g.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260707T092647Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604800&X-Amz-Credential=PSFBSAZRMCCGPADBDMNHOGPDNHBFDCPEDFFFMBANN%2F20260707%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=f75660d55025fde251adc2a002dc50d292e245c1a3c673e1d71810af3137ce0d"
+        }
+      ]
+    },
+    {
+      "dataKey": "foto_ruang_tamu",
+      "answer": [
+        {
+          "filename": "7c5a30cb-5c26-4740-8d60-34d66ed80d53__foto_ruang_tamu__g.jpg",
+          "uri": "file:///storage/emulated/0/Android/data/id.go.bpsfasih/files/BPS/73fe2dfc-e71a-4db8-9dff-74e35b4bf303/answers/a0429e96-51a5-477b-a415-485f9c153004/fd68e454-ba45-4b85-8205-f3bf777ded24/7c5a30cb-5c26-4740-8d60-34d66ed80d53/media/7c5a30cb-5c26-4740-8d60-34d66ed80d53__foto_ruang_tamu__g.jpg",
+          "url": "https://sisnas-fasih-assignment.obj.bps.go.id/fd68e454-ba45-4b85-8205-f3bf777ded24/7c5a30cb-5c26-4740-8d60-34d66ed80d53__foto_ruang_tamu__g.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260707T092644Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604800&X-Amz-Credential=PSFBSAZRMCCGPADBDMNHOGPDNHBFDCPEDFFFMBANN%2F20260707%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=53ddc152da328d9924fbfab8b09b1e300be58b4b11b561e8d795e13a3e1af0b8"
+        }
+      ]
+    },
+    {
+      "dataKey": "jumlah_usaha_pendataan",
+      "answer": "0"
+    },
+    {
+      "dataKey": "jumlah_ak_pendataan",
+      "answer": 4
+    },
+    {
+      "dataKey": "nama_info_list",
+      "answer": [
+        {
+          "no_urut": 2,
+          "label": "Nashirah rafiani",
+          "value": 101,
+          "is_prelist": "0",
+          "open": false
+        }
+      ]
+    },
+    {
+      "dataKey": "ak_info",
+      "answer": [
+        {
+          "no_urut": 1,
+          "label": "NUR ALDIATMA",
+          "value": 1,
+          "is_prelist": "0"
+        },
+        {
+          "no_urut": 2,
+          "label": "Nashirah rafiani",
+          "value": 101,
+          "is_prelist": "0"
+        },
+        {
+          "no_urut": 3,
+          "label": "Nael alfarazky kaivan",
+          "value": 102,
+          "is_prelist": "0"
+        },
+        {
+          "no_urut": 4,
+          "label": "Nadia valeska ayleen",
+          "value": 103,
+          "is_prelist": "0"
+        },
+        {
+          "label": "Lainnya",
+          "value": "99"
+        },
+        {
+          "label": "Pemilik Usaha",
+          "value": "98"
+        }
+      ]
+    },
+    {
+      "dataKey": "telp_info",
+      "answer": "081213775148"
+    },
+    {
+      "dataKey": "tanda_info",
+      "answer": [
+        {
+          "signature": [
+            {
+              "compositeOperation": "source-over",
+              "velocityFilterWeight": 0.7,
+              "penColor": "black",
+              "dotSize": 0,
+              "minWidth": 0.5,
+              "maxWidth": 2.5,
+              "points": [
+                {
+                  "x": 48,
+                  "y": 50.5,
+                  "time": 1783416446881,
+                  "pressure": 1
+                },
+                {
+                  "x": 51.5,
+                  "y": 64.5,
+                  "time": 1783416446973,
+                  "pressure": 1
+                },
+                {
+                  "x": 52.25,
+                  "y": 75.5,
+                  "time": 1783416446989,
+                  "pressure": 1
+                },
+                {
+                  "x": 53.25,
+                  "y": 87.75,
+                  "time": 1783416447006,
+                  "pressure": 1
+                },
+                {
+                  "x": 53.75,
+                  "y": 97,
+                  "time": 1783416447023,
+                  "pressure": 1
+                },
+                {
+                  "x": 54.67041015625,
+                  "y": 105.3408203125,
+                  "time": 1783416447053,
+                  "pressure": 1
+                }
+              ]
+            },
+            {
+              "compositeOperation": "source-over",
+              "velocityFilterWeight": 0.7,
+              "penColor": "black",
+              "dotSize": 0,
+              "minWidth": 0.5,
+              "maxWidth": 2.5,
+              "points": [
+                {
+                  "x": 45.5,
+                  "y": 55.5,
+                  "time": 1783416447276,
+                  "pressure": 1
+                },
+                {
+                  "x": 51.1728515625,
+                  "y": 62.50927734375,
+                  "time": 1783416447336,
+                  "pressure": 1
+                },
+                {
+                  "x": 55.8369140625,
+                  "y": 68.00439453125,
+                  "time": 1783416447352,
+                  "pressure": 1
+                },
+                {
+                  "x": 60.31689453125,
+                  "y": 73.48046875,
+                  "time": 1783416447368,
+                  "pressure": 1
+                },
+                {
+                  "x": 66.01318359375,
+                  "y": 78.34423828125,
+                  "time": 1783416447385,
+                  "pressure": 1
+                },
+                {
+                  "x": 72.1513671875,
+                  "y": 82.15771484375,
+                  "time": 1783416447403,
+                  "pressure": 1
+                },
+                {
+                  "x": 77.99658203125,
+                  "y": 84.49853515625,
+                  "time": 1783416447419,
+                  "pressure": 1
+                },
+                {
+                  "x": 87.291015625,
+                  "y": 83.341796875,
+                  "time": 1783416447453,
+                  "pressure": 1
+                },
+                {
+                  "x": 92.666015625,
+                  "y": 71.16943359375,
+                  "time": 1783416447519,
+                  "pressure": 1
+                },
+                {
+                  "x": 92,
+                  "y": 65.681640625,
+                  "time": 1783416447535,
+                  "pressure": 1
+                },
+                {
+                  "x": 89,
+                  "y": 58.3330078125,
+                  "time": 1783416447552,
+                  "pressure": 1
+                },
+                {
+                  "x": 84.8251953125,
+                  "y": 53.8251953125,
+                  "time": 1783416447571,
+                  "pressure": 1
+                },
+                {
+                  "x": 80.3056640625,
+                  "y": 49.3056640625,
+                  "time": 1783416447588,
+                  "pressure": 1
+                },
+                {
+                  "x": 73.67822265625,
+                  "y": 44.17822265625,
+                  "time": 1783416447621,
+                  "pressure": 1
+                }
+              ]
+            },
+            {
+              "compositeOperation": "source-over",
+              "velocityFilterWeight": 0.7,
+              "penColor": "black",
+              "dotSize": 0,
+              "minWidth": 0.5,
+              "maxWidth": 2.5,
+              "points": [
+                {
+                  "x": 120.5,
+                  "y": 72,
+                  "time": 1783416448077,
+                  "pressure": 1
+                },
+                {
+                  "x": 112.15576171875,
+                  "y": 70.171875,
+                  "time": 1783416448152,
+                  "pressure": 1
+                },
+                {
+                  "x": 106.64404296875,
+                  "y": 73.1845703125,
+                  "time": 1783416448169,
+                  "pressure": 1
+                },
+                {
+                  "x": 101.662109375,
+                  "y": 81.8447265625,
+                  "time": 1783416448202,
+                  "pressure": 1
+                },
+                {
+                  "x": 101.5,
+                  "y": 87.494140625,
+                  "time": 1783416448219,
+                  "pressure": 1
+                },
+                {
+                  "x": 103.814453125,
+                  "y": 92.97119140625,
+                  "time": 1783416448252,
+                  "pressure": 1
+                },
+                {
+                  "x": 113.51611328125,
+                  "y": 86.3115234375,
+                  "time": 1783416448319,
+                  "pressure": 1
+                },
+                {
+                  "x": 115.17236328125,
+                  "y": 77.98291015625,
+                  "time": 1783416448352,
+                  "pressure": 1
+                },
+                {
+                  "x": 116,
+                  "y": 86.41943359375,
+                  "time": 1783416448452,
+                  "pressure": 1
+                },
+                {
+                  "x": 118.3447265625,
+                  "y": 94.189453125,
+                  "time": 1783416448485,
+                  "pressure": 1
+                },
+                {
+                  "x": 125.66357421875,
+                  "y": 94.5,
+                  "time": 1783416448519,
+                  "pressure": 1
+                },
+                {
+                  "x": 132.85205078125,
+                  "y": 90.9931640625,
+                  "time": 1783416448535,
+                  "pressure": 1
+                },
+                {
+                  "x": 136.64599609375,
+                  "y": 86.35400390625,
+                  "time": 1783416448552,
+                  "pressure": 1
+                },
+                {
+                  "x": 139.48779296875,
+                  "y": 81.849609375,
+                  "time": 1783416448570,
+                  "pressure": 1
+                },
+                {
+                  "x": 139,
+                  "y": 74.67626953125,
+                  "time": 1783416448602,
+                  "pressure": 1
+                },
+                {
+                  "x": 136.66357421875,
+                  "y": 84.6552734375,
+                  "time": 1783416448702,
+                  "pressure": 1
+                },
+                {
+                  "x": 142.12451171875,
+                  "y": 90.12451171875,
+                  "time": 1783416448735,
+                  "pressure": 1
+                },
+                {
+                  "x": 147.505859375,
+                  "y": 96.6748046875,
+                  "time": 1783416448768,
+                  "pressure": 1
+                },
+                {
+                  "x": 149.66162109375,
+                  "y": 103.64599609375,
+                  "time": 1783416448802,
+                  "pressure": 1
+                }
+              ]
+            },
+            {
+              "compositeOperation": "source-over",
+              "velocityFilterWeight": 0.7,
+              "penColor": "black",
+              "dotSize": 0,
+              "minWidth": 0.5,
+              "maxWidth": 2.5,
+              "points": [
+                {
+                  "x": 134,
+                  "y": 84,
+                  "time": 1783416449009,
+                  "pressure": 1
+                },
+                {
+                  "x": 140.63525390625,
+                  "y": 78.68896484375,
+                  "time": 1783416449052,
+                  "pressure": 1
+                }
+              ]
+            },
+            {
+              "compositeOperation": "source-over",
+              "velocityFilterWeight": 0.7,
+              "penColor": "black",
+              "dotSize": 0,
+              "minWidth": 0.5,
+              "maxWidth": 2.5,
+              "points": [
+                {
+                  "x": 156,
+                  "y": 39.5,
+                  "time": 1783416449644,
+                  "pressure": 1
+                },
+                {
+                  "x": 155,
+                  "y": 53.42138671875,
+                  "time": 1783416449719,
+                  "pressure": 1
+                },
+                {
+                  "x": 155.17138671875,
+                  "y": 66.39794921875,
+                  "time": 1783416449735,
+                  "pressure": 1
+                },
+                {
+                  "x": 155.671875,
+                  "y": 78.73193359375,
+                  "time": 1783416449752,
+                  "pressure": 1
+                },
+                {
+                  "x": 155.5,
+                  "y": 87.46484375,
+                  "time": 1783416449769,
+                  "pressure": 1
+                },
+                {
+                  "x": 156.16552734375,
+                  "y": 94.65869140625,
+                  "time": 1783416449785,
+                  "pressure": 1
+                },
+                {
+                  "x": 162.32373046875,
+                  "y": 91.51416015625,
+                  "time": 1783416449885,
+                  "pressure": 1
+                },
+                {
+                  "x": 165.83935546875,
+                  "y": 86.16064453125,
+                  "time": 1783416449919,
+                  "pressure": 1
+                },
+                {
+                  "x": 171.32421875,
+                  "y": 91.64794921875,
+                  "time": 1783416449985,
+                  "pressure": 1
+                },
+                {
+                  "x": 173.83154296875,
+                  "y": 100.16357421875,
+                  "time": 1783416450019,
+                  "pressure": 1
+                },
+                {
+                  "x": 179.158203125,
+                  "y": 98.50634765625,
+                  "time": 1783416450069,
+                  "pressure": 1
+                },
+                {
+                  "x": 180.8359375,
+                  "y": 93.16015625,
+                  "time": 1783416450086,
+                  "pressure": 1
+                },
+                {
+                  "x": 184.3359375,
+                  "y": 87.1640625,
+                  "time": 1783416450120,
+                  "pressure": 1
+                },
+                {
+                  "x": 187.81884765625,
+                  "y": 91.63720703125,
+                  "time": 1783416450187,
+                  "pressure": 1
+                },
+                {
+                  "x": 189.66455078125,
+                  "y": 99.65771484375,
+                  "time": 1783416450220,
+                  "pressure": 1
+                },
+                {
+                  "x": 196.81103515625,
+                  "y": 101.18896484375,
+                  "time": 1783416450287,
+                  "pressure": 1
+                },
+                {
+                  "x": 203.63232421875,
+                  "y": 87.23486328125,
+                  "time": 1783416450303,
+                  "pressure": 1
+                },
+                {
+                  "x": 205.33251953125,
+                  "y": 75.50439453125,
+                  "time": 1783416450320,
+                  "pressure": 1
+                },
+                {
+                  "x": 205.5,
+                  "y": 61.890625,
+                  "time": 1783416450337,
+                  "pressure": 1
+                },
+                {
+                  "x": 203.68115234375,
+                  "y": 49.587890625,
+                  "time": 1783416450353,
+                  "pressure": 1
+                },
+                {
+                  "x": 203,
+                  "y": 41.873046875,
+                  "time": 1783416450369,
+                  "pressure": 1
+                },
+                {
+                  "x": 203.66162109375,
+                  "y": 48.45361328125,
+                  "time": 1783416450437,
+                  "pressure": 1
+                },
+                {
+                  "x": 205.3310546875,
+                  "y": 62.4814453125,
+                  "time": 1783416450453,
+                  "pressure": 1
+                },
+                {
+                  "x": 205.662109375,
+                  "y": 73.94775390625,
+                  "time": 1783416450470,
+                  "pressure": 1
+                },
+                {
+                  "x": 206.1640625,
+                  "y": 84.302734375,
+                  "time": 1783416450486,
+                  "pressure": 1
+                },
+                {
+                  "x": 208.99755859375,
+                  "y": 90.66064453125,
+                  "time": 1783416450503,
+                  "pressure": 1
+                },
+                {
+                  "x": 212.17431640625,
+                  "y": 94.67431640625,
+                  "time": 1783416450520,
+                  "pressure": 1
+                },
+                {
+                  "x": 219.82763671875,
+                  "y": 96,
+                  "time": 1783416450553,
+                  "pressure": 1
+                },
+                {
+                  "x": 229.50439453125,
+                  "y": 96.66796875,
+                  "time": 1783416450620,
+                  "pressure": 1
+                },
+                {
+                  "x": 234.98828125,
+                  "y": 97.5,
+                  "time": 1783416450654,
+                  "pressure": 1
+                }
+              ]
+            },
+            {
+              "compositeOperation": "source-over",
+              "velocityFilterWeight": 0.7,
+              "penColor": "black",
+              "dotSize": 0,
+              "minWidth": 0.5,
+              "maxWidth": 2.5,
+              "points": [
+                {
+                  "x": 194,
+                  "y": 82.5,
+                  "time": 1783416450778,
+                  "pressure": 1
+                },
+                {
+                  "x": 209.30419921875,
+                  "y": 75.67724609375,
+                  "time": 1783416450835,
+                  "pressure": 1
+                }
+              ]
+            },
+            {
+              "compositeOperation": "source-over",
+              "velocityFilterWeight": 0.7,
+              "penColor": "black",
+              "dotSize": 0,
+              "minWidth": 0.5,
+              "maxWidth": 2.5,
+              "points": [
+                {
+                  "x": 179.5,
+                  "y": 55.5,
+                  "time": 1783416451042,
+                  "pressure": 1
+                }
+              ]
+            },
+            {
+              "compositeOperation": "source-over",
+              "velocityFilterWeight": 0.7,
+              "penColor": "black",
+              "dotSize": 0,
+              "minWidth": 0.5,
+              "maxWidth": 2.5,
+              "points": [
+                {
+                  "x": 239.5,
+                  "y": 48,
+                  "time": 1783416451446,
+                  "pressure": 1
+                },
+                {
+                  "x": 241.3486328125,
+                  "y": 59.568359375,
+                  "time": 1783416451518,
+                  "pressure": 1
+                },
+                {
+                  "x": 242.171875,
+                  "y": 65.70166015625,
+                  "time": 1783416451535,
+                  "pressure": 1
+                }
+              ]
+            },
+            {
+              "compositeOperation": "source-over",
+              "velocityFilterWeight": 0.7,
+              "penColor": "black",
+              "dotSize": 0,
+              "minWidth": 0.5,
+              "maxWidth": 2.5,
+              "points": [
+                {
+                  "x": 233,
+                  "y": 49,
+                  "time": 1783416451709,
+                  "pressure": 1
+                },
+                {
+                  "x": 240.08203125,
+                  "y": 47.5,
+                  "time": 1783416451785,
+                  "pressure": 1
+                },
+                {
+                  "x": 244.5,
+                  "y": 52.8388671875,
+                  "time": 1783416451869,
+                  "pressure": 1
+                },
+                {
+                  "x": 264.400390625,
+                  "y": 52.48828125,
+                  "time": 1783416451935,
+                  "pressure": 1
+                }
+              ]
+            },
+            {
+              "compositeOperation": "source-over",
+              "velocityFilterWeight": 0.7,
+              "penColor": "black",
+              "dotSize": 0,
+              "minWidth": 0.5,
+              "maxWidth": 2.5,
+              "points": [
+                {
+                  "x": 266.5,
+                  "y": 77.5,
+                  "time": 1783416452126,
+                  "pressure": 1
+                },
+                {
+                  "x": 254.265625,
+                  "y": 85.734375,
+                  "time": 1783416452235,
+                  "pressure": 1
+                },
+                {
+                  "x": 249.1240234375,
+                  "y": 92.2265625,
+                  "time": 1783416452252,
+                  "pressure": 1
+                }
+              ]
+            },
+            {
+              "compositeOperation": "source-over",
+              "velocityFilterWeight": 0.7,
+              "penColor": "black",
+              "dotSize": 0,
+              "minWidth": 0.5,
+              "maxWidth": 2.5,
+              "points": [
+                {
+                  "x": 276.5,
+                  "y": 75,
+                  "time": 1783416452442,
+                  "pressure": 1
+                },
+                {
+                  "x": 269.96337890625,
+                  "y": 82.39453125,
+                  "time": 1783416452518,
+                  "pressure": 1
+                },
+                {
+                  "x": 264.65673828125,
+                  "y": 88.6806640625,
+                  "time": 1783416452535,
+                  "pressure": 1
+                }
+              ]
+            }
+          ],
+          "type": "image/png",
+          "value": "data:image/png;base64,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"
+        }
+      ]
+    },
+    {
+      "dataKey": "persetujuan_responden",
+      "answer": true
+    },
+    {
+      "dataKey": "catatan",
+      "answer": "KEHIDUPAN SEHARI-HARI JADI SATU AMA KELUARGA QADARUSMAN DI NO BANGUNAN 65"
+    },
+    {
+      "dataKey": "idsbr_keluarga",
+      "answer": ""
+    },
+    {
+      "dataKey": "keluarga_match",
+      "answer": null
+    },
+    {
+      "dataKey": "geotag_match",
+      "answer": null
+    },
+    {
+      "dataKey": "idsbr_match",
+      "answer": null
+    },
+    {
+      "dataKey": "waktu_selesai",
+      "answer": "2026-07-07T09:27:44.677Z"
+    },
+    {
+      "dataKey": "daftar_anomali_dtsen",
+      "answer": {
+        "5": {
+          "no": "5",
+          "message": "Selisih pendapatan dan pengeluaran negatif pada keluarga dengan minimal 2 ART bekerja (status selain pekerja keluarga/tidak dibayar)",
+          "column": {
+            "pekerja": "Jml Pekerja (R17 = 1 s.d. 5)",
+            "pendapatan": "Total Pendapatan Sebulan",
+            "pengeluaran": "Total Pengeluaran Sebulan",
+            "selisih": "Selisih (Defisit)"
+          },
+          "daftar_anomali": [],
+          "resolved_at": "2026-12-15T07:30:23.185Z"
+        },
+        "6": {
+          "no": "6",
+          "resolved_at": "2026-08-12T00:42:22.494Z",
+          "column": {
+            "meteran_daya": "Jumlah & Daya",
+            "aset": "Kepemilikan Aset Elektronik",
+            "listrik_sebulan": "Pengeluaran Listrik"
+          },
+          "message": "Pengeluaran listrik sebulan < Rp100.000 atau daya listrik < 900 watt tetapi memiliki lemari es/kulkas, AC, dan komputer/laptop/tablet",
+          "daftar_anomali": []
+        }
+      },
+      "updatedAt": 1797319823186,
+      "createdAt": 1797319823174
+    }
+  ],
+  "templateVersion": "7.1.5",
+  "validationVersion": "7.1.5",
+  "updatedAt": "2026-12-15T07:30:23.378Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-07-07T09:14:13.181Z",
+  "createdBy": "Nuryaningsih",
+  "isForceSubmit": false
+}

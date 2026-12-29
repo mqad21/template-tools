@@ -1,0 +1,316 @@
+{
+  "description": "PES 2026-RLU",
+  "dataKey": "pes26-rlu",
+  "predata": [
+    {
+      "dataKey": "b2r1_e",
+      "answer": "KANTOR GRIYA HANSELA 7"
+    },
+    {
+      "dataKey": "b2r1_p",
+      "answer": "KANTOR HANSELA 7"
+    },
+    {
+      "dataKey": "b2r10_e",
+      "answer": "M"
+    },
+    {
+      "dataKey": "b2r10_p",
+      "answer": "G"
+    },
+    {
+      "dataKey": "b2r2_e",
+      "answer": "PT HANSELA BERKAH ABADI"
+    },
+    {
+      "dataKey": "b2r2_p",
+      "answer": "KANTOR HANSELA 7"
+    },
+    {
+      "dataKey": "b2r3_e",
+      "answer": "JORONG LINJUANG KOTO TINGGI A1"
+    },
+    {
+      "dataKey": "b2r3_p",
+      "answer": "LINJUANG KOTO TINGGI -"
+    },
+    {
+      "dataKey": "b2r4_e",
+      "answer": [
+        {
+          "label": "https://maps.google.com/maps?q=-0.94047370,100.61068210",
+          "value": {
+            "latitude": -0.9404737,
+            "longitude": 100.6106821,
+            "accuracy": null
+          }
+        },
+        {
+          "label": "map",
+          "value": "https://maps.google.com/maps?q=-0.94047370,100.61068210"
+        },
+        {
+          "label": "latitude",
+          "value": -0.9404737
+        },
+        {
+          "label": "longitude",
+          "value": 100.6106821
+        }
+      ]
+    },
+    {
+      "dataKey": "b2r4_p",
+      "answer": [
+        {
+          "label": "https://maps.google.com/maps?q=-0.93881667,100.61083667",
+          "value": {
+            "latitude": -0.93881667,
+            "longitude": 100.61083667
+          }
+        },
+        {
+          "label": "map",
+          "value": "https://maps.google.com/maps?q=-0.93881667,100.61083667"
+        },
+        {
+          "label": "latitude",
+          "value": -0.93881667
+        },
+        {
+          "label": "longitude",
+          "value": 100.61083667
+        }
+      ]
+    },
+    {
+      "dataKey": "b2r5_e",
+      "answer": "0001"
+    },
+    {
+      "dataKey": "b2r5_p",
+      "answer": "0114"
+    },
+    {
+      "dataKey": "b2r7_e",
+      "answer": "081360986573"
+    },
+    {
+      "dataKey": "b2r7_p",
+      "answer": "082180298059"
+    },
+    {
+      "dataKey": "b2r8_e",
+      "answer": "pembangunan rumah"
+    },
+    {
+      "dataKey": "b2r8_p",
+      "answer": "melakukan penjualan perumahan"
+    },
+    {
+      "dataKey": "b2r9_e",
+      "answer": "68111"
+    },
+    {
+      "dataKey": "b2r9_p",
+      "answer": "47909"
+    },
+    {
+      "dataKey": "b3_geo_p",
+      "answer": "-0.93881667,100.61083667"
+    },
+    {
+      "dataKey": "b3r1_p",
+      "answer": "KANTOR HANSELA 7"
+    },
+    {
+      "dataKey": "b3r10_p",
+      "answer": "G"
+    },
+    {
+      "dataKey": "b3r2_p",
+      "answer": "KANTOR HANSELA 7"
+    },
+    {
+      "dataKey": "b3r3_p",
+      "answer": "LINJUANG KOTO TINGGI -"
+    },
+    {
+      "dataKey": "b3r4_p",
+      "answer": [
+        {
+          "label": "https://maps.google.com/maps?q=-0.93881667,100.61083667",
+          "value": {
+            "latitude": -0.93881667,
+            "longitude": 100.61083667
+          }
+        },
+        {
+          "label": "map",
+          "value": "https://maps.google.com/maps?q=-0.93881667,100.61083667"
+        },
+        {
+          "label": "latitude",
+          "value": -0.93881667
+        },
+        {
+          "label": "longitude",
+          "value": 100.61083667
+        }
+      ]
+    },
+    {
+      "dataKey": "b3r5_p",
+      "answer": "0114"
+    },
+    {
+      "dataKey": "b3r7_p",
+      "answer": "082180298059"
+    },
+    {
+      "dataKey": "b3r8_p",
+      "answer": "melakukan penjualan perumahan"
+    },
+    {
+      "dataKey": "b3r9_p",
+      "answer": "47909"
+    },
+    {
+      "dataKey": "b4r1_e",
+      "answer": "KANTOR GRIYA HANSELA 7"
+    },
+    {
+      "dataKey": "b4r10_e",
+      "answer": "M"
+    },
+    {
+      "dataKey": "b4r2_e",
+      "answer": "PT HANSELA BERKAH ABADI"
+    },
+    {
+      "dataKey": "b4r3_e",
+      "answer": "JORONG LINJUANG KOTO TINGGI A1"
+    },
+    {
+      "dataKey": "b4r4_e",
+      "answer": [
+        {
+          "label": "https://maps.google.com/maps?q=-0.94047370,100.61068210",
+          "value": {
+            "latitude": -0.9404737,
+            "longitude": 100.6106821
+          }
+        },
+        {
+          "label": "map",
+          "value": "https://maps.google.com/maps?q=-0.94047370,100.61068210"
+        },
+        {
+          "label": "latitude",
+          "value": -0.9404737
+        },
+        {
+          "label": "longitude",
+          "value": 100.6106821
+        }
+      ]
+    },
+    {
+      "dataKey": "b4r5_e",
+      "answer": "0001"
+    },
+    {
+      "dataKey": "b4r7_e",
+      "answer": "081360986573"
+    },
+    {
+      "dataKey": "b4r8_e",
+      "answer": "pembangunan rumah"
+    },
+    {
+      "dataKey": "b4r9_e",
+      "answer": "68111"
+    },
+    {
+      "dataKey": "desa",
+      "answer": "[005] KOTO GAEK GUGUK"
+    },
+    {
+      "dataKey": "id_pes",
+      "answer": "pes_u_265038"
+    },
+    {
+      "dataKey": "id_se",
+      "answer": "se_u_284954"
+    },
+    {
+      "dataKey": "kab",
+      "answer": "[1303] SOLOK"
+    },
+    {
+      "dataKey": "kec",
+      "answer": "[080] GUNUNG TALANG"
+    },
+    {
+      "dataKey": "level_1",
+      "answer": "13"
+    },
+    {
+      "dataKey": "level_2",
+      "answer": "03"
+    },
+    {
+      "dataKey": "level_3",
+      "answer": "080"
+    },
+    {
+      "dataKey": "level_4",
+      "answer": "005"
+    },
+    {
+      "dataKey": "level_5",
+      "answer": "0001"
+    },
+    {
+      "dataKey": "level_6",
+      "answer": "02"
+    },
+    {
+      "dataKey": "match",
+      "answer": [
+        {
+          "value": "1",
+          "label": "1.  Mungkin Match"
+        }
+      ]
+    },
+    {
+      "dataKey": "nama_principal",
+      "answer": "KANTOR HANSELA 7"
+    },
+    {
+      "dataKey": "periode_pes",
+      "answer": "10 Nov 2026 — 22 Nov 2026"
+    },
+    {
+      "dataKey": "periode_se",
+      "answer": "3 Jul 2026 — 19 Ags 2026"
+    },
+    {
+      "dataKey": "prov",
+      "answer": "[13] SUMATERA BARAT"
+    },
+    {
+      "dataKey": "sls",
+      "answer": "0001"
+    },
+    {
+      "dataKey": "status_sample",
+      "answer": "PRIMARY"
+    },
+    {
+      "dataKey": "var_kab",
+      "answer": "1303"
+    }
+  ]
+}

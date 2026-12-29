@@ -1,0 +1,923 @@
+KUESIONER
+SURVEI
+KUNJUNGAN GANDRUNG SEWU
+TAHUN 202
+6
+PENGANTAR WAWANCARA
+Selamat pagi/siang/sore
+/
+malam
+, Bapak/Ibu. Kami sedang melaksanakan Survei Kunjungan
+Gandrung Sewu 2026, hasil kolaborasi Badan Pusat Statistik \(BPS\, InJourney, dan Pemerintah
+Kabupaten Banyuwangi. Survei ini bertujuan untuk memperoleh data s
+tatistik guna menghitung
+dampak penyelenggaraan event Gandrung Sewu terhadap perekonomian.
+Informasi yang Bapak/Ibu berikan akan dijaga kerahasiaannya dan digunakan untuk
+kepentingan statistik. Hasil survei akan disajikan secara agregat dan tidak mengungka
+pkan
+identitas maupun jawaban individu.
+Kami mohon kesediaan Bapak/Ibu untuk menjawab beberapa pertanyaan sesuai kondisi yang
+sebenarnya. Terima kasih atas waktu dan partisipasi Bapak/Ibu.
+KARAKTERISTIK RESPONDEN
+1.
+Nama
+2.
+Jenis Kelamin
+Radio button
+\(1\
+Laki
+-
+laki
+\(2\
+Perempuan
+3.
+Usia
+\(Berdasarkan ulang tahun terakhir\
+Textbox angka
+4.
+Apa peran utama Anda dalam Gandrung
+Sewu?
+\(pilih salah satu
+yang utama\
+Radio button
+\(1\
+Pengunjung umum
+\(2\
+Pengunjung khusus \(tamu undangan\
+\(3\
+Penari Gandrung
+\(4\
+Pengisi acara lain \(contoh: keroncong,
+band, dll\
+\(5\
+Pendamping penari/pendamping pengisi
+acara lain
+\(6\
+Panitia atau kru \(termasuk relawan\
+\(7\
+Pemilik atau pekerja tena
+nt
+\(8\
+5.
+Asal Negara
+\(List daftar negara\
+\(Jika R5
+!=
+Indonesia,
+lanjut R.8\
+6.
+Provinsi tempat tinggal
+\(ditanyakan hanya jika R
+.
+5
+=
+Indonesia\
+\(
+List
+38 provinsi di Indonesia\
+7.
+Kabupaten/Kota tempat tinggal:
+\(
+List
+Kabupaten/Kota sesuai
+Provinsi
+jawaban pada R.6\
+l
+anjut R.9
+8.
+Pintu masuk kedatangan di Indonesia
+\(ditanyakan hanya jika R
+.
+5
+!
+=
+Indonesia\
+\(list bandara/pelabuhan/kota
+ada di
+lampiran
+\
+KARAKTERISTIK PERJALANAN
+9.
+Apa tujuan utama perjalanan Anda ke Banyuwangi
+kali ini?
+\(pilih salah satu
+yang utama\
+\(1\
+Gandrung Sewu
+\(2\
+Liburan lainnya
+\(3\
+Mengunjungi keluarga atau
+teman
+\(4\
+Bekerja
+\(5\
+10.
+Berapa orang dalam kelompok perjalanan Anda,
+termasuk Anda
+?
+Total: ____
+Yang menghadiri event
+Gandrung
+Sewu
+: ____
+11.
+Pada kunjungan
+ke Gandrung Sewu, apakah Anda
+berencana melakukan perjalanan Pulang
+-
+Pergi
+pada
+hari yang sama?
+Ket: Secara konsep, satu kali perjalanan dihitung
+dari rumah menuju tempat tujuan yang dikunjungi
+lalu kembali ke rumah. Sedangkan kunjungan
+merupakan bagian da
+ri perjalanan.
+\(1\
+Ya
+\(2\
+Tidak
+lanjut R.1
+3
+12.
+Berapa malam Anda berencana melakukan
+perjalanan
+?
+Ket: Dihitung sejak Anda meninggalkan rumah
+sampai kembali lagi ke rumah. Pertambahan malam
+ditandai dengan pergantian tanggal.
+13.
+Apakah Anda
+menambah lama
+tinggal
+di
+Banyuwangi khusus kar
+ena Gandrung Sewu?
+\(Ditanyakan hanya jika
+R.5 != Indonesia
+atau
+R.7
+!= Kabupaten Banyuwangi dan R.9 != 1\
+\(1\
+Tidak
+\(2\
+Ya, tambahan ____ hari
+14.
+Selama melakukan
+kunjungan
+ke
+Gandrung Sewu
+,
+apa
+akomodasi
+utama \(paling lama\
+yang Anda
+gunakan?
+Ket:
+Bermalam di kendaraan selama dalam
+p
+erjalanan seperti di mobil, kapal, kereta api dan
+se
+jenis
+nya, tidak dianggap menggunakan
+akomodasi.
+\(1\
+Hotel Bintang 4/5
+\(2\
+Hotel Bintang 1/2/3
+\(3\
+Kos sewa harian/mingguan
+\(4\
+Camping/Glamping
+\(5\
+Penginapan lainnya
+\(homestay/guesthouse, hotel
+melati, villa, pondok wisata,
+dll\
+\(6\
+Rumah teman/keluarga
+\(7\
+RS/Mess/masjid/rumah singgah
+\(8\
+T
+idak menggunakan akomodasi
+\(misal di kendaraan atau tidak
+menginap\
+15.
+Angkutan apa saja yang Anda gunakan
+menuju
+Event Gandrung Sewu?
+\(dapat dipilih lebih dari
+satu\
+\(1\
+Angkutan udara
+\(2\
+Angkutan laut
+\(3\
+Angkutan sungai
+, danau, dan
+penyeberangan
+\(4\
+Angkutan darat
+kereta api/listrik
+Lihat
+Petunjuk:
+Angkutan udara
+misalnya pesawat
+Angkutan laut misalnya Kapal laut dengan rute jauh
+Angkutan sungai, danau, dan penyeberangan
+misalnya perahu kecil yang melayani rute di
+perairan sungai, danau atau kapal feri
+penyeberangan selat.
+Angkutan darat
+kereta api/listrik misal
+nya kereta
+api jarak jauh, KRL, LRT, dan MRT
+Angkutan darat
+umum
+/online
+misalnya angkot,
+bus, ojek online, taksi online dll.
+Angkutan darat
+pribadi yaitu kendaraan milik
+pribadi yang dipakai sendiri atau bersama
+rombongan
+Angkutan darat
+sewa tanpa sopir, mi
+salnya sewa
+motor atau sewa mobil tidak termasuk sopir
+\(5\
+Angkutan darat
+umum/online
+\(6\
+Angkutan darat
+pribadi
+\(7\
+Angkutan darat
+sewa
+tanpa
+sopir
+16.
+Apakah dalam kunjungan
+ke Gandrung Sewu
+membeli paket perjalanan/liburan/
+tour
+?
+\(1\
+Ya
+\(2\
+Tidak
+lanjut R.1
+9
+17.
+Paket
+perjalanan/liburan/tour
+yang digunakan saat
+melakukan kunjungan
+ke Gandrung Sewu
+\(
+p
+aling
+sedikit dua pilihan
+\
+\(1\
+Transportasi
+\(2\
+Akomodasi/
+P
+enginapan
+\(3\
+M
+akan & Minum
+\(4\
+Pemandu
+W
+isata
+/Tour Guide
+\(5\
+Objek
+W
+isata
+\(6\
+Lainnya
+, sebutkan: __________
+18.
+Berapa harga paket perjalanan/liburan/
+tour
+yang
+Anda beli
+per orang
+?
+_______________
+\(rupiah\
+MOTIVASI DAN PENGALAMAN
+19.
+Apa alasan/motivasi utama Anda menghadiri Event
+Gandrung Sewu?
+\(1\
+Menikmati pertunjukan Gandrung
+Sewu
+\(2\
+Mengenal budaya Banyuwangi
+\(3\
+Mengikuti atau menemani orang
+lain
+\(4\
+Mengisi waktu luan
+g atau mencari
+hiburan
+\(5\
+Keperluan pekerjaan, pendidikan,
+atau penelitian
+\(6\
+Alasan lainnya,
+yaitu:
+________
+20.
+Dari mana Anda mengetahui informasi mengenai
+Event Gandrung Sewu?
+\(1\
+Media sosial
+\(2\
+Situs web atau media daring
+\(3\
+Televisi, radio, surat kabar, atau
+media
+massa lainnya
+\(4\
+Teman, keluarga, atau orang lain
+\(5\
+Informasi dari penyelenggara
+atau instansi pemerintah
+\(6\
+Melihat langsung informasi atau
+promosi di lokasi
+\(7\
+Sudah mengetahui atau pernah
+menghadiri sebelumnya
+\(8\
+Lainnya, yaitu: __________
+21.
+Kegiatan apa saja yang A
+nda lakukan
+pada
+perjalanan
+ini
+?
+\(dapat dipilih lebih dari satu\
+\(keterangan contoh di halaman terakhir\
+\(1\
+Wisata kesenian
+\(2\
+Wisata bisnis
+\(3\
+Ekowisata
+\(4\
+Wisata kuliner
+\(5\
+Wisata pedesaan
+\(6\
+Wisata bahari
+\(7\
+Wisata petualangan
+\(8\
+Wisata perkotaan
+\(9\
+Wisata pegunungan
+\(10\
+Wisata ke
+sehatan \(contoh:
+pengobatan, terapi, cek
+kesehatan\
+\(11\
+Wisata
+wellness
+\(contoh: yoga,
+fitness, kuliner makanan sehat\
+\(12\
+Wisata edukasi \(contoh:
+K
+ampung
+I
+nggris\
+\(13\
+Wisata olahraga
+\(14\
+Tidak melakukan satu pun
+kegiatan di
+atas
+22.
+Apa kesan Anda terhadap
+kunjungan
+ke Gandrung
+Sewu?
+Lihat petunjuk:
+Po
+sitif misalnya pengalaman yang berkesan baik,
+membuat bahagia
+Netral misalnya pengalaman yang biasa saja,
+kurang berkesan
+\(1\
+Positif
+\(2\
+Netral
+\(3\
+Negatif
+Negatif misalnya pengalaman yang buruk, tidak
+membuat bahagia setelah berkunjung
+23.
+Apa alasan Anda memiliki kes
+an [merujuk ke
+jawaban R.2
+2
+]?
+24.
+Apakah Anda berniat untuk meng
+ikuti
+kembali
+event
+Gandrung Sewu
+di
+masa yang
+akan datang?
+\(1\
+Ya
+\(2\
+Tidak
+lanjut R.2
+6
+\(3\
+Belum tahu
+lanju
+t
+R.2
+6
+25.
+Apakah Anda berniat mengajak saudara, rekan,
+atau kolega untuk menghadiri Gandrung Sewu pada
+penyelenggaraan berikutnya?
+\(1\
+Ya
+\(2\
+Tidak
+\(3\
+Belum tahu
+26.
+Apakah Anda berencana membagikan pengalaman
+Anda menghadiri Gandrung
+Sewu melalui media
+sosial?
+\(1\
+Ya
+\(2\
+Tidak
+\(3\
+Belum tahu
+A.
+Pertanyaan khusus jika tujuan utama adalah Gandrung Sewu \(R.
+9
+= 1\
+PENGELUARAN
+Pengeluaran per Orang selama Perjalanan ke
+Gandrung Sewu
+di luar biaya paket wisata,
+t
+ermasuk yang dibayar oleh pihak lain
+.
+Contoh: reimburse, dibayar oleh saudara, hadiah.
+Untuk pengeluaran bersama \(akomodasi dan transportasi\, isikan pengeluaran dibagi
+jumlah orang yang menggunakannya.
+Jika tidak ada, isikan 0
+.
+Berapa Pengeluaran per Orang selama Perjalanan
+Gandrung Sewu
+di luar biaya paket
+wisata?
+27.
+Akomodasi
+/Penginapan
+_______________
+\(rupiah\
+28.
+Makan
+an
+/Minuman
+_______________
+\(rupiah\
+29.
+Transportasi/
+Angkutan
+a\
+Angkutan udara
+b\
+Angkutan laut
+c\
+Angkutan sungai
+, danau, dan
+penyeberangan
+d\
+Angkutan darat
+kereta api/listrik
+e\
+Angku
+tan darat
+umum
+/
+online
+f\
+Angkutan darat
+pribadi
+\(
+isikan
+pengeluaran pembelian BBM
+dan biaya
+Tol\
+g\
+Angkutan darat
+sewa
+tanpa sopir
+h\
+Total Transportasi/Angkutan
+\(
+Rincian a
+-
+g akan muncul sesuai dengan
+pilihan jawaban pada R.1
+5
+\
+_______________
+\(rupiah\
+_____
+__________
+\(rupiah\
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+Otomatis \(penjumlahan R.29.a
+-
+R
+.
+29.g\
+30.
+Cender
+a
+mata
+/Oleh
+-
+oleh/Buah Tangan
+a\
+Kerajinan dan produk seni
+b\
+Makanan d
+an minuman khas
+c\
+Pakaian, fesyen, dan tekstil
+d\
+Produk kecantikan dan perawatan
+berbahan lokal
+e\
+Produk khas lainnya
+f\
+Total
+Cender
+a
+mata
+/Oleh
+-
+oleh/Buah
+Tangan
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+_
+______________
+\(rupiah\
+Otomatis \(penjumlahan R.
+30
+.a
+-
+R
+.30
+.
+e
+\
+31.
+Belanja
+\(Tidak untuk Dijual Kembali\
+\(Termasuk belanja untuk keperluan pribadi
+selama perjalanan, seperti: sabun, pa
+s
+ta
+gigi, sikat gigi, tisu, dsb\
+_______________
+\(rupiah\
+32.
+Hiburan/Rekreasi
+\(Tiket masuk objek wisata atau atraksi
+seperti museum, taman, kebun binatang,
+candi, pendakian gunung, tari
+-
+tarian, konser,
+pertunjukan, diving dll\
+_______________
+\(rupiah\
+33.
+Olahraga
+_______________
+\(rupiah\
+34.
+Kesehatan/Kecantikan
+_______________
+\(rupiah\
+35.
+Pemandu Wisata/
+Tour Guide
+_______________
+\(rupiah\
+36.
+Biaya Lainnya
+_______________
+\(rupiah\
+Total Pengeluaran
+Selama Perjalanan
+Otomatis \(R.
+1
+8
++
+R
+\
+B.
+Pertanyaan khusus jika tujuan utama adalah bukan Gandrung Sewu \(R
+.
+9
+!
+= 1\
+PENGELUARAN
+Pe
+ngeluaran per Orang selama Perjalanan ke
+Gandrung Sewu
+di luar biaya paket wisata,
+t
+ermasuk yang dibayar oleh pihak lain.
+Contoh: reimburse, dibayar oleh saudara, hadiah.
+Untuk pengeluaran bersama \(akomodasi dan transportasi\, isikan pengeluaran dibagi
+j
+umlah orang yang menggunakannya.
+Jika tidak ada, isikan 0
+.
+Berapa Pengeluaran per Orang khusus untuk event
+Gandrung Sewu
+di luar biaya paket
+wisata?
+37.
+Akomodasi
+/Penginapan tambahan
+khusus
+untuk event Gandrung Sewu
+\(ditanyakan hanya jika R
+.13
+=
+2
+\
+_______
+________
+\(rupiah\
+38.
+Makan
+an
+/Minuman
+selama event
+Gandrung Sewu
+_______________
+\(rupiah\
+39.
+Transportasi/
+Angkutan
+a\
+Angkutan darat
+kereta api/listrik
+b\
+Angkutan darat
+umum
+/
+online
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+c\
+Angkutan darat
+pribadi
+\(
+isikan
+pengeluaran pembelian BBM
+dan biaya
+Tol\
+d\
+Angkut
+an darat
+sewa
+tanpa sopir
+e\
+Total Transportasi/Angkutan
+\(
+Rincian a
+-
+d
+akan muncul sesuai dengan
+pilihan jawaban pada R.1
+5
+\
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+Otomatis \(penjumlahan R.
+3
+9.a
+-
+R
+.
+3
+9.
+d
+\
+40.
+Cender
+a
+mata
+/Oleh
+-
+oleh/Buah Tangan
+a\
+Kerajinan dan produk seni
+b\
+Makanan dan minuman khas
+c\
+Pakaian, fesyen, dan tekstil
+d\
+Produk kecantikan dan perawatan
+berbahan lokal
+e\
+Produk khas lainnya
+f\
+Total
+Cender
+a
+mata
+/Oleh
+-
+oleh/Buah
+Tangan
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+_______________
+\(rupiah\
+Otomatis \(penjumlahan R.
+40
+.a
+-
+R
+.40
+.
+e
+\
+41.
+Belanja
+\(Tidak untuk Dijual Kembali\ di
+event Gandrung Sewu
+_______________
+\(rupiah\
+42.
+Tiket Masuk
+event Gandrung Se
+wu
+_______________
+\(rupiah\
+43.
+Pemandu Wisata/
+Tour Guide
+untuk event
+Gandrung Sewu
+_______________
+\(rupiah\
+44.
+Biaya Lainnya
+terkait event Gandrung
+Sewu
+_______________
+\(rupiah\
+Total Pengeluaran
+Selama Perjalanan
+Otomatis \(R.
+1
+8
++
+R
+\
+SARAN
+DAN
+CATATAN
+45.
+Apakah Anda memiliki saran untuk
+meningkatkan kualitas penyelenggaraan
+Gandrung Sewu pada masa mendatang?
+\(1\
+Tidak
+\(2\
+Ya,
+__________
+46.
+No
+mor
+HP
+responden
+\(opsional\
+_______________
+Catatan:
+Lampiran:
+Keterangan tambahan untuk pertanyaan
+R.
+21
+:
+1.
+Wisata Kesenian
+2.
+Wisata Bisnis \(MICE\
+sebuah hotel di Jakarta.
+3.
+Ekowisata
+di habita
+t aslinya.
+4.
+Wisata Kuliner
+street food
+di Jalan Braga, Bandung, atau mengikuti tur
+kuliner khas Padang.
+5.
+Wisata Pedesaan
+bertani bersama warga lokal.
+6.
+Wisata Bahari
+Snorkeling
+di Raja Ampa
+t atau wisata kapal pesiar di Labuan Bajo.
+7.
+Wisata Petualangan
+Magelang.
+8.
+Wisata Perkotaan
+tua Jakarta.
+9.
+Wisata Pegunungan
+sunrise
+di Puncak Bromo atau
+camping
+di Ranca
+Up
+as, Bandung.
+10.
+Wisata Kesehatan
+Medical check
+-
+up
+di rumah sakit.
+11.
+Wisata Wellness
+kesehatan.
+12.
+Wisata Edukasi
+13.
+Wisata Olahraga
+Berpartisipasi dalam Bali Marathon atau mengikuti
+event surfing
+di
+Pantai Plengkung, Banyuwangi.
+14.
+Tidak melakukan satu pun kegiatan di atas
+staycation
+tanpa mengikuti aktivitas wisata tertentu.
+Daftar pintu masuk kedatangan di I
+ndonesia
+\(R.8\
+:
+http://s.bps.go.id/Master_Port_of_Entry

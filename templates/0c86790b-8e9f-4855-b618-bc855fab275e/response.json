@@ -1,0 +1,321 @@
+{
+  "dataKey": "",
+  "description": "",
+  "answers": [
+    {
+      "dataKey": "ya_gabung",
+      "answer": 0
+    },
+    {
+      "dataKey": "no_kk",
+      "answer": "1408031103220005"
+    },
+    {
+      "dataKey": "cawi_identifier",
+      "answer": "1408031103220005"
+    },
+    {
+      "dataKey": "responden",
+      "answer": "-"
+    },
+    {
+      "dataKey": "nama_kk",
+      "answer": "FEBRI ARIANTO"
+    },
+    {
+      "dataKey": "is_cawi",
+      "answer": 1
+    },
+    {
+      "dataKey": "is_from_cawi",
+      "answer": "1408031103220005"
+    },
+    {
+      "dataKey": "kode_keberedaan_keluarga",
+      "answer": [
+        {
+          "label": "0. Tidak Ditemukan",
+          "value": "0"
+        },
+        {
+          "label": "2. Seluruh anggota keluarga meninggal",
+          "value": "2"
+        },
+        {
+          "label": "1. Ditemukan",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "dataKey": "kode_keluarga_new",
+      "answer": [
+        {
+          "label": "0. Tidak Ditemukan (STOP)",
+          "value": "0"
+        },
+        {
+          "label": "3. Meninggal",
+          "value": "3"
+        },
+        {
+          "label": "1. Ditemukan",
+          "value": "1"
+        },
+        {
+          "label": "4. Tidak Eligible",
+          "value": "4"
+        },
+        {
+          "label": "5. Tidak dapat ditemui sampai akhir pendataan",
+          "value": "5"
+        },
+        {
+          "label": "6. Keluarga Khusus",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "dataKey": "kode_bangunan_new",
+      "answer": [
+        {
+          "label": "0. Tidak Ditemukan",
+          "value": "0"
+        },
+        {
+          "label": "1. Ditemukan",
+          "value": "1"
+        },
+        {
+          "label": "3. Tutup",
+          "value": "3"
+        },
+        {
+          "label": "4. Ganda",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "dataKey": "ada_keluarga",
+      "answer": [
+        {
+          "label": "1. Ditemukan",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "dataKey": "ec_mulai",
+      "answer": true
+    },
+    {
+      "dataKey": "nama_principal",
+      "answer": "FEBRI ARIANTO / "
+    },
+    {
+      "dataKey": "pilihan_kode_bang",
+      "answer": [
+        {
+          "value": "1",
+          "label": "1. Bangunan Khusus Usaha"
+        },
+        {
+          "value": "4",
+          "label": "4. Tempat ibadah, kantor organisasi (profesi, kemasyarakatan, sosial, politik)"
+        },
+        {
+          "value": "5",
+          "label": "5. Kantor pemerintah,  kedutaan/konsulat"
+        },
+        {
+          "value": "6",
+          "label": "6. Bangunan Lainnya yang Tidak Tercakup (Tempat Judi, Tempat Layanan Kencan, Bangunan Kosong/ Rusak)"
+        },
+        {
+          "value": "7",
+          "label": "7. Virtual Office (VO)"
+        },
+        {
+          "value": "8",
+          "label": "8. Panti asuhan, panti jompo(yang tidak berbayar), lapas (lembaga pemasyarakatan), barak militer"
+        },
+        {
+          "value": "9",
+          "label": "9. Non Respon"
+        }
+      ]
+    },
+    {
+      "dataKey": "is_usaha",
+      "answer": "1"
+    },
+    {
+      "dataKey": "is_keluarga",
+      "answer": 1
+    },
+    {
+      "dataKey": "is_prelist",
+      "answer": 1
+    },
+    {
+      "dataKey": "ket_editable",
+      "answer": "Perbaiki jika terdapat kesalahan penulisan"
+    },
+    {
+      "dataKey": "jumlah_usaha_ditemukan",
+      "answer": "0"
+    },
+    {
+      "dataKey": "ec_ada_usaha",
+      "answer": "1408031103220005"
+    },
+    {
+      "dataKey": "list_individu_dtsen_prelist",
+      "answer": [
+        {
+          "nama_ak": "FEBRI ARIANTO",
+          "label": "FEBRI ARIANTO",
+          "value": 1,
+          "is_prelist": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "jumlah_usaha",
+      "answer": 0
+    },
+    {
+      "dataKey": "ya_pertanian",
+      "answer": 0
+    },
+    {
+      "dataKey": "ya_nonpertanian",
+      "answer": 0
+    },
+    {
+      "dataKey": "prov",
+      "answer": "[14] RIAU"
+    },
+    {
+      "dataKey": "kab",
+      "answer": "[02] INDRAGIRI HULU"
+    },
+    {
+      "dataKey": "kec",
+      "answer": "[050] RENGAT BARAT"
+    },
+    {
+      "dataKey": "desa",
+      "answer": "[011] PEMATANG REBA"
+    },
+    {
+      "dataKey": "kode_prov",
+      "answer": "14"
+    },
+    {
+      "dataKey": "nama_sls",
+      "answer": "[0000] -"
+    },
+    {
+      "dataKey": "sudah",
+      "answer": true
+    },
+    {
+      "dataKey": "tahun_survei",
+      "answer": 2026
+    },
+    {
+      "dataKey": "var_desa",
+      "answer": "1402050011"
+    },
+    {
+      "dataKey": "tahun_lalu",
+      "answer": 2025
+    },
+    {
+      "dataKey": "ak_info",
+      "answer": [
+        {
+          "value": "99",
+          "label": "Lainnya"
+        },
+        {
+          "value": "98",
+          "label": "Pemilik Usaha"
+        }
+      ],
+      "updatedAt": 1796872071322,
+      "createdAt": 1796872071322
+    },
+    {
+      "dataKey": "telp_info",
+      "answer": "6281275981387"
+    },
+    {
+      "dataKey": "email_info",
+      "answer": "melasari048@gmail.com"
+    },
+    {
+      "dataKey": "geotag",
+      "answer": [
+        {
+          "label": "https://maps.google.com/maps?q=-0.3902844841276992,102.44773505427177",
+          "value": {
+            "latitude": -0.3902844841276992,
+            "accuracy": 156,
+            "longitude": 102.44773505427177
+          }
+        },
+        {
+          "label": "map",
+          "value": "https://maps.google.com/maps?q=-0.3902844841276992,102.44773505427177"
+        },
+        {
+          "label": "latitude",
+          "value": -0.3902844841276992
+        },
+        {
+          "label": "longitude",
+          "value": 102.44773505427177
+        },
+        {
+          "label": "accuracy",
+          "value": 156
+        }
+      ]
+    },
+    {
+      "dataKey": "persetujuan_responden",
+      "answer": true
+    },
+    {
+      "dataKey": "catatan",
+      "answer": "TIDAK ADA CATATAN TAMBAHAN."
+    },
+    {
+      "dataKey": "daftar_anomali_dtsen",
+      "answer": {
+        "4": {
+          "no": "4",
+          "resolved_at": "2026-10-20T15:13:40.948Z",
+          "column": {
+            "luas_lantai": "Total Luas Lantai (m2)",
+            "jumlah_tinggal": "Jumlah ART Menetap",
+            "per_kapita": "Luas Per Kapita"
+          },
+          "message": "Luas lantai per kapita < 3 m2 atau > 200 m2",
+          "daftar_anomali": []
+        }
+      }
+    }
+  ],
+  "templateVersion": "6.6.9",
+  "validationVersion": "6.6.9",
+  "updatedAt": "2026-12-10T03:07:51.411Z",
+  "updatedBy": "tester",
+  "createdAt": "2026-10-20T17:23:15.509Z",
+  "createdBy": "fd68e454-ba45-4b85-8205-f3bf777ded24:1408031103220005",
+  "isForceSubmit": false
+}

@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/sso/:path*",
+      "destination": "/api/sso.ts"
+    },
+    {
       "source": "/api/proxy-sm/:path*",
       "destination": "/api/proxy-sm.ts"
     },

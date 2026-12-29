@@ -264,7 +264,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onSelectComponent }) => {
             id="component-explorer-search"
             type="text"
             placeholder="Filter by label or dataKey..."
-            className="w-full pl-8 pr-8 py-2 text-xs bg-canvas border border-border-control rounded text-foreground placeholder:text-[#8E9DAE]"
+            className="w-full pl-8 pr-8 py-2 text-xs bg-canvas border border-border-control rounded text-foreground placeholder:text-muted-foreground/70"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />

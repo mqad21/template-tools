@@ -1,0 +1,243 @@
+{
+  "description": "Gandrung Sewu - Indepth Usaha Validation",
+  "templateId": "f10c5cd9-40df-4669-bf89-5d24feaabcf4",
+  "dataKey": "gandrung_sewu_indepth_usaha_2026",
+  "version": "0.0.4",
+  "summary": {
+    "totalRules": 18,
+    "totalComponents": 16
+  },
+  "testFunctions": [
+    {
+      "dataKey": "nomor_kontak_usaha",
+      "componentValidation": [
+        "nomor_kontak_usaha"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let v = getValue('nomor_kontak_usaha'); if (!v || String(v).trim() === '') return false; let s = String(v).trim().replace(/[^0-9]/g, ''); return s.length < 9 || s.length > 15; })()",
+          "message": "Periksa kembali nomor telepon/WhatsApp",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "kegiatan_usaha_lainnya",
+      "componentValidation": [
+        "kegiatan_usaha_lainnya",
+        "jenis_kegiatan_usaha",
+        "menerima_manfaat"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let m = getValue('menerima_manfaat'); let isM = (Array.isArray(m) ? m[0]?.value : (m?.value || m)) == '1'; let ju = getValue('jenis_kegiatan_usaha'); let val = Array.isArray(ju) ? ju[0]?.value : (ju?.value || ju); if (!isM || String(val) !== '5') { let v = getValue('kegiatan_usaha_lainnya'); return v !== null && v !== undefined && String(v).trim().length > 0; } return false; })()",
+          "message": "R7_lainnya tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "pekerja_tetap_banyuwangi",
+      "componentValidation": [
+        "pekerja_tetap_banyuwangi"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let v = Number(getValue('pekerja_tetap_banyuwangi')) || 0; return v > 100; })()",
+          "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "pekerja_tetap_jatim",
+      "componentValidation": [
+        "pekerja_tetap_jatim"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let v = Number(getValue('pekerja_tetap_jatim')) || 0; return v > 100; })()",
+          "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "pekerja_tetap_luar_jatim",
+      "componentValidation": [
+        "pekerja_tetap_luar_jatim"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let v = Number(getValue('pekerja_tetap_luar_jatim')) || 0; return v > 100; })()",
+          "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "pekerja_harian_banyuwangi",
+      "componentValidation": [
+        "pekerja_harian_banyuwangi"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let v = Number(getValue('pekerja_harian_banyuwangi')) || 0; return v > 100; })()",
+          "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "pekerja_harian_jatim",
+      "componentValidation": [
+        "pekerja_harian_jatim"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let v = Number(getValue('pekerja_harian_jatim')) || 0; return v > 100; })()",
+          "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "pekerja_harian_luar_jatim",
+      "componentValidation": [
+        "pekerja_harian_luar_jatim"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let v = Number(getValue('pekerja_harian_luar_jatim')) || 0; return v > 100; })()",
+          "message": "Cek kembali isian. Apakah benar jumlah tenaga kerja lebih dari 100 orang?",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "jumlah_tambahan_pekerja",
+      "componentValidation": [
+        "jumlah_tambahan_pekerja",
+        "penambahan_tenaga_kerja"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) < 1; })()",
+          "message": "Jumlah tambahan pekerja minimal 1 orang",
+          "type": 2
+        },
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let v = getValue('jumlah_tambahan_pekerja'); if (v === null || v === undefined || String(v).trim() === '') return false; return Number(v) > 100; })()",
+          "message": "Cek kembali isian. Apakah benar tambahan pekerja lebih dari 100 orang?",
+          "type": 1
+        },
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('jumlah_tambahan_pekerja'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+          "message": "R11 tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "tambahan_pekerja_banyuwangi",
+      "componentValidation": [
+        "tambahan_pekerja_banyuwangi",
+        "penambahan_tenaga_kerja"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_banyuwangi'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+          "message": "R12a tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "tambahan_pekerja_jatim",
+      "componentValidation": [
+        "tambahan_pekerja_jatim",
+        "penambahan_tenaga_kerja"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+          "message": "R12b tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "tambahan_pekerja_luar_jatim",
+      "componentValidation": [
+        "tambahan_pekerja_luar_jatim",
+        "penambahan_tenaga_kerja"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (isT) return false; let v = getValue('tambahan_pekerja_luar_jatim'); return v !== null && v !== undefined && String(v).trim() !== ''; })()",
+          "message": "R12c tidak perlu diisi (pertanyaan dilompati). Kosongkan isian",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "total_tambahan_pekerja",
+      "componentValidation": [
+        "total_tambahan_pekerja",
+        "jumlah_tambahan_pekerja",
+        "tambahan_pekerja_banyuwangi",
+        "tambahan_pekerja_jatim",
+        "tambahan_pekerja_luar_jatim",
+        "penambahan_tenaga_kerja"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let t = getValue('penambahan_tenaga_kerja'); let isT = (Array.isArray(t) ? t[0]?.value : (t?.value || t)) == '1'; if (!isT) return false; let r11 = Number(getValue('jumlah_tambahan_pekerja')) || 0; let n1 = Number(getValue('tambahan_pekerja_banyuwangi')) || 0; let n2 = Number(getValue('tambahan_pekerja_jatim')) || 0; let n3 = Number(getValue('tambahan_pekerja_luar_jatim')) || 0; let total = n1 + n2 + n3; return total !== r11; })()",
+          "message": "Total tenaga kerja tambahan berdasarkan asal (R12d) harus sama dengan jumlah tambahan pekerja pada R11",
+          "type": 2
+        }
+      ]
+    },
+    {
+      "dataKey": "total_pengeluaran_usaha",
+      "componentValidation": [
+        "total_pengeluaran_usaha",
+        "total_pendapatan_usaha"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (exp > 0 && rev > 0 && exp > rev); })()",
+          "message": "Cek kembali isian. Total pengeluaran lebih besar dari total nilai produksi/penjualan/pendapatan",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "total_pendapatan_usaha",
+      "componentValidation": [
+        "total_pendapatan_usaha"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return rev === 0; })()",
+          "message": "Cek kembali isian. Apakah benar total nilai produksi/penjualan/pendapatan terkait event Rp 0?",
+          "type": 1
+        }
+      ]
+    },
+    {
+      "dataKey": "selisih_pendapatan_pengeluaran",
+      "componentValidation": [
+        "total_pendapatan_usaha",
+        "total_pengeluaran_usaha"
+      ],
+      "validations": [
+        {
+          "test": "(function(){ let rev = Number(String(getValue('total_pendapatan_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; let exp = Number(String(getValue('total_pengeluaran_usaha') || 0).replace(/[^0-9-]/g, '')) || 0; return (rev > 0 && exp > rev); })()",
+          "message": "Cek kembali isian: Total pengeluaran lebih besar daripada total pendapatan (usaha mengalami defisit/rugi)",
+          "type": 1
+        }
+      ]
+    }
+  ]
+}
